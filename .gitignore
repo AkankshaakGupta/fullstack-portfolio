@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Production builds
+dist/
+coverage/
+*.tsbuildinfo
+
+# Project-local Node.js and tools
+tools/node/
+tools/git/
+tools/downloads/
+.cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Log files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
