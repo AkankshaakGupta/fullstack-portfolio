@@ -1,122 +1,209 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState, type FormEvent } from "react";
+import { LearningCard } from "./components/LearningCard";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+type LearningTopic = {
+  id: number;
+  title: string;
+  day: number;
+  status: "Completed" | "In Progress";
+};
+
+function isLearningTopic(value: unknown): value is LearningTopic {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+
+  const topic = value as Record<string, unknown>;
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Akanksha Gupta | Frontend Engineer</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    typeof topic.id === "number" &&
+    typeof topic.title === "string" &&
+    typeof topic.day === "number" &&
+    (topic.status === "Completed" || topic.status === "In Progress")
+  );
 }
 
-export default App
+const initialTopics: LearningTopic[] = [
+  {
+    id: 1,
+    title: "JSX Basics",
+    day: 2,
+    status: "Completed",
+  },
+  {
+    id: 2,
+    title: "Functional Components",
+    day: 2,
+    status: "Completed",
+  },
+  {
+    id: 3,
+    title: "React Props",
+    day: 2,
+    status: "Completed",
+  },
+  {
+    id: 4,
+    title: "Rendering Lists",
+    day: 2,
+    status: "Completed",
+  },
+  {
+    id: 5,
+    title: "React Keys",
+    day: 2,
+    status: "In Progress",
+  },
+];
+
+const STORAGE_KEY = "akanksha-portfolio-learning-topics";
+
+function App() {
+  const [learningTopics, setLearningTopics] = useState<LearningTopic[]>(() => {
+    try {
+      const savedTopics = localStorage.getItem(STORAGE_KEY);
+
+      if (savedTopics === null) {
+        return initialTopics;
+      }
+
+      const parsed: unknown = JSON.parse(savedTopics);
+
+      if (Array.isArray(parsed) && parsed.every(isLearningTopic)) {
+        return parsed;
+      }
+
+      return initialTopics;
+    } catch (error) {
+      console.error("Failed to load saved topics:", error);
+      return initialTopics;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(learningTopics));
+    } catch (error) {
+      console.error("Failed to save learning topics:", error);
+    }
+  }, [learningTopics]);
+
+  const [newTopicTitle, setNewTopicTitle] = useState("");
+  const totalTopics = learningTopics.length;
+
+  const completedTopics = learningTopics.filter(
+    (topic) => topic.status === "Completed",
+  ).length;
+
+  const progressPercentage =
+    totalTopics === 0 ? 0 : Math.round((completedTopics / totalTopics) * 100);
+
+  function handleDeleteTopic(id: number) {
+    setLearningTopics((previousTopics) =>
+      previousTopics.filter((topic) => topic.id !== id),
+    );
+  }
+
+  function handleAddTopic(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const title = newTopicTitle.trim();
+
+    if (!title) {
+      return;
+    }
+
+    setLearningTopics((previousTopics) => {
+      const nextId =
+        previousTopics.reduce((maxId, topic) => Math.max(maxId, topic.id), 0) +
+        1;
+
+      const newTopic: LearningTopic = {
+        id: nextId,
+        title,
+        day: 2,
+        status: "In Progress",
+      };
+
+      return [...previousTopics, newTopic];
+    });
+
+    setNewTopicTitle("");
+  }
+
+  function toggleTopicStatus(id: number) {
+    setLearningTopics((previousTopics) =>
+      previousTopics.map((topic) => {
+        if (topic.id !== id) {
+          return topic;
+        }
+
+        const newStatus: LearningTopic["status"] =
+          topic.status === "Completed" ? "In Progress" : "Completed";
+
+        return {
+          ...topic,
+          status: newStatus,
+        };
+      }),
+    );
+  }
+
+  return (
+    <main className="app">
+      <h1>Akanksha Gupta Portfolio</h1>
+
+      <h2>React Learning Topics</h2>
+
+      <section className="progress-section">
+        <h3>Learning Progress</h3>
+
+        <p>Total Topics: {totalTopics}</p>
+
+        <p>Completed Topics: {completedTopics}</p>
+
+        <p>Progress: {progressPercentage}%</p>
+
+        <progress
+          value={completedTopics}
+          max={totalTopics || 1}
+          aria-label="Learning topics completed"
+        />
+      </section>
+
+      <form onSubmit={handleAddTopic} className="topic-form">
+        <label htmlFor="new-topic-title">Add New Learning Topic</label>
+
+        <input
+          id="new-topic-title"
+          type="text"
+          placeholder="Enter a topic name"
+          value={newTopicTitle}
+          onChange={(event) => setNewTopicTitle(event.target.value)}
+        />
+
+        <button type="submit" disabled={!newTopicTitle.trim()}>
+          Add Topic
+        </button>
+      </form>
+
+      {learningTopics.length === 0 && (
+        <p role="status">No learning topics available. Add your first topic!</p>
+      )}
+
+      {learningTopics.map((topic) => (
+        <LearningCard
+          key={topic.id}
+          title={topic.title}
+          day={topic.day}
+          status={topic.status}
+          onToggleStatus={() => toggleTopicStatus(topic.id)}
+          onDelete={() => handleDeleteTopic(topic.id)}
+        />
+      ))}
+    </main>
+  );
+}
+
+export default App;

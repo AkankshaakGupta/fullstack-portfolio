@@ -1,0 +1,52 @@
+.learning-card button {
+  padding: 10px 16px;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.learning-card button:hover {
+  background-color: #1d4ed8;
+}
+
+.learning-card button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.learning-details {
+  margin-top: 16px;
+  padding: 12px;
+  background-color: #f1f5f9;
+  border-radius: 6px;
+}
+
+.status-toggle {
+  margin-left: 8px;
+}
+
+@media (max-width: 480px) {
+  .status-toggle {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+}
+
+.learning-card .delete-button {
+  margin-left: 8px;
+  background-color: #dc2626;
+  border-color: #dc2626;
+}
+
+.learning-card .delete-button:hover {
+  background-color: #b91c1c;
+}
+
+@media (max-width: 480px) {
+  .learning-card .delete-button {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+}
