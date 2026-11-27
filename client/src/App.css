@@ -1,51 +1,87 @@
 .app {
   min-height: 100vh;
-  padding: 32px;
+  padding: 60px 24px;
+  background: #f8fafc;
 }
 
-.progress-section {
-  margin: 24px 0;
-  padding: 20px;
-  background-color: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+.hero {
+  max-width: 1000px;
+  margin: 70px auto;
 }
 
-.progress-section h3 {
-  margin-top: 0;
+.hero-greeting {
+  color: #2563eb;
+  font-size: 18px;
+  font-weight: 600;
 }
 
-.progress-section progress {
-  width: 100%;
-  height: 18px;
-  accent-color: #2563eb;
+.hero h1 {
+  font-size: clamp(40px, 6vw, 64px);
+  margin: 16px 0;
+  color: #0f172a;
 }
 
-.topic-form {
+.hero h2 {
+  font-size: 28px;
+  color: #334155;
+}
+
+.hero-description {
+  max-width: 650px;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #475569;
+}
+
+.hero-skills {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 12px;
-  margin: 24px 0;
-  max-width: 450px;
+  margin-top: 28px;
 }
 
-.topic-form input {
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font: inherit;
+.hero-skills span {
+  padding: 10px 16px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.topic-form button {
-  padding: 12px;
-  border: none;
-  border-radius: 6px;
-  background: #2563eb;
-  color: white;
-  cursor: pointer;
+
+.hero-cta {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 14px 24px;
+
+  background-color: #2563eb;
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
 }
 
-.topic-form button:disabled {
-  background: #94a3b8;
-  cursor: not-allowed;
+.hero-cta:hover {
+  background-color: #1d4ed8;
 }
+
+.hero-cta:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 4px;
+}
+
+
+/* ### Understand the CSS */
+
+/* **`display: inline-block`** allows an anchor to behave like an inline element while accepting padding and layout dimensions.
+
+**`:hover`** changes its appearance when the pointer moves over it.
+
+**`:focus-visible`** provides a visible focus indicator for keyboard navigation.
+
+**`transition`** makes the background-color change smoother. */

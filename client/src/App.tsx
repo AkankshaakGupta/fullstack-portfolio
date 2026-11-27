@@ -1,208 +1,138 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { LearningCard } from "./components/LearningCard";
+import { Hero } from "./components/Hero";
+import { Header } from "./components/Header/Header";
+import { Footer } from "./components/Footer/Footer";
+import { FeaturedWork } from "./components/FeaturedWork/FeaturedWork";
+import { About, type Strength } from "./components/About/About";
+import { Skills, type SkillGroup } from "./components/Skills/Skills";
+import { Contact } from "./components/Contact/Contact";
 import "./App.css";
 
-type LearningTopic = {
-  id: number;
-  title: string;
-  day: number;
-  status: "Completed" | "In Progress";
-};
-
-function isLearningTopic(value: unknown): value is LearningTopic {
-  if (typeof value !== "object" || value === null) {
-    return false;
-  }
-
-  const topic = value as Record<string, unknown>;
-
-  return (
-    typeof topic.id === "number" &&
-    typeof topic.title === "string" &&
-    typeof topic.day === "number" &&
-    (topic.status === "Completed" || topic.status === "In Progress")
-  );
-}
-
-const initialTopics: LearningTopic[] = [
-  {
-    id: 1,
-    title: "JSX Basics",
-    day: 2,
-    status: "Completed",
-  },
-  {
-    id: 2,
-    title: "Functional Components",
-    day: 2,
-    status: "Completed",
-  },
-  {
-    id: 3,
-    title: "React Props",
-    day: 2,
-    status: "Completed",
-  },
-  {
-    id: 4,
-    title: "Rendering Lists",
-    day: 2,
-    status: "Completed",
-  },
-  {
-    id: 5,
-    title: "React Keys",
-    day: 2,
-    status: "In Progress",
-  },
-];
-
-const STORAGE_KEY = "akanksha-portfolio-learning-topics";
-
 function App() {
-  const [learningTopics, setLearningTopics] = useState<LearningTopic[]>(() => {
-    try {
-      const savedTopics = localStorage.getItem(STORAGE_KEY);
+  const technologies = [
+    "Angular",
+    "React",
+    "TypeScript",
+    "JavaScript",
+    "RxJS",
+    "HTML/CSS",
+  ];
 
-      if (savedTopics === null) {
-        return initialTopics;
-      }
+  const skillGroups: SkillGroup[] = [
+    {
+      id: "core-frontend",
+      title: "Core Frontend",
+      skills: ["Angular", "TypeScript", "JavaScript", "RxJS", "HTML5", "CSS3"],
+    },
+    {
+      id: "react-ui",
+      title: "React & UI Development",
+      skills: ["React", "Component Design", "Responsive Design", "CSS Modules"],
+    },
+    {
+      id: "engineering",
+      title: "Engineering & Integration",
+      skills: ["REST APIs", "Git", "Unit Testing", "Feature Flags"],
+    },
+  ];
 
-      const parsed: unknown = JSON.parse(savedTopics);
+  const featuredProjects = [
+    {
+      id: 1,
+      title: "Multiple Partial Capture",
+      description:
+        "Built payment capture workflows with frontend validation and REST API integration while preserving existing payment flows.",
+      technologies: ["Angular", "TypeScript", "REST APIs"],
+      highlights: [
+        "Developed a dedicated UI for multiple partial captures.",
+        "Integrated API changes and frontend validations.",
+        "Preserved the existing full-capture workflow.",
+        "Supported controlled rollout using feature flags.",
+      ],
+    },
+    {
+      id: 2,
+      title: "Runtime Configuration Manager",
+      description:
+        "Developed configuration management UI and runtime configuration loading features for enterprise applications.",
+      technologies: ["React", "TypeScript", "REST APIs"],
+      highlights: [
+        "Developed configuration management UI features using React.",
+        "Worked with environment-specific configuration loading.",
+        "Implemented retry and fallback handling.",
+      ],
+    },
+    {
+      id: 3,
+      title: "Transaction List Optimization",
+      description:
+        "Improved transaction browsing through search, date-based filtering, and pagination.",
+      technologies: ["Angular", "TypeScript", "REST APIs"],
+      highlights: [
+        "Implemented search and filtering functionality.",
+        "Added pagination for large transaction datasets.",
+        "Improved loading, empty, and error states.",
+      ],
+    },
+  ];
 
-      if (Array.isArray(parsed) && parsed.every(isLearningTopic)) {
-        return parsed;
-      }
+  const aboutSummary =
+    "I'm a frontend engineer with 3.5+ years of experience " +
+    "developing enterprise applications in the fintech domain. " +
+    "My work includes payment workflows, transaction management, " +
+    "API integration, and reusable UI components.";
 
-      return initialTopics;
-    } catch (error) {
-      console.error("Failed to load saved topics:", error);
-      return initialTopics;
-    }
-  });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(learningTopics));
-    } catch (error) {
-      console.error("Failed to save learning topics:", error);
-    }
-  }, [learningTopics]);
-
-  const [newTopicTitle, setNewTopicTitle] = useState("");
-  const totalTopics = learningTopics.length;
-
-  const completedTopics = learningTopics.filter(
-    (topic) => topic.status === "Completed",
-  ).length;
-
-  const progressPercentage =
-    totalTopics === 0 ? 0 : Math.round((completedTopics / totalTopics) * 100);
-
-  function handleDeleteTopic(id: number) {
-    setLearningTopics((previousTopics) =>
-      previousTopics.filter((topic) => topic.id !== id),
-    );
-  }
-
-  function handleAddTopic(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const title = newTopicTitle.trim();
-
-    if (!title) {
-      return;
-    }
-
-    setLearningTopics((previousTopics) => {
-      const nextId =
-        previousTopics.reduce((maxId, topic) => Math.max(maxId, topic.id), 0) +
-        1;
-
-      const newTopic: LearningTopic = {
-        id: nextId,
-        title,
-        day: 2,
-        status: "In Progress",
-      };
-
-      return [...previousTopics, newTopic];
-    });
-
-    setNewTopicTitle("");
-  }
-
-  function toggleTopicStatus(id: number) {
-    setLearningTopics((previousTopics) =>
-      previousTopics.map((topic) => {
-        if (topic.id !== id) {
-          return topic;
-        }
-
-        const newStatus: LearningTopic["status"] =
-          topic.status === "Completed" ? "In Progress" : "Completed";
-
-        return {
-          ...topic,
-          status: newStatus,
-        };
-      }),
-    );
-  }
+  const strengths: Strength[] = [
+    {
+      id: "ownership",
+      title: "Feature Ownership",
+      description: "Frontend development from requirements through testing.",
+    },
+    {
+      id: "enterprise-ui",
+      title: "Enterprise UI",
+      description: "Reusable components and complex transaction workflows.",
+    },
+    {
+      id: "performance",
+      title: "Performance",
+      description:
+        "Transaction search, filtering, and pagination improvements.",
+    },
+    {
+      id: "collaboration",
+      title: "Collaboration",
+      description: "Backend coordination, code reviews, and sprint delivery.",
+    },
+  ];
 
   return (
-    <main className="app">
-      <h1>Akanksha Gupta Portfolio</h1>
+    <>
+      <Header />
 
-      <h2>React Learning Topics</h2>
-
-      <section className="progress-section">
-        <h3>Learning Progress</h3>
-
-        <p>Total Topics: {totalTopics}</p>
-
-        <p>Completed Topics: {completedTopics}</p>
-
-        <p>Progress: {progressPercentage}%</p>
-
-        <progress
-          value={completedTopics}
-          max={totalTopics || 1}
-          aria-label="Learning topics completed"
-        />
-      </section>
-
-      <form onSubmit={handleAddTopic} className="topic-form">
-        <label htmlFor="new-topic-title">Add New Learning Topic</label>
-
-        <input
-          id="new-topic-title"
-          type="text"
-          placeholder="Enter a topic name"
-          value={newTopicTitle}
-          onChange={(event) => setNewTopicTitle(event.target.value)}
+      <main className="app">
+        <Hero
+          name="Akanksha Gupta"
+          role="Frontend Engineer"
+          greeting="Hello, I'm a Frontend Engineer"
+          description="Frontend Engineer with 3.5+ years of experience building scalable web applications in the fintech domain."
+          technologies={technologies}
         />
 
-        <button type="submit" disabled={!newTopicTitle.trim()}>
-          Add Topic
-        </button>
-      </form>
+        <Skills groups={skillGroups} />
 
-      {learningTopics.length === 0 && (
-        <p role="status">No learning topics available. Add your first topic!</p>
-      )}
+        <FeaturedWork projects={featuredProjects} />
 
-      {learningTopics.map((topic) => (
-        <LearningCard
-          key={topic.id}
-          title={topic.title}
-          day={topic.day}
-          status={topic.status}
-          onToggleStatus={() => toggleTopicStatus(topic.id)}
-          onDelete={() => handleDeleteTopic(topic.id)}
+        <About summary={aboutSummary} strengths={strengths} />
+
+        <Contact
+          heading="Interested in working together?"
+          description="I'm open to discussing frontend engineering opportunities, technical challenges, and professional collaborations."
+          linkedinUrl="https://www.linkedin.com/in/akanksha-gupta-frontend-engineer/"
         />
-      ))}
-    </main>
+      </main>
+
+      <Footer name="Akanksha Gupta" role="Frontend Engineer" />
+    </>
   );
 }
 

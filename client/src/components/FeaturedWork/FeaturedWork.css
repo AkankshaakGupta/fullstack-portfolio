@@ -1,0 +1,214 @@
+
+.featured-work {
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 40px 0;
+}
+
+.featured-work h2 {
+  font-size: 32px;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.work-intro {
+  color: #64748b;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.work-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.work-card h3 {
+  color: #0f172a;
+  font-size: 20px;
+  margin-top: 0;
+}
+
+.work-card p {
+  color: #475569;
+  line-height: 1.7;
+}
+
+.work-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.work-technologies span {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.work-details-toggle {
+  margin-top: 20px;
+  padding: 10px 16px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #2563eb;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.work-details-toggle:hover {
+  background-color: #eff6ff;
+}
+
+.work-details-toggle:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.work-details {
+  margin-top: 20px;
+  padding: 16px;
+  background-color: #f1f5f9;
+  border-radius: 8px;
+}
+
+.work-details h4 {
+  margin: 0 0 12px;
+  color: #0f172a;
+}
+
+.work-details ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.work-details li {
+  margin-bottom: 8px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+
+.work-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filter-button {
+  padding: 10px 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #334155;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.filter-button:hover {
+  background-color: #eff6ff;
+}
+
+.filter-button.active {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.filter-button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.work-count {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.work-empty {
+  padding: 24px;
+  background-color: #f1f5f9;
+  border-radius: 8px;
+  color: #475569;
+  text-align: center;
+}
+
+
+.work-search {
+  margin: 24px 0;
+  max-width: 500px;
+}
+
+.work-search label {
+  display: block;
+  margin-bottom: 10px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.search-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.search-controls input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.search-controls input:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.search-controls button {
+  padding: 10px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  cursor: pointer;
+}
+
+.search-controls button:hover {
+  background: #eff6ff;
+}
+
+.search-controls button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .search-controls {
+    flex-direction: column;
+  }
+}
+

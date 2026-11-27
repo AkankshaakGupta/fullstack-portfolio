@@ -7,3 +7,14 @@ body {
   min-width: 320px;
   font-family: Arial, sans-serif;
 }
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
