@@ -1,0 +1,101 @@
+
+import { useEffect, useState } from 'react';
+
+import {
+  getProjectById,
+  ProjectApiError,
+} from '../services/projectsApi';
+
+import type { WorkItem } from '../types/project';
+
+type ProjectState =
+  | { status: 'loading' }
+  | { status: 'success'; project: WorkItem }
+  | {
+      status: 'error';
+      message: string;
+      canRetry: boolean;
+    };
+
+export function useProject(id: string) {
+  const [state, setState] = useState<ProjectState>({
+    status: 'loading',
+  });
+
+  const [requestVersion, setRequestVersion] =
+    useState(0);
+
+  function retry() {
+    setState({ status: 'loading' });
+
+    setRequestVersion(
+      (previousVersion) => previousVersion + 1
+    );
+  }
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadProject() {
+      try {
+        const project = await getProjectById(
+          id,
+          controller.signal
+        );
+
+        if (controller.signal.aborted) {
+          return;
+        }
+
+        setState({
+          status: 'success',
+          project,
+        });
+      } catch (error) {
+        if (controller.signal.aborted) {
+          return;
+        }
+
+        let message =
+          'Unable to load project. Please try again later.';
+
+        let canRetry = true;
+
+        if (error instanceof ProjectApiError) {
+          if (error.status === 404) {
+            message =
+              'The requested project does not exist.';
+
+            canRetry = false;
+          } else if (error.status === 400) {
+            message = 'Invalid project ID.';
+
+            canRetry = false;
+          }
+        }
+
+        console.error(
+          'Error loading project:',
+          error
+        );
+
+        setState({
+          status: 'error',
+          message,
+          canRetry,
+        });
+      }
+    }
+
+    void loadProject();
+
+    return () => {
+      controller.abort();
+    };
+  }, [id, requestVersion]);
+
+  return {
+    state,
+    retry,
+  };
+}

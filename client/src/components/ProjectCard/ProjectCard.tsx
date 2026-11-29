@@ -1,22 +1,15 @@
-
-import { useState } from 'react';
-
-export type WorkItem = {
-  id: number;
-  title: string;
-  description: string;
-  technologies: string[];
-  highlights: string[];
-};
+import type { WorkItem } from "../../types/project";
+import { Link, useLocation  } from "react-router";
+import { useState } from "react";
 
 type ProjectCardProps = {
   project: WorkItem;
 };
 
-export function ProjectCard({
-  project,
-}: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const [showDetails, setShowDetails] = useState(false);
+
+  const location = useLocation();
 
   function toggleDetails() {
     setShowDetails((previous) => !previous);
@@ -30,20 +23,33 @@ export function ProjectCard({
 
       <div className="work-technologies">
         {project.technologies.map((technology) => (
-          <span key={technology}>
-            {technology}
-          </span>
+          <span key={technology}>{technology}</span>
         ))}
       </div>
 
-      <button
-        type="button"
-        className="work-details-toggle"
-        onClick={toggleDetails}
-        aria-expanded={showDetails}
-      >
-        {showDetails ? 'Hide Details' : 'View Details'}
-      </button>
+      <div className="work-card-actions">
+        <button
+          type="button"
+          className="work-details-toggle"
+          onClick={toggleDetails}
+          aria-expanded={showDetails}
+        >
+          {showDetails ? "Hide Details" : "View Details"}
+        </button>
+
+       
+<Link
+  to={`/projects/${project.id}`}
+  state={{
+    portfolioSearch: location.search,
+  }}
+  className="project-page-link"
+  aria-label={`Open Project: ${project.title}`}
+>
+  Open Project →
+</Link>
+
+      </div>
 
       {showDetails && (
         <div className="work-details">
@@ -51,9 +57,7 @@ export function ProjectCard({
 
           <ul>
             {project.highlights.map((highlight) => (
-              <li key={highlight}>
-                {highlight}
-              </li>
+              <li key={highlight}>{highlight}</li>
             ))}
           </ul>
         </div>

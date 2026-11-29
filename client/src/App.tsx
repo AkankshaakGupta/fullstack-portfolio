@@ -5,6 +5,7 @@ import { FeaturedWork } from "./components/FeaturedWork/FeaturedWork";
 import { About, type Strength } from "./components/About/About";
 import { Skills, type SkillGroup } from "./components/Skills/Skills";
 import { Contact } from "./components/Contact/Contact";
+import { useProjects } from "./hooks/useProjects";
 import "./App.css";
 
 function App() {
@@ -16,6 +17,12 @@ function App() {
     "RxJS",
     "HTML/CSS",
   ];
+
+  const {
+    projects: featuredProjects,
+    status: projectsStatus,
+    retry: retryProjects,
+  } = useProjects();
 
   const skillGroups: SkillGroup[] = [
     {
@@ -32,46 +39,6 @@ function App() {
       id: "engineering",
       title: "Engineering & Integration",
       skills: ["REST APIs", "Git", "Unit Testing", "Feature Flags"],
-    },
-  ];
-
-  const featuredProjects = [
-    {
-      id: 1,
-      title: "Multiple Partial Capture",
-      description:
-        "Built payment capture workflows with frontend validation and REST API integration while preserving existing payment flows.",
-      technologies: ["Angular", "TypeScript", "REST APIs"],
-      highlights: [
-        "Developed a dedicated UI for multiple partial captures.",
-        "Integrated API changes and frontend validations.",
-        "Preserved the existing full-capture workflow.",
-        "Supported controlled rollout using feature flags.",
-      ],
-    },
-    {
-      id: 2,
-      title: "Runtime Configuration Manager",
-      description:
-        "Developed configuration management UI and runtime configuration loading features for enterprise applications.",
-      technologies: ["React", "TypeScript", "REST APIs"],
-      highlights: [
-        "Developed configuration management UI features using React.",
-        "Worked with environment-specific configuration loading.",
-        "Implemented retry and fallback handling.",
-      ],
-    },
-    {
-      id: 3,
-      title: "Transaction List Optimization",
-      description:
-        "Improved transaction browsing through search, date-based filtering, and pagination.",
-      technologies: ["Angular", "TypeScript", "REST APIs"],
-      highlights: [
-        "Implemented search and filtering functionality.",
-        "Added pagination for large transaction datasets.",
-        "Improved loading, empty, and error states.",
-      ],
     },
   ];
 
@@ -120,7 +87,47 @@ function App() {
 
         <Skills groups={skillGroups} />
 
-        <FeaturedWork projects={featuredProjects} />
+        {projectsStatus === "loading" && (
+          <section
+            id="work"
+            className="featured-work"
+            aria-labelledby="work-loading-heading"
+          >
+            <h2 id="work-loading-heading">Featured Work</h2>
+            <p role="status">Loading projects...</p>
+          </section>
+        )}
+
+        {projectsStatus === "error" && (
+          <section
+            id="work"
+            className="featured-work"
+            aria-labelledby="work-error-heading"
+          >
+            <h2 id="work-error-heading">Featured Work</h2>
+
+            <div className="projects-error">
+              <h3>Unable to load projects</h3>
+
+              <p role="alert">
+                Something went wrong while retrieving projects. Please try
+                again.
+              </p>
+
+              <button
+                type="button"
+                className="projects-retry-button"
+                onClick={retryProjects}
+              >
+                Try Again
+              </button>
+            </div>
+          </section>
+        )}
+
+        {projectsStatus === "success" && (
+          <FeaturedWork projects={featuredProjects} />
+        )}
 
         <About summary={aboutSummary} strengths={strengths} />
 
