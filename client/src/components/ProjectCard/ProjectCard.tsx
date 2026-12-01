@@ -1,5 +1,5 @@
 import type { WorkItem } from "../../types/project";
-import { Link, useLocation  } from "react-router";
+import { Link, useLocation } from "react-router";
 import { useState } from "react";
 
 type ProjectCardProps = {
@@ -37,18 +37,16 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {showDetails ? "Hide Details" : "View Details"}
         </button>
 
-       
-<Link
-  to={`/projects/${project.id}`}
-  state={{
-    portfolioSearch: location.search,
-  }}
-  className="project-page-link"
-  aria-label={`Open Project: ${project.title}`}
->
-  Open Project →
-</Link>
-
+        <Link
+          to={`/projects/${project.id}`}
+          state={{
+            portfolioSearch: location.search,
+          }}
+          className="project-page-link"
+          aria-label={`Open Project: ${project.title}`}
+        >
+          Open Project →
+        </Link>
       </div>
 
       {showDetails && (

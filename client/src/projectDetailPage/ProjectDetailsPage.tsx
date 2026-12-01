@@ -1,6 +1,7 @@
 import { Link, useParams, useLocation } from "react-router";
 
 import { useProject } from "../hooks/useProject";
+import { StatusMessage } from "../components/ui/StatusMessage/StatusMessage";
 
 import "./ProjectDetailsPage.css";
 
@@ -27,7 +28,7 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
   const { state, retry } = useProject(id);
 
   return (
-    <main className="project-details-page">
+    <main id="main-content" tabIndex={-1} className="project-details-page">
       <Link
         to={{
           pathname: "/",
@@ -42,25 +43,23 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
         <section>
           <h1>Project Details</h1>
 
-          <p role="status">Loading project...</p>
+          <StatusMessage
+            status="loading"
+            message="Loading project..."
+            description="Retrieving project details."
+          />
         </section>
       )}
 
       {state.status === "error" && (
-        <section className="project-page-error">
+        <section>
           <h1>Unable to load project</h1>
 
-          <p role="alert">{state.message}</p>
-
-          {state.canRetry && (
-            <button
-              type="button"
-              className="project-page-retry"
-              onClick={retry}
-            >
-              Try Again
-            </button>
-          )}
+          <StatusMessage
+            status="error"
+            message={state.message}
+            onRetry={state.canRetry ? retry : undefined}
+          />
         </section>
       )}
 
@@ -106,7 +105,7 @@ export function ProjectDetailsPage() {
 
   if (!id) {
     return (
-      <main className="project-details-page">
+      <main id="main-content" tabIndex={-1} className="project-details-page">
         <h1>Invalid project ID</h1>
 
         <Link

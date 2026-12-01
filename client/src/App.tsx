@@ -1,4 +1,4 @@
-import { Hero } from "./components/Hero";
+import { Hero } from "./components/Hero/Hero";
 import { Header } from "./components/Header/Header";
 import { Footer } from "./components/Footer/Footer";
 import { FeaturedWork } from "./components/FeaturedWork/FeaturedWork";
@@ -6,6 +6,7 @@ import { About, type Strength } from "./components/About/About";
 import { Skills, type SkillGroup } from "./components/Skills/Skills";
 import { Contact } from "./components/Contact/Contact";
 import { useProjects } from "./hooks/useProjects";
+import { StatusMessage } from "./components/ui/StatusMessage/StatusMessage";
 import "./App.css";
 
 function App() {
@@ -74,9 +75,13 @@ function App() {
 
   return (
     <>
+    <div className="app">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Header />
 
-      <main className="app">
+      <main id="main-content" tabIndex={-1} >
         <Hero
           name="Akanksha Gupta"
           role="Frontend Engineer"
@@ -94,7 +99,12 @@ function App() {
             aria-labelledby="work-loading-heading"
           >
             <h2 id="work-loading-heading">Featured Work</h2>
-            <p role="status">Loading projects...</p>
+
+            <StatusMessage
+              status="loading"
+              message="Loading projects..."
+              description="Retrieving project information."
+            />
           </section>
         )}
 
@@ -106,22 +116,12 @@ function App() {
           >
             <h2 id="work-error-heading">Featured Work</h2>
 
-            <div className="projects-error">
-              <h3>Unable to load projects</h3>
-
-              <p role="alert">
-                Something went wrong while retrieving projects. Please try
-                again.
-              </p>
-
-              <button
-                type="button"
-                className="projects-retry-button"
-                onClick={retryProjects}
-              >
-                Try Again
-              </button>
-            </div>
+            <StatusMessage
+              status="error"
+              message="Unable to load projects."
+              description="Something went wrong while retrieving projects. Please try again."
+              onRetry={retryProjects}
+            />
           </section>
         )}
 
@@ -139,6 +139,7 @@ function App() {
       </main>
 
       <Footer name="Akanksha Gupta" role="Frontend Engineer" />
+      </div>
     </>
   );
 }

@@ -1,20 +1,135 @@
-* {
+/* Global box-sizing reset */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+/* Root document */
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-width: 320px;
-  font-family: Arial, sans-serif;
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
 }
 
-
-html {
-  scroll-behavior: smooth;
+#root {
+  min-height: 100vh;
 }
+
+/* Base typography */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-heading);
+  line-height: var(--line-height-tight);
+  margin-top: 0;
+}
+
+p {
+  margin-top: 0;
+}
+
+/* Form elements */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Responsive media */
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Links */
+
+a {
+  color: var(--color-primary);
+}
+
+/* Keyboard accessibility */
+
+:focus-visible {
+  outline:
+    var(--focus-width)
+    solid
+    var(--color-focus-light);
+
+  outline-offset: var(--focus-offset);
+}
+
+/* Text selection */
+
+::selection {
+  background-color: var(--color-selection-bg);
+  color: var(--color-selection-text);
+}
+
+/* Respect reduced-motion preferences */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 }
+
+
+/* =========================
+   Accessible skip navigation
+   ========================= */
+
+.skip-link {
+  position: fixed;
+
+  top: var(--space-3);
+  left: var(--space-3);
+
+  z-index: 1000;
+
+  padding: var(--space-3) var(--space-4);
+
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+
+  border-radius: var(--radius-md);
+
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+
+  outline:
+    var(--focus-width)
+    solid
+    var(--color-focus-light);
+
+  outline-offset: var(--focus-offset);
+}
+

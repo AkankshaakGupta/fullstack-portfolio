@@ -1,9 +1,9 @@
 
 .contact-section {
-  max-width: 1000px;
-  margin: 60px auto;
-  padding: 60px 32px;
-  background-color: #14243d;
+  max-width: var(--container-width);
+  margin: var(--section-padding) auto;
+  padding: var(--section-padding) 32px;
+  background-color: var(--color-navy);
   border-radius: 16px;
   text-align: center;
 }
@@ -14,51 +14,55 @@
 }
 
 .contact-label {
-  color: #93c5fd;
+  color: var(--color-focus);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
 .contact-section h2 {
-  color: #ffffff;
+  color: var(--color-white);
   font-size: clamp(28px, 4vw, 40px);
   margin: 20px 0;
 }
 
 .contact-description {
-  color: #cbd5e1;
+  color: var(--color-border-strong);
   font-size: 17px;
   line-height: 1.8;
   margin-bottom: 32px;
 }
+
 
 .contact-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  padding: 14px 24px;
-  border-radius: 8px;
+  padding: 14px var(--space-6);
+  border-radius: var(--radius-md);
 
-  background-color: #2563eb;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-white);
 
-  font-size: 16px;
-  font-weight: 600;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
   text-decoration: none;
 
-  transition: background-color 0.2s ease;
+  transition:
+    background-color var(--transition-fast);
 }
 
 .contact-button:hover {
-  background-color: #1d4ed8;
+  background-color: var(--color-primary-hover);
 }
 
 .contact-button:focus-visible {
-  outline: 3px solid #93c5fd;
-  outline-offset: 4px;
+  outline:
+    var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
 }
+
 
 @media (max-width: 600px) {
   .contact-section {

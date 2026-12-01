@@ -1,87 +1,15 @@
 .app {
   min-height: 100vh;
-  padding: 60px 24px;
-  background: #f8fafc;
+  padding: var(--section-padding) var(--page-gutter);
+  background: var(--color-surface-subtle);
 }
 
-.hero {
-  max-width: 1000px;
-  margin: 70px auto;
+/* =========================
+   Responsive layout
+   ========================= */
+
+@media (max-width: 600px) {
+  .app {
+    padding: var(--section-padding-mobile) var(--page-gutter-mobile);
+  }
 }
-
-.hero-greeting {
-  color: #2563eb;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.hero h1 {
-  font-size: clamp(40px, 6vw, 64px);
-  margin: 16px 0;
-  color: #0f172a;
-}
-
-.hero h2 {
-  font-size: 28px;
-  color: #334155;
-}
-
-.hero-description {
-  max-width: 650px;
-  font-size: 18px;
-  line-height: 1.8;
-  color: #475569;
-}
-
-.hero-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.hero-skills span {
-  padding: 10px 16px;
-  background: #dbeafe;
-  color: #1d4ed8;
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-
-.hero-cta {
-  display: inline-block;
-  margin-top: 32px;
-  padding: 14px 24px;
-
-  background-color: #2563eb;
-  color: #ffffff;
-
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
-
-  border-radius: 8px;
-  transition: background-color 0.2s ease;
-}
-
-.hero-cta:hover {
-  background-color: #1d4ed8;
-}
-
-.hero-cta:focus-visible {
-  outline: 3px solid #93c5fd;
-  outline-offset: 4px;
-}
-
-
-/* ### Understand the CSS */
-
-/* **`display: inline-block`** allows an anchor to behave like an inline element while accepting padding and layout dimensions.
-
-**`:hover`** changes its appearance when the pointer moves over it.
-
-**`:focus-visible`** provides a visible focus indicator for keyboard navigation.
-
-**`transition`** makes the background-color change smoother. */

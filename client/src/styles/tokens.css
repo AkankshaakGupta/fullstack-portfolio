@@ -1,0 +1,201 @@
+:root {
+  /* =========================
+     Brand colors
+     ========================= */
+
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-light: #dbeafe;
+  --color-primary-subtle: #eff6ff;
+  --color-accent: #93c5fd;
+
+  /* =========================
+     Navigation colors
+     ========================= */
+
+  --color-navy: #14243d;
+  --color-navy-hover: #253b56;
+  --color-nav-text: #e2e8f0;
+  --color-nav-muted: #cbd5e1;
+  --color-nav-border: #334155;
+
+  /* =========================
+     Neutral colors
+     ========================= */
+
+  --color-heading: #0f172a;
+  --color-text: #475569;
+  --color-text-secondary: #334155;
+  --color-muted: #64748b;
+
+  --color-white: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-surface-subtle: #f8fafc;
+
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* =========================
+     Feedback colors
+     ========================= */
+
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+  --color-warning: #d97706;
+  --color-focus: #93c5fd;
+
+  /* =========================
+     Typography
+     ========================= */
+
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-md: 18px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+  --font-size-3xl: 40px;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* =========================
+     Spacing
+     ========================= */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-15: 60px;
+
+  /* =========================
+     Border radius
+     ========================= */
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* =========================
+     Layout
+     ========================= */
+
+  --container-width: 1000px;
+  --navigation-width: 1100px;
+
+  /* =========================
+     Transitions and focus
+     ========================= */
+
+  --transition-fast: 0.2s ease;
+
+  --focus-width: 3px;
+  --focus-offset: 4px;
+
+  /* Font family */
+  --font-family-base:
+    "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Line heights */
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.8;
+
+  /* Application layout */
+  --section-padding: 60px;
+  --section-padding-mobile: 32px;
+  --page-gutter: 24px;
+  --page-gutter-mobile: 20px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.1);
+
+  --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.12);
+
+  /* Semantic accessibility tokens */
+  --color-focus-light: var(--color-primary);
+  --color-focus-dark: var(--color-accent);
+
+  /* Text selection */
+  --color-selection-bg: var(--color-primary-light);
+  --color-selection-text: var(--color-heading);
+
+  color-scheme: light;
+
+  --color-on-primary: #ffffff;
+
+  /* Responsive grid */
+  --grid-gap: var(--space-6);
+  --project-card-min-width: 280px;
+  --skill-card-min-width: 240px;
+
+  /* Fluid typography */
+  --font-size-hero: clamp(2rem, 5vw, 3.5rem);
+
+  --font-size-section-heading: clamp(1.5rem, 3vw, 2rem);
+
+  /* Card spacing */
+  --card-padding: var(--space-6);
+}
+
+/* =========================
+   Dark theme overrides
+   ========================= */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Primary colors */
+
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-primary-light: #172e4b;
+  --color-primary-subtle: #16263b;
+
+  --color-on-primary: #0f172a;
+
+  /* Neutral colors */
+
+  --color-heading: #f1f5f9;
+  --color-text: #cbd5e1;
+  --color-text-secondary: #cbd5e1;
+  --color-muted: #94a3b8;
+
+  /* Background surfaces */
+
+  --color-surface: #0f172a;
+  --color-surface-muted: #1e293b;
+  --color-surface-subtle: #111c30;
+
+  /* Borders */
+
+  --color-border: #334155;
+  --color-border-strong: #64748b;
+
+  /* Feedback */
+
+  --color-error: #fca5a5;
+  --color-success: #86efac;
+  --color-warning: #fcd34d;
+
+  /* Shadows */
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+}

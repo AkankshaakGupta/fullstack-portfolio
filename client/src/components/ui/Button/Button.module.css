@@ -1,0 +1,65 @@
+
+/* =========================
+   Base button
+   ========================= */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: var(--space-2);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+/* =========================
+   Variants
+   ========================= */
+
+/* =========================
+   Sizes
+   ========================= */
+
+/* =========================
+   Disabled state
+   ========================= */
+
+.button:disabled {
+  background-color: var(--color-border);
+  color: var(--color-muted);
+  border-color: var(--color-border-strong);
+
+  cursor: not-allowed;
+}
+
+/* =========================
+   Accessibility
+   ========================= */
+
+.button:focus-visible {
+  outline:
+    var(--focus-width)
+    solid
+    var(--color-focus-light);
+
+  outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

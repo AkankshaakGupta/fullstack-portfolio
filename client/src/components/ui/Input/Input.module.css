@@ -1,0 +1,116 @@
+
+/* =========================
+   Field container
+   ========================= */
+
+.field {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* =========================
+   Label
+   ========================= */
+
+.label {
+  color: var(--color-heading);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* =========================
+   Input
+   ========================= */
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+
+  padding: var(--space-3) var(--space-4);
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: var(--line-height-normal);
+
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.input::placeholder {
+  color: var(--color-muted);
+}
+
+.input:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.input:focus-visible {
+  border-color: var(--color-primary);
+
+  outline:
+    var(--focus-width)
+    solid
+    var(--color-focus-light);
+
+  outline-offset: var(--focus-offset);
+}
+
+/* =========================
+   Validation state
+   ========================= */
+
+.invalid,
+.invalid:hover:not(:disabled),
+.invalid:focus-visible,
+.input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+/* =========================
+   Supporting text
+   ========================= */
+
+.hint {
+  margin: 0;
+
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+.error {
+  margin: 0;
+
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+/* =========================
+   Disabled state
+   ========================= */
+
+.input:disabled {
+  background-color: var(--color-surface-muted);
+  color: var(--color-muted);
+
+  cursor: not-allowed;
+}
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .input {
+    transition: none;
+  }
+}
