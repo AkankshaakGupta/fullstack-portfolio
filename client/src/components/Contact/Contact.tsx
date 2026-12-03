@@ -1,5 +1,5 @@
-
-import './Contact.css';
+import "./Contact.css";
+import { ContactForm } from "./ContactForm";
 
 type ContactProps = {
   heading: string;
@@ -7,11 +7,7 @@ type ContactProps = {
   linkedinUrl: string;
 };
 
-export function Contact({
-  heading,
-  description,
-  linkedinUrl,
-}: ContactProps) {
+export function Contact({ heading, description, linkedinUrl }: ContactProps) {
   return (
     <section
       id="contact"
@@ -19,17 +15,11 @@ export function Contact({
       aria-labelledby="contact-heading"
     >
       <div className="contact-container">
-        <p className="contact-label">
-          LET'S CONNECT
-        </p>
+        <p className="contact-label">LET'S CONNECT</p>
 
-        <h2 id="contact-heading">
-          {heading}
-        </h2>
+        <h2 id="contact-heading">{heading}</h2>
 
-        <p className="contact-description">
-          {description}
-        </p>
+        <p className="contact-description">{description}</p>
 
         <a
           href={linkedinUrl}
@@ -41,6 +31,7 @@ export function Contact({
           <span aria-hidden="true"> ↗</span>
         </a>
       </div>
+      <ContactForm />
     </section>
   );
 }

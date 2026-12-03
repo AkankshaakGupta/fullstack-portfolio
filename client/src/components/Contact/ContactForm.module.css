@@ -1,0 +1,188 @@
+
+/* =========================
+   Contact form container
+   ========================= */
+
+.form {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-5);
+
+  width: 100%;
+  max-width: 640px;
+  min-width: 0;
+
+  margin: var(--space-8) auto 0;
+  padding: var(--space-8);
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-sm);
+
+  text-align: left;
+}
+
+/* =========================
+   Introduction
+   ========================= */
+
+.heading {
+  margin: 0;
+
+  color: var(--color-heading);
+
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.intro {
+  margin: 0;
+
+  color: var(--color-text);
+
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+}
+
+.instructions {
+  margin: 0;
+
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* =========================
+   Message field
+   ========================= */
+
+.messageField {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.characterCount {
+  margin: 0;
+
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+
+  text-align: right;
+}
+
+/* =========================
+   Form actions
+   ========================= */
+
+.actions {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* =========================
+   Temporary feedback
+   ========================= */
+
+.feedback {
+  margin: 0;
+  padding: var(--space-3);
+
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  font-size: var(--font-size-sm);
+}
+
+/* =========================
+   Responsive layout
+   ========================= */
+
+@media (max-width: 600px) {
+  .form {
+    padding: var(--space-5);
+    gap: var(--space-4);
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+
+
+/* Form-level validation feedback */
+
+.formError {
+  margin: 0;
+  padding: var(--space-3);
+
+  background-color: var(--color-surface-muted);
+  color: var(--color-error);
+
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+/* Avoid spacing from empty live regions */
+
+.form > [role="alert"]:empty,
+.form > [role="status"]:empty {
+  margin: 0;
+  height: 0;
+}
+
+
+/* Submission confirmation */
+
+.successFeedback {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-2);
+
+  border-color: var(--color-success);
+}
+
+.successFeedback p {
+  margin: 0;
+}
+
+.feedbackHeading {
+  color: var(--color-success);
+  font-weight: var(--font-weight-semibold);
+}
+
+.referenceId {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+
+  overflow-wrap: anywhere;
+}
+
+.successFeedback:focus {
+  outline:
+    var(--focus-width)
+    solid
+    var(--color-focus-light);
+
+  outline-offset: var(--focus-offset);
+}
+
+
