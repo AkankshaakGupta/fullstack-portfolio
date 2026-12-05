@@ -1,12 +1,14 @@
 import type { WorkItem } from "../../types/project";
 import { Link, useLocation } from "react-router";
 import { useState } from "react";
+import { memo } from "react";
 
 type ProjectCardProps = {
   project: WorkItem;
 };
 
-export function ProjectCard({ project }: ProjectCardProps) {
+// function ProjectCard({ project }: ProjectCardProps) {
+function ProjectCardComponent({ project }: ProjectCardProps) {
   const [showDetails, setShowDetails] = useState(false);
 
   const location = useLocation();
@@ -63,3 +65,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
     </article>
   );
 }
+
+export const ProjectCard = memo(ProjectCardComponent);
+
+// export default memo(ProjectCard);

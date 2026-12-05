@@ -6,6 +6,7 @@ import { Button } from "../ui/Button/Button";
 import { Input } from "../ui/Input/Input";
 import { StatusMessage } from "../ui/StatusMessage/StatusMessage";
 import "./FeaturedWork.css";
+import { filterProjects } from "../../utils/projectFilters";
 
 type FeaturedWorkProps = {
   projects: WorkItem[];
@@ -65,26 +66,14 @@ export function FeaturedWork({ projects }: FeaturedWorkProps) {
     setSearchParams(nextParams);
   }
 
-  const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const filteredProjects = projects.filter((project) => {
-    const matchesFilter =
-      selectedFilter === "All" || project.technologies.includes(selectedFilter);
+  const filteredProjects = filterProjects(
+    projects,
+    searchQuery,
+    selectedFilter
+  );
 
-    const searchableText = [
-      project.title,
-      project.description,
-      ...project.technologies,
-    ]
-      .join(" ")
-      .toLowerCase();
-
-    const matchesSearch =
-      normalizedQuery === "" || searchableText.includes(normalizedQuery);
-
-    return matchesFilter && matchesSearch;
-  });
-
+  
   return (
     <section id="work" className="featured-work" aria-labelledby="work-heading">
       <h2 id="work-heading">Featured Work</h2>

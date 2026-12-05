@@ -26,3 +26,7 @@ dist-ssr
 # Private contact submission data
 /server/data/
 /data/
+
+# Generated code coverage reports
+/client/coverage/
+/server/coverage/
