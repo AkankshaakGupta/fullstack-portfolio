@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
 
-import type { WorkItem } from "../../types/project";
+import type { Project } from "@portfolio/contracts";
 import { ProjectCard } from "../ProjectCard/ProjectCard";
 import { Button } from "../ui/Button/Button";
 import { Input } from "../ui/Input/Input";
@@ -9,7 +9,7 @@ import "./FeaturedWork.css";
 import { filterProjects } from "../../utils/projectFilters";
 
 type FeaturedWorkProps = {
-  projects: WorkItem[];
+  projects: Project[];
 };
 
 const filters = ["All", "Angular", "React"] as const;

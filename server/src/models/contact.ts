@@ -1,21 +1,10 @@
+import { ContactFieldErrors, ContactValues } from "@portfolio/contracts";
 
-// Client-submitted contact values
+export type {
+  ContactField,
+  ContactFieldErrors, ContactValues
+} from "@portfolio/contracts";
 
-export type ContactValues = {
-  name: string;
-  email: string;
-  message: string;
-};
-
-// Supported contact field names
-
-export type ContactField = keyof ContactValues;
-
-// Field-specific validation errors
-
-export type ContactFieldErrors = Partial<
-  Record<ContactField, string>
->;
 
 // Complete stored submission
 

@@ -3,6 +3,10 @@ import type {
   ContactFormValues,
   ContactFieldErrors,
 } from "../types/contact";
+import {
+  CONTACT_FIELD_LIMITS,
+  CONTACT_MESSAGE_MIN_LENGTH,
+} from "../config/contactConfig";
 
 const EMAIL_PATTERN =
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -29,7 +33,7 @@ export function validateContactForm(
 
   if (name.length === 0) {
     errors.name = "Name is required.";
-  } else if (name.length > 100) {
+  } else if (name.length > CONTACT_FIELD_LIMITS.name) {
     errors.name =
       "Name must not exceed 100 characters.";
   }
@@ -38,7 +42,7 @@ export function validateContactForm(
 
   if (email.length === 0) {
     errors.email = "Email is required.";
-  } else if (email.length > 254) {
+  } else if (email.length > CONTACT_FIELD_LIMITS.email) {
     errors.email =
       "Email must not exceed 254 characters.";
   } else if (!EMAIL_PATTERN.test(email)) {
@@ -50,10 +54,10 @@ export function validateContactForm(
 
   if (message.length === 0) {
     errors.message = "Message is required.";
-  } else if (message.length < 10) {
+  } else if (message.length < CONTACT_MESSAGE_MIN_LENGTH) {
     errors.message =
       "Message must contain at least 10 characters.";
-  } else if (message.length > 1000) {
+  } else if (message.length > CONTACT_FIELD_LIMITS.message) {
     errors.message =
       "Message must not exceed 1,000 characters.";
   }

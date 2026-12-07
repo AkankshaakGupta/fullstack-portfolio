@@ -144,3 +144,81 @@ Manual memoization and concurrent rendering techniques are applied only where ap
 - Introduce browser-based end-to-end testing.
 - Record reproducible performance benchmarks.
 - Complete production security and deployment-readiness assessments.
+
+## Advanced TypeScript & Application Architecture
+
+The application uses a modular full-stack TypeScript architecture with clear separation between presentation, state management, API communication, business logic and persistence.
+
+### Shared API Contracts
+
+A framework-independent local package, `@portfolio/contracts`, provides shared project models, contact request and response DTOs, structured response types and validation constraints.
+
+Both the React frontend and Express backend consume these contracts while maintaining independent runtime validation.
+
+### Type Safety
+
+- Strict TypeScript compiler configuration and type-safety auditing.
+- Generic utilities and strongly typed component contracts.
+- Utility and mapped types for reusable data models.
+- Discriminated unions for asynchronous and form submission states.
+- Exhaustive reducer action handling.
+- Runtime type guards for untrusted API responses.
+- Structured API errors and feature-specific error interpretation.
+
+### Frontend Architecture
+
+- Reusable and accessible UI components.
+- Component composition and native HTML prop inheritance.
+- Controlled contact form with reducer-based state management.
+- Reusable asynchronous resource handling.
+- Request cancellation and stale-response protection.
+- Route-level lazy loading with Suspense and error recovery.
+- Separate API services, custom hooks and pure utility functions.
+
+### Backend Architecture
+
+- Modular Express application factory.
+- Independent routes, controllers, services and validators.
+- Asynchronous repository-based contact persistence.
+- Server-side request validation using shared constraints.
+- Safe public error responses that avoid exposing internal implementation details.
+
+### Development Workflow
+
+Install the root, client and server dependencies before building the shared contracts package.
+
+```bash
+npm ci
+npm --prefix client ci
+npm --prefix server ci
+npm run build:shared
+npm run dev
+```
+
+Rebuild the shared package whenever its source contracts or runtime configuration change.
+
+### Quality Assurance
+
+Run the complete configured quality checks:
+
+```bash
+npm run check:all
+```
+
+Generate frontend and backend coverage reports:
+
+```bash
+npm run coverage:all
+```
+
+The project uses TypeScript, ESLint, Vitest, React Testing Library and Supertest to support compiler validation, component testing, service testing and backend integration testing.
+
+### Known Limitations and Future Improvements
+
+- Complete deferred application integration and Error Boundary tests.
+- Expand browser-based end-to-end testing.
+- Replace development-oriented JSON persistence with a production-appropriate database.
+- Implement production security controls and request rate limiting.
+- Establish reproducible performance benchmarks.
+- Verify clean-install and deployment workflows.
+- Introduce automated CI/CD quality gates.

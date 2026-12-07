@@ -1,7 +1,7 @@
 
 import { projects } from "../data/projects.js";
 
-import type { Project } from "../models/project.js";
+import type { Project } from "@portfolio/contracts";
 
 // Retrieve all projects
 

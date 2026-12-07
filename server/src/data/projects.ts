@@ -1,5 +1,5 @@
 
-import type { Project } from "../models/project.js";
+import type { Project } from "@portfolio/contracts";
 
 export const projects: Project[] = [
   {

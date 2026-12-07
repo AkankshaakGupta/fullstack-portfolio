@@ -13,4 +13,18 @@ export default defineConfig({
       },
     },
   },
+
+  optimizeDeps: {
+  include: ["@portfolio/contracts"],
+},
+
+build: {
+  commonjsOptions: {
+    include: [
+      /node_modules/,
+      /shared[\\/]dist[\\/]/,
+    ],
+  },
+},
+
 });

@@ -6,11 +6,11 @@ import {
   ProjectApiError,
 } from '../services/projectsApi';
 
-import type { WorkItem } from '../types/project';
+import type { Project } from '@portfolio/contracts';
 
 type ProjectState =
   | { status: 'loading' }
-  | { status: 'success'; project: WorkItem }
+  | { status: 'success'; project: Project }
   | {
       status: 'error';
       message: string;

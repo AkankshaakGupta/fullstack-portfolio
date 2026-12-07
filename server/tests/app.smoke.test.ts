@@ -8,11 +8,11 @@ import {
 
 import request from "supertest";
 
-import { createApp } from "../src/app";
+import { createApp } from "../src/app.js";
 
 import type {
   ContactRepository,
-} from "../src/repositories/contactRepository";
+} from "../src/repositories/contactRepository.js";
 
 describe("Backend testing environment", () => {
   it("creates independent Express application instances", () => {

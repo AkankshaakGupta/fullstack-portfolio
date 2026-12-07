@@ -17,6 +17,10 @@ import {
   validateContactForm,
   normalizeContactValues,
 } from "../../utils/contactValidation";
+import {
+  CONTACT_FIELD_LIMITS,
+  CONTACT_MESSAGE_MIN_LENGTH,
+} from "../../config/contactConfig";
 import styles from "./ContactForm.module.css";
 
 const CONTACT_FIELDS: ContactField[] = ["name", "email", "message"];
@@ -257,7 +261,7 @@ async function handleSubmit(
         onChange={(event) => updateField("name", event.currentTarget.value)}
         onBlur={() => markTouched("name")}
         error={getFieldError("name")}
-        maxLength={100}
+        maxLength={CONTACT_FIELD_LIMITS.name}
         required
       />
 
@@ -273,7 +277,7 @@ async function handleSubmit(
         onChange={(event) => updateField("email", event.currentTarget.value)}
         onBlur={() => markTouched("email")}
         error={getFieldError("email")}
-        maxLength={254}
+        maxLength={CONTACT_FIELD_LIMITS.email}
         required
       />
 
@@ -291,15 +295,15 @@ async function handleSubmit(
           onBlur={() => markTouched("message")}
           error={getFieldError("message")}
           rows={5}
-          minLength={10}
-          maxLength={1000}
+          minLength={CONTACT_MESSAGE_MIN_LENGTH}
+          maxLength={CONTACT_FIELD_LIMITS.message}
           hint="Enter between 10 and 1,000 characters."
           aria-describedby="contact-message-count"
           required
         />
 
         <p id="contact-message-count" className={styles.characterCount}>
-          {values.message.length}/1000 characters
+          {values.message.length}/{CONTACT_FIELD_LIMITS.message} characters
         </p>
       </div>
 

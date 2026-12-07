@@ -1,10 +1,10 @@
-import type { WorkItem } from "../../types/project";
+import type { Project } from "@portfolio/contracts";
 import { Link, useLocation } from "react-router";
 import { useState } from "react";
 import { memo } from "react";
 
 type ProjectCardProps = {
-  project: WorkItem;
+  project: Project;
 };
 
 // function ProjectCard({ project }: ProjectCardProps) {

@@ -1,35 +1,14 @@
 
-import type { WorkItem } from '../types/project';
+import type { Project } from '@portfolio/contracts';
+import {
+  isProject,
+  isProjectList,
+} from "../utils/apiGuards";
 
-function isWorkItem(value: unknown): value is WorkItem {
-  if (
-    typeof value !== 'object' ||
-    value === null ||
-    Array.isArray(value)
-  ) {
-    return false;
-  }
-
-  const project = value as Record<string, unknown>;
-
-  return (
-    typeof project.id === 'number' &&
-    typeof project.title === 'string' &&
-    typeof project.description === 'string' &&
-    Array.isArray(project.technologies) &&
-    project.technologies.every(
-      (technology) => typeof technology === 'string'
-    ) &&
-    Array.isArray(project.highlights) &&
-    project.highlights.every(
-      (highlight) => typeof highlight === 'string'
-    )
-  );
-}
 
 export async function getProjects(
   signal?: AbortSignal
-): Promise<WorkItem[]> {
+): Promise<Project[]> {
   const response = await fetch('/api/projects', {
     signal,
   });
@@ -42,11 +21,8 @@ export async function getProjects(
 
   const data: unknown = await response.json();
 
-  if (
-    !Array.isArray(data) ||
-    !data.every(isWorkItem)
-  ) {
-    throw new Error('Invalid projects API response');
+  if (!isProjectList(data)) {
+    throw new Error('Invalid projects response');
   }
 
   return data;
@@ -67,7 +43,7 @@ export class ProjectApiError extends Error {
 export async function getProjectById(
   id: string,
   signal?: AbortSignal
-): Promise<WorkItem> {
+): Promise<Project> {
   const response = await fetch(
     `/api/projects/${encodeURIComponent(id)}`,
     { signal }
@@ -82,8 +58,8 @@ export async function getProjectById(
 
   const data: unknown = await response.json();
 
-  if (!isWorkItem(data)) {
-    throw new Error('Invalid project API response');
+  if (!isProject(data)) {
+    throw new Error('Invalid project response');
   }
 
   return data;

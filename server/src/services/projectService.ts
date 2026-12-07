@@ -4,7 +4,7 @@ import {
   getProjectById,
 } from "../repositories/projectRepository.js";
 
-import type { Project } from "../models/project.js";
+import type { Project } from "@portfolio/contracts";
 
 // Possible outcomes of project retrieval
 
