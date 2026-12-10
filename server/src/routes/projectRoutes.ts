@@ -1,15 +1,28 @@
 
 import { Router } from "express";
 
+import type {
+  ProjectService,
+} from "../services/projectService.js";
+
 import {
-  getProjects,
-  getProjectDetails,
+  createProjectController,
 } from "../controllers/projectController.js";
 
-const router = Router();
+export function createProjectRouter(
+  service: ProjectService
+) {
+  const router = Router();
 
-router.get("/", getProjects);
+  const controller =
+    createProjectController(service);
 
-router.get("/:id", getProjectDetails);
+  router.get("/", controller.getProjects);
 
-export default router;
+  router.get(
+    "/:id",
+    controller.getProjects
+  );
+
+  return router;
+}

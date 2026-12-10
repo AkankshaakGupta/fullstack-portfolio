@@ -2,6 +2,16 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Development Environment
+
+- Node.js: v26.14.0
+- npm: 11.21.3
+- MongoDB: Project-local Community Server
+- MongoDB Shell: Project-local mongosh
+
+Node.js and npm are installed globally.
+No portable Node.js activation is required.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
@@ -222,3 +232,107 @@ The project uses TypeScript, ESLint, Vitest, React Testing Library and Supertest
 - Establish reproducible performance benchmarks.
 - Verify clean-install and deployment workflows.
 - Introduce automated CI/CD quality gates.
+
+
+
+## Backend & Database Architecture
+
+The application uses a layered Express backend with
+MongoDB persistence and shared TypeScript API contracts.
+
+### Database Collections
+
+- `projects`: Portfolio project information.
+- `contact_submissions`: Contact form submissions.
+
+Database access is abstracted through repository
+interfaces. The application injects MongoDB repositories
+at startup, while ordinary automated tests can use
+mocked, in-memory, or file-based repositories.
+
+### Prerequisites
+
+- Compatible Node.js and npm installations
+- MongoDB Community Server
+- MongoDB Shell (mongosh)
+- Windows PowerShell for the local database scripts
+
+Node.js and npm are installed globally.
+
+MongoDB binaries are configured locally under:
+
+- `tools/mongodb/`
+- `tools/mongosh/`
+
+MongoDB data is stored in `.local/mongodb/data/`.
+
+The local database listens on `127.0.0.1:27018`.
+
+### Environment Configuration
+
+Create `server/.env` using `server/.env.example`
+as a template.
+
+MONGODB_URI=mongodb://127.0.0.1:27018
+MONGODB_DATABASE=portfolio_db
+
+The actual environment file must not be committed.
+
+### Database Initialization
+
+Start MongoDB in a dedicated terminal:
+
+    npm.cmd run db:start
+
+In a second terminal, prepare the database:
+
+    npm.cmd run db:prepare
+
+Populate the project dataset:
+
+    npm.cmd run db:seed
+
+The preparation command configures schema validators
+and unique indexes.
+
+The seed command uses stable project IDs and upserts
+to avoid duplicate records during repeated execution.
+
+### Run the Application
+
+    npm.cmd run dev
+
+Frontend: http://localhost:5173
+Backend: http://127.0.0.1:4000
+
+### Quality Checks
+
+Run ordinary checks:
+
+    npm.cmd run check:all
+
+Run real MongoDB integration tests:
+
+    npm.cmd run test:mongo
+
+MongoDB must be running for the integration tests.
+
+Integration tests use uniquely named temporary
+databases and guarded cleanup. They do not use
+the development portfolio database.
+
+Generate ordinary coverage reports:
+
+    npm.cmd run coverage:all
+
+### Current Limitations
+
+- Local development database without authentication.
+- Windows-specific database startup scripts.
+- Contact request idempotency is not implemented.
+- Project pagination is not implemented.
+- Existing JSON contact data is not migrated automatically.
+- Production database deployment and security are pending.
+
+Use fictional contact data during local development.
+

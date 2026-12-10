@@ -25,7 +25,11 @@ export function isProject(value: unknown): value is Project {
   return (
     typeof value.id === "number" &&
     Number.isSafeInteger(value.id) &&
-    value.id > 0
+    value.id > 0 &&
+    typeof value.title === "string" &&
+    typeof value.description === "string" &&
+    isStringArray(value.technologies) &&
+    isStringArray(value.highlights)
   );
 }
 

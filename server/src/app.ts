@@ -3,12 +3,21 @@ import express from "express";
 import type { Express } from "express";
 import { appConfig } from "./config/appConfig.js";
 import { createContactController } from "./controllers/contactController.js";
+import { createProjectController } from "./controllers/projectController.js";
 import { contactErrorHandler } from "./middleware/errorHandler.js";
-import { ContactRepository, createFileContactRepository } from "./repositories/contactRepository.js";
+import type { ContactRepository } from "./repositories/contactRepository.js";
+import { createFileContactRepository } from "./repositories/contactRepository.js";
+import {
+  createInMemoryProjectRepository,
+} from "./repositories/projectRepository.js";
+import type {
+  ProjectRepository,
+} from "./repositories/projectRepository.js";
 import { createContactRouter } from "./routes/contactRoutes.js";
+import { createProjectRouter } from "./routes/projectRoutes.js";
 import healthRoutes from "./routes/healthRoutes.js";
-import projectRoutes from "./routes/projectRoutes.js";
 import { createContactService } from "./services/contactService.js";
+import { createProjectService } from "./services/projectService.js";
 import { validateContactSubmission } from "./validators/contactValidator.js";
 
 
@@ -17,6 +26,7 @@ import { validateContactSubmission } from "./validators/contactValidator.js";
 
 export type CreateAppOptions = {
   contactRepository?: ContactRepository;
+  projectRepository?: ProjectRepository;
 };
 
 // Application factory
@@ -52,16 +62,29 @@ export function createApp(
     repository: contactRepository,
   });
 
+  const projectRepository =
+    options.projectRepository ??
+    createInMemoryProjectRepository();
+
+  const projectService =
+    createProjectService(projectRepository);
+
   // 5. Initialize controller
 
   const handleContact =
     createContactController(contactService);
 
+  const projectController =
+    createProjectController(projectService);
+
   // 6. Register routers
 
   app.use("/api/health", healthRoutes);
 
-  app.use("/api/projects", projectRoutes);
+  app.use(
+    "/api/projects",
+    createProjectRouter(projectService)
+  );
 
   app.use(
     "/api/contact",

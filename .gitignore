@@ -23,3 +23,15 @@ tools/downloads/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local MongoDB tools
+/tools/mongodb/
+/tools/mongosh/
+
+# Local database files
+/.local/mongodb/
+
+# Backend environment configuration
+/server/.env
+/server/.env.*
+!/server/.env.example

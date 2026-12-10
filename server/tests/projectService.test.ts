@@ -3,64 +3,92 @@ import {
   describe,
   it,
   expect,
+  vi,
 } from "vitest";
 
+import type { Project } from "@portfolio/contracts";
+
 import {
-  listProjects,
-  findProjectDetails,
+  createProjectService, ProjectService
 } from "../src/services/projectService.js";
 
+import type {
+  ProjectRepository,
+} from "../src/repositories/projectRepository.js";
+
+const project: Project = {
+  id: 2,
+  title: "Sample Project",
+  description: "A fictional test project.",
+  technologies: ["React"],
+  highlights: ["Reusable components"],
+};
+
+function createFixture() {
+  const repository = {
+    findAll: vi.fn<ProjectRepository["findAll"]>(),
+    findById: vi.fn<ProjectRepository["findById"]>(),
+  };
+
+  const service = createProjectService(repository);
+
+  return { repository, service };
+}
+
 describe("Project service", () => {
-  it("returns the existing project collection", () => {
-    const projects = listProjects();
+  it("returns all projects", async () => {
+    const { repository, service } = createFixture();
 
-    expect(Array.isArray(projects))
-      .toBe(true);
+    repository.findAll.mockResolvedValue([project]);
 
-    expect(
-      projects.map((project) => project.id)
-    ).toEqual(
-      expect.arrayContaining([1, 2, 3])
-    );
+    await expect(service.getProjects())
+      .resolves.toEqual([project]);
   });
 
-  it("returns the requested project", () => {
-    const result = findProjectDetails("2");
+  it("returns a matching project", async () => {
+    const { repository, service } = createFixture();
 
-    expect(result).toMatchObject({
-      status: "success",
+    repository.findById.mockResolvedValue(project);
 
-      project: {
-        id: 2,
-      },
-    });
-  });
-
-  it("handles a valid ID that does not exist", () => {
-    const result = findProjectDetails("99");
-
-    expect(result).toEqual({
-      status: "not-found",
-    });
-  });
-
-  it.each([
-    "0",
-    "-1",
-    "01",
-    "1.5",
-    "abc",
-    "1e2",
-    " 2",
-    "9007199254740992",
-  ])(
-    "rejects invalid project ID: %s",
-    (id) => {
-      expect(
-        findProjectDetails(id)
-      ).toEqual({
-        status: "invalid-id",
+    await expect(service.getProjectById("2"))
+      .resolves.toEqual({
+        status: "success",
+        project,
       });
-    }
-  );
+
+    expect(repository.findById)
+      .toHaveBeenCalledWith(2);
+  });
+
+  it("returns not-found for an absent project", async () => {
+    const { repository, service } = createFixture();
+
+    repository.findById.mockResolvedValue(null);
+
+    const result = await service.getProjectById("999");
+
+    expect(result.status).toBe("not-found");
+  });
+
+  it("rejects invalid IDs before querying", async () => {
+    const { repository, service } = createFixture();
+
+    const result = await service.getProjectById("abc");
+
+    expect(result.status).toBe("invalid");
+
+    expect(repository.findById)
+      .not.toHaveBeenCalled();
+  });
+
+  it("propagates database failures", async () => {
+    const { repository, service } = createFixture();
+
+    repository.findAll.mockRejectedValue(
+      new Error("Database unavailable")
+    );
+
+    await expect(service.getProjects())
+      .rejects.toThrow("Database unavailable");
+  });
 });

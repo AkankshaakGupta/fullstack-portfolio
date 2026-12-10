@@ -1,0 +1,84 @@
+
+import type { Document } from "mongodb";
+
+export const projectValidator: Document = {
+  $jsonSchema: {
+    bsonType: "object",
+
+    required: [
+      "id",
+      "title",
+      "description",
+      "technologies",
+      "highlights",
+    ],
+
+    properties: {
+      id: {
+        bsonType: ["int", "long", "double"],
+        minimum: 1,
+        maximum: Number.MAX_SAFE_INTEGER,
+        multipleOf: 1,
+      },
+
+      title: {
+        bsonType: "string",
+      },
+
+      description: {
+        bsonType: "string",
+      },
+
+      technologies: {
+        bsonType: "array",
+        items: {
+          bsonType: "string",
+        },
+      },
+
+      highlights: {
+        bsonType: "array",
+        items: {
+          bsonType: "string",
+        },
+      },
+    },
+  },
+};
+
+export const contactValidator: Document = {
+  $jsonSchema: {
+    bsonType: "object",
+
+    required: [
+      "id",
+      "name",
+      "email",
+      "message",
+      "createdAt",
+    ],
+
+    properties: {
+      id: {
+        bsonType: "string",
+        minLength: 1,
+      },
+
+      name: {
+        bsonType: "string",
+      },
+
+      email: {
+        bsonType: "string",
+      },
+
+      message: {
+        bsonType: "string",
+      },
+
+      createdAt: {
+        bsonType: "date",
+      },
+    },
+  },
+};

@@ -1,12 +1,8 @@
-
-import {
-  getAllProjects,
-  getProjectById,
-} from "../repositories/projectRepository.js";
-
 import type { Project } from "@portfolio/contracts";
 
-// Possible outcomes of project retrieval
+import type {
+  ProjectRepository,
+} from "../repositories/projectRepository.js";
 
 export type ProjectDetailsResult =
   | {
@@ -20,40 +16,49 @@ export type ProjectDetailsResult =
       status: "not-found";
     };
 
-// Retrieve all projects
+export type ProjectService = {
+  listProjects(): Promise<Project[]>;
+  findProjectDetails(
+    rawId: string
+  ): Promise<ProjectDetailsResult>;
+};
 
-export function listProjects(): Project[] {
-  return getAllProjects();
-}
-
-// Retrieve individual project details
-
-export function findProjectDetails(
-  rawId: string
-): ProjectDetailsResult {
-  const projectId = Number(rawId);
-
-  // Enforce project ID rules
-
-  if (
-    !/^[1-9]\d*$/.test(rawId) ||
-    !Number.isSafeInteger(projectId)
-  ) {
-    return {
-      status: "invalid-id",
-    };
-  }
-
-  const project = getProjectById(projectId);
-
-  if (!project) {
-    return {
-      status: "not-found",
-    };
-  }
-
+export function createProjectService(
+  repository: ProjectRepository
+): ProjectService {
   return {
-    status: "success",
-    project,
+    async listProjects(): Promise<Project[]> {
+      return await repository.findAll();
+    },
+
+    async findProjectDetails(
+      rawId: string
+    ): Promise<ProjectDetailsResult> {
+      const projectId = Number(rawId);
+
+      if (
+        !/^[1-9]\d*$/.test(rawId) ||
+        !Number.isSafeInteger(projectId)
+      ) {
+        return {
+          status: "invalid-id",
+        };
+      }
+
+      const project = await repository.findById(
+        projectId
+      );
+
+      if (!project) {
+        return {
+          status: "not-found",
+        };
+      }
+
+      return {
+        status: "success",
+        project,
+      };
+    },
   };
 }

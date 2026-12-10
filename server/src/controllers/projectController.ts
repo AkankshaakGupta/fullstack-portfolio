@@ -1,42 +1,73 @@
 
 import type { RequestHandler } from "express";
-import { listProjects, findProjectDetails } from "../services/projectService.js";
+import type {
+  ProjectService,
+} from "../services/projectService.js";
 
-
-
-// GET all projects
-
-export const getProjects: RequestHandler = (
-  _req,
-  res
-) => {
-  const projects = listProjects();
-
-  res.status(200).json(projects);
+export type ProjectController = {
+  getProjects: RequestHandler;
+  getProjectDetails: RequestHandler<{ id: string }>;
 };
 
-// GET an individual project
+export function createProjectController(
+  projectService: ProjectService
+): ProjectController {
+  const getProjects: RequestHandler = async (
+    _req,
+    res,
+    next
+  ) => {
+    try {
+      const projects =
+        await projectService.listProjects();
 
-export const getProjectDetails: RequestHandler<{
-  id: string;
-}> = (req, res) => {
-  const result = findProjectDetails(req.params.id);
+      res.status(200).json(projects);
+    } catch (error: unknown) {
+      next(
+        error instanceof Error
+          ? error
+          : new Error("Unexpected project retrieval error.")
+      );
+    }
+  };
 
-  switch (result.status) {
-    case "invalid-id":
-      res.status(400).json({
-        message: "Invalid project ID",
-      });
-      return;
+  const getProjectDetails: RequestHandler<{
+    id: string;
+  }> = async (req, res, next) => {
+    try {
+      const result =
+        await projectService.findProjectDetails(
+          req.params.id
+        );
 
-    case "not-found":
-      res.status(404).json({
-        message: "Project not found",
-      });
-      return;
+      switch (result.status) {
+        case "invalid-id":
+          res.status(400).json({
+            message: "Invalid project ID",
+          });
+          return;
 
-    case "success":
-      res.status(200).json(result.project);
-      return;
-  }
-};
+        case "not-found":
+          res.status(404).json({
+            message: "Project not found",
+          });
+          return;
+
+        case "success":
+          res.status(200).json(result.project);
+          return;
+      }
+    } catch (error: unknown) {
+      next(
+        error instanceof Error
+          ? error
+          : new Error("Unexpected project retrieval error.")
+      );
+    }
+  };
+
+  return {
+    getProjects,
+    getProjectDetails,
+  };
+}

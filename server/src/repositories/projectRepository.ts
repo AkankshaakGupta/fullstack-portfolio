@@ -1,20 +1,28 @@
 
-import { projects } from "../data/projects.js";
-
 import type { Project } from "@portfolio/contracts";
 
-// Retrieve all projects
+import { projects } from "../data/projects.js";
 
-export function getAllProjects(): Project[] {
-  return projects;
+export interface ProjectRepository {
+  findAll(): Promise<Project[]>;
+
+  findById(id: number): Promise<Project | null>;
 }
 
-// Retrieve a project by its unique ID
+export function createInMemoryProjectRepository(
+  data: readonly Project[] = projects
+): ProjectRepository {
+  return {
+    async findAll() {
+      return [...data].sort(
+        (first, second) => first.id - second.id
+      );
+    },
 
-export function getProjectById(
-  id: number
-): Project | undefined {
-  return projects.find(
-    (project) => project.id === id
-  );
+    async findById(id) {
+      return data.find(
+        (project) => project.id === id
+      ) ?? null;
+    },
+  };
 }
