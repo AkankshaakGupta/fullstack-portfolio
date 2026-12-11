@@ -13,7 +13,9 @@
     "coverage:all": "npm run test:coverage --prefix client && npm run test:coverage --prefix server",
     "db:prepare": "npm run build:shared && npm --prefix server run db:prepare",
     "test:mongo": "npm run build:shared && npm --prefix server run test:mongo",
-    "check:full": "npm run check:all && npm run test:mongo"
+    "check:full": "npm run check:all && npm run test:mongo",
+    "test:security": "npm run build:shared && npm --prefix server run test:security",
+    "check:release": "npm run check:all && npm --prefix server run build && npm run test:mongo"
   },
   "type": "commonjs",
   "main": "./dist/index.js",

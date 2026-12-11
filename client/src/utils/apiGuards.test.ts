@@ -141,3 +141,13 @@ it("rejects invalid numeric project IDs", () => {
     ).toBe(false);
   }
 });
+
+it("recognizes rate-limited contact responses", () => {
+  expect(
+    isContactSubmissionResponse({
+      success: false,
+      code: "RATE_LIMITED",
+      message: "Please try again later.",
+    })
+  ).toBe(true);
+});

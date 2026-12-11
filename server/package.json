@@ -16,7 +16,8 @@
     "seed:projects": "npm run build && node dist/database/seed.js",
     "db:seed": "npm run build:shared --prefix .. && npm run seed:projects",
     "db:prepare": "npm run build && node dist/database/prepareDatabase.js",
-    "test:mongo": "vitest run --config vitest.mongo.config.ts"
+    "test:mongo": "vitest run --config vitest.mongo.config.ts",
+    "test:security": "vitest run configuration.test.ts securityHeaders.test.ts corsPolicy.test.ts rateLimiters.test.ts inputSecurity.test.ts errorHandling.test.ts readiness.test.ts gracefulShutdown.test.ts security.integration.test.ts"
   },
   "keywords": [],
   "author": "",
@@ -24,10 +25,14 @@
   "type": "module",
   "dependencies": {
     "@portfolio/contracts": "file:../shared",
+    "cors": "^2.8.6",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
     "mongodb": "^7.10.0"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^22.20.7",
     "@types/supertest": "^7.2.1",

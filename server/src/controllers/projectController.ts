@@ -1,8 +1,10 @@
 
-import type { RequestHandler } from "express";
+import type { Request, RequestHandler, Response, NextFunction } from "express";
 import type {
   ProjectService,
 } from "../services/projectService.js";
+
+import { AppError } from "../errors/AppError.js";
 
 export type ProjectController = {
   getProjects: RequestHandler;
@@ -12,24 +14,20 @@ export type ProjectController = {
 export function createProjectController(
   projectService: ProjectService
 ): ProjectController {
+ 
   const getProjects: RequestHandler = async (
-    _req,
-    res,
-    next
-  ) => {
+    _req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
-      const projects =
-        await projectService.listProjects();
-
+      const projects = await projectService.listProjects();
       res.status(200).json(projects);
-    } catch (error: unknown) {
-      next(
-        error instanceof Error
-          ? error
-          : new Error("Unexpected project retrieval error.")
-      );
+    } catch {
+      next(new AppError("PROJECT_LIST_FAILED"));
     }
   };
+
 
   const getProjectDetails: RequestHandler<{
     id: string;
@@ -57,12 +55,8 @@ export function createProjectController(
           res.status(200).json(result.project);
           return;
       }
-    } catch (error: unknown) {
-      next(
-        error instanceof Error
-          ? error
-          : new Error("Unexpected project retrieval error.")
-      );
+    } catch {
+      next(new AppError("PROJECT_LOOKUP_FAILED"));
     }
   };
 

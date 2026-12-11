@@ -1,8 +1,4 @@
 
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
-import { loadEnvFile } from "node:process";
-
 export type DatabaseConfig = Readonly<{
   uri: string;
   databaseName: string;
@@ -10,24 +6,22 @@ export type DatabaseConfig = Readonly<{
   maxPoolSize: number;
 }>;
 
-export function loadDatabaseConfig(): DatabaseConfig {
-  const envPath = resolve(process.cwd(), ".env");
-
-  if (existsSync(envPath)) {
-    loadEnvFile(envPath);
-  }
-
-  const uri = process.env.MONGODB_URI?.trim();
+export function loadDatabaseConfig(
+  env: NodeJS.ProcessEnv = process.env
+): DatabaseConfig {
+  const uri = env.MONGODB_URI?.trim();
 
   const databaseName =
-    process.env.MONGODB_DATABASE?.trim();
+    env.MONGODB_DATABASE?.trim();
 
   if (!uri) {
     throw new Error("MONGODB_URI is required.");
   }
 
   if (!databaseName) {
-    throw new Error("MONGODB_DATABASE is required.");
+    throw new Error(
+      "MONGODB_DATABASE is required."
+    );
   }
 
   if (
@@ -35,6 +29,13 @@ export function loadDatabaseConfig(): DatabaseConfig {
     !uri.startsWith("mongodb+srv://")
   ) {
     throw new Error("Invalid MongoDB URI scheme.");
+  }
+
+  // Application-specific database naming policy.
+  if (!/^[a-zA-Z0-9_-]+$/.test(databaseName)) {
+    throw new Error(
+      "Invalid MongoDB database name."
+    );
   }
 
   return {

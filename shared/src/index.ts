@@ -55,10 +55,17 @@ export type ContactServerFailure = {
   message: string;
 };
 
+export type ContactRateLimitFailure = {
+  success: false;
+  code: "RATE_LIMITED";
+  message: string;
+};
+
 export type ContactSubmissionResponse =
   | ContactSubmissionSuccess
   | ContactValidationFailure
-  | ContactServerFailure;
+  | ContactServerFailure
+  | ContactRateLimitFailure;
 
 
 // ============================

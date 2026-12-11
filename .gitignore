@@ -16,6 +16,7 @@ tools/downloads/
 .env
 .env.*
 !.env.example
+!**/.env.example
 
 # Log files
 *.log
@@ -29,9 +30,13 @@ Thumbs.db
 /tools/mongosh/
 
 # Local database files
+/.local/
 /.local/mongodb/
 
+# Private application data
+/server/data/
+/server/data/**/*.json
+*.contact-submission.json
+
 # Backend environment configuration
-/server/.env
 /server/.env.*
-!/server/.env.example

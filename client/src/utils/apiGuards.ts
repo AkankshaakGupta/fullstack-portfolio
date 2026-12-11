@@ -73,6 +73,7 @@ export function isContactSubmissionResponse(
       return isContactFieldErrors(value.errors);
 
     case "SERVER_ERROR":
+    case "RATE_LIMITED":
       return true;
 
     default:

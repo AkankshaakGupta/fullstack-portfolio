@@ -1,17 +1,14 @@
-
 import type { RequestHandler } from "express";
 
-import type {
-  ContactService,
-} from "../services/contactService.js";
+import type { ContactService } from "../services/contactService.js";
+import { AppError } from "../errors/AppError.js";
 
 export function createContactController(
-  contactService: ContactService
+  contactService: ContactService,
 ): RequestHandler {
   return async (req, res, next) => {
     try {
-      const result =
-        await contactService.create(req.body);
+      const result = await contactService.create(req.body);
 
       if (result.status === "invalid") {
         res.status(400).json({
@@ -29,12 +26,8 @@ export function createContactController(
         message: "Your enquiry has been received.",
         submissionId: result.submissionId,
       });
-    } catch (error) {
-      next(
-        error instanceof Error
-          ? error
-          : new Error("Unexpected contact error.")
-      );
+    } catch {
+      next(new AppError("CONTACT_PERSISTENCE_FAILED"));
     }
   };
 }

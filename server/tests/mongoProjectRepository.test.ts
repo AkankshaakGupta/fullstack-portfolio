@@ -8,7 +8,6 @@ import {
 
 import {
   ObjectId,
-  type Collection,
   type WithId,
 } from "mongodb";
 
@@ -17,7 +16,7 @@ import type {
 } from "../src/database/models/projectDocument.js";
 
 import {
-  createMongoProjectRepository, ProjectCollectionReader
+  createMongoProjectRepository
 } from "../src/repositories/mongoProjectRepository.js";
 
 const document: WithId<ProjectDocument> = {
@@ -30,13 +29,8 @@ const document: WithId<ProjectDocument> = {
 };
 
 function createFixture() {
-  const findOne = vi.fn<
-    Collection<ProjectCollectionReader>["findOne"]
-  >();
-
-  const find = vi.fn<
-    Collection<ProjectCollectionReader>["find"]
-  >();
+  const findOne = vi.fn();
+  const find = vi.fn();
 
   const repository = createMongoProjectRepository({
     find,

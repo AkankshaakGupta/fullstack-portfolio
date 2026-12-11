@@ -21,7 +21,7 @@ export function createProjectRouter(
 
   router.get(
     "/:id",
-    controller.getProjects
+    controller.getProjectDetails
   );
 
   return router;

@@ -1,102 +1,121 @@
 
-import type { ErrorRequestHandler } from "express";
+import type {
+  ErrorRequestHandler,
+} from "express";
 
-import {
-  ContactPersistenceError,
-} from "../errors/contactPersistenceError.js";
+import { AppError } from "../errors/AppError.js";
+import { logEvent } from "../utils/logger.js";
 
-export const contactErrorHandler: ErrorRequestHandler = (
+const ERROR_MESSAGES = {
+  PROJECT_LIST_FAILED:
+    "Unable to load projects.",
+
+  PROJECT_LOOKUP_FAILED:
+    "Unable to load the project.",
+
+  CONTACT_PERSISTENCE_FAILED:
+    "Unable to submit your enquiry. Please try again.",
+
+  INTERNAL_ERROR:
+    "An unexpected server error occurred.",
+} as const;
+
+function getParserErrorType(
+  error: unknown
+): string | undefined {
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "type" in error &&
+    typeof error.type === "string"
+  ) {
+    return error.type;
+  }
+
+  return undefined;
+}
+
+export const errorHandler: ErrorRequestHandler = (
   error: unknown,
-  _req,
+  req,
   res,
   next
 ) => {
-  // Delegate if the response has already started
-
   if (res.headersSent) {
-    next(error);
-    return;
+    // Do not attempt a second response.
+    return next(
+      new Error("Response already started.")
+    );
   }
 
-  // Handle application-specific storage failures
+  const endpoint = String(res.locals.endpoint);
+  const requestId = String(res.locals.requestId);
 
-  if (error instanceof ContactPersistenceError) {
-    console.error("Contact persistence failed.");
+  const parserError = getParserErrorType(error);
 
-    res.status(500).json({
-      success: false,
-      code: "SERVER_ERROR",
-      message:
-        "Unable to submit your enquiry. Please try again.",
-    });
+  let statusCode = 500;
 
-    return;
+  let code: string =
+    error instanceof AppError
+      ? error.code
+      : "INTERNAL_ERROR";
+
+  let message: string =
+    error instanceof AppError
+      ? ERROR_MESSAGES[error.code]
+      : ERROR_MESSAGES.INTERNAL_ERROR;
+
+  switch (parserError) {
+    case "entity.parse.failed":
+      statusCode = 400;
+      code = "INVALID_JSON";
+      message = "Invalid JSON request body.";
+      break;
+
+    case "entity.too.large":
+      statusCode = 413;
+      code = "PAYLOAD_TOO_LARGE";
+      message = "Request body is too large.";
+      break;
+
+    case "encoding.unsupported":
+    case "charset.unsupported":
+      statusCode = 415;
+      code = "UNSUPPORTED_FORMAT";
+      message = "Unsupported request format.";
+      break;
   }
 
-  // Inspect request parser errors
-
-  const errorDetails =
-    typeof error === "object" &&
-    error !== null
-      ? (error as Record<string, unknown>)
-      : {};
-
-  const status = errorDetails.status;
-
-  // Oversized request body
-
-  if (status === 413) {
-    res.status(413).json({
-      success: false,
-      code: "VALIDATION_ERROR",
-      message: "Request body is too large.",
-      errors: {},
-    });
-
-    return;
-  }
-
-  // Unsupported request encoding or format
-
-  if (status === 415) {
-    res.status(415).json({
-      success: false,
-      code: "VALIDATION_ERROR",
-      message: "Unsupported request format.",
-      errors: {},
-    });
-
-    return;
-  }
-
-  // Malformed JSON or invalid request body
-
-  if (status === 400) {
-    res.status(400).json({
-      success: false,
-      code: "VALIDATION_ERROR",
-
-      message:
-        errorDetails.type === "entity.parse.failed"
-          ? "Invalid JSON request body."
-          : "Invalid request body.",
-
-      errors: {},
-    });
-
-    return;
-  }
-
-  // Fallback for unexpected errors
-
-  console.error(
-    "Contact request processing failed."
+  logEvent(
+    statusCode >= 500 ? "error" : "warn",
+    "request_failed",
+    {
+      requestId,
+      endpoint,
+      method: req.method,
+      statusCode,
+      errorCode: code,
+    }
   );
 
-  res.status(500).json({
-    success: false,
-    code: "SERVER_ERROR",
-    message:
-      "Unable to submit your enquiry. Please try again.",
+  if (endpoint === "contact") {
+    res.status(statusCode).json({
+      success: false,
+      code: statusCode < 500
+        ? "VALIDATION_ERROR"
+        : "SERVER_ERROR",
+
+      message,
+
+      ...(statusCode < 500
+        ? { errors: {} }
+        : {}),
+    });
+
+    return;
+  }
+
+  res.status(statusCode).json({
+    message,
   });
 };

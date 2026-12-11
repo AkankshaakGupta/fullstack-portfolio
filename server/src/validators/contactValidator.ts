@@ -13,12 +13,21 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function validateContactSubmission(
   body: unknown
 ): ContactValidationResult {
-  // Validate the incoming object
+  
+  const ALLOWED_CONTACT_FIELDS =
+  new Set<string>([
+    "name",
+    "email",
+    "message",
+  ]);
 
   if (
     typeof body !== "object" ||
     body === null ||
-    Array.isArray(body)
+    Array.isArray(body) || 
+    Object.keys(body).some(
+      (key) => !ALLOWED_CONTACT_FIELDS.has(key)
+    )
   ) {
     return {
       valid: false,
@@ -28,6 +37,8 @@ export function validateContactSubmission(
   }
 
   const input = body as Record<string, unknown>;
+
+  
 
   const errors: ContactFieldErrors = {};
 

@@ -1,7 +1,8 @@
 import { createServer } from "node:http";
 
 import { createApp } from "./app.js";
-import { appConfig } from "./config/appConfig.js";
+import { loadAppConfig } from "./config/appConfig.js";
+import { loadRuntimeEnvironment } from "./config/runtimeEnv.js";
 
 import { loadDatabaseConfig } from "./config/databaseConfig.js";
 
@@ -12,9 +13,16 @@ import {
 } from "./database/collections.js";
 import { createMongoContactRepository } from "./repositories/mongoContactRepository.js";
 import { createMongoProjectRepository } from "./repositories/mongoProjectRepository.js";
+import { RESILIENCE_CONFIG } from "./config/resilienceConfig.js";
+import { createReadinessCheck } from "./database/databaseReadiness.js";
+import { createGracefulShutdown } from "./lifecycle/gracefulShutdown.js";
 
 async function startServer(): Promise<void> {
-  const databaseConfig = loadDatabaseConfig();
+  const environment = loadRuntimeEnvironment();
+
+  const appConfig = loadAppConfig(environment);
+
+  const databaseConfig = loadDatabaseConfig(environment);
 
   const database = await connectDatabase(databaseConfig);
 
@@ -31,11 +39,23 @@ async function startServer(): Promise<void> {
     const contactRepository = createMongoContactRepository(contactCollection);
     const projectRepository = createMongoProjectRepository(projectCollection);
 
+    const readinessCheck = createReadinessCheck(
+      () => database.db.command({ ping: 1 }),
+
+      RESILIENCE_CONFIG.readinessTimeoutMs,
+    );
+
     const app = createApp({
+      config: appConfig,
       contactRepository,
       projectRepository,
+
+      readinessCheck,
+
+      isShuttingDown: () => shuttingDown,
     });
-    const server = createServer(app);
+
+    const server = createServer(RESILIENCE_CONFIG.http, app);
 
     await new Promise<void>((resolve, reject) => {
       server.once("error", reject);
@@ -50,40 +70,26 @@ async function startServer(): Promise<void> {
 
     let shuttingDown = false;
 
-    function shutdown(signal: string): void {
-      if (shuttingDown) {
-        return;
-      }
+    const shutdown = createGracefulShutdown({
+      server,
 
-      shuttingDown = true;
+      closeDatabase: () => database.client.close(),
 
-      console.log(`${signal} received. Shutting down...`);
+      markShuttingDown: () => {
+        shuttingDown = true;
+      },
 
-      server.close((serverError) => {
-        void database.client
-          .close()
-          .then(() => {
-            console.log("MongoDB connection closed.");
+      timeoutMs: RESILIENCE_CONFIG.shutdownTimeoutMs,
+    });
 
-            if (serverError) {
-              process.exitCode = 1;
-            }
-          })
-          .catch((error: unknown) => {
-            console.error("Database shutdown failed.", error);
-
-            process.exitCode = 1;
-          });
-      });
-    }
-
-    process.on("SIGINT", () => {
+    process.once("SIGINT", () => {
       shutdown("SIGINT");
     });
 
-    process.on("SIGTERM", () => {
+    process.once("SIGTERM", () => {
       shutdown("SIGTERM");
     });
+
   } catch (error: unknown) {
     try {
       await database.client.close();

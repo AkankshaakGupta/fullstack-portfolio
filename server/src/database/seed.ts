@@ -1,7 +1,7 @@
 
 import {
-  loadDatabaseConfig,
-} from "../config/databaseConfig.js";
+  loadRuntimeEnvironment,
+} from "../config/runtimeEnv.js";
 
 import {
   connectDatabase,
@@ -18,9 +18,11 @@ import {
 import {
   projects,
 } from "../data/projects.js";
+import { loadDatabaseConfig } from "../config/databaseConfig.js";
 
 async function runSeed(): Promise<void> {
-  const config = loadDatabaseConfig();
+  const environment = loadRuntimeEnvironment();
+  const config = loadDatabaseConfig(environment);
 
   // Protect this development-only seed script
   // from accidentally targeting another database.
