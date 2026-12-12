@@ -129,3 +129,46 @@ Initial JavaScript reduction:
 - Deterministic Suspense fallback testing.
 - Dynamic import failure recovery.
 - Potential first-navigation latency.
+
+## Suspense and Module Loading Recovery
+
+### Day 14 Step 5
+
+Source inspected:
+a08a0332a9c8b2a149e29dfe36c21ff1f78b700b
+
+### Implementation
+
+- Preserve the eager project page shell.
+- Preserve accessible Suspense loading feedback.
+- Introduce LazyModuleLoadError.
+- Classify rejected lazy imports at their origin.
+- Provide reload recovery for module failures.
+- Preserve ordinary rendering retry behavior.
+- Preserve API loading and retry behavior.
+
+### Regression Testing
+
+- Deterministic module and API loading transitions.
+- Main landmark identity and focus preservation.
+- Rejected module import handling.
+- Accessible reload control.
+- Navigation back to the portfolio.
+- Existing application integration tests retained.
+
+### Actual Verification
+
+Tests passed:
+Tests failed:
+Browser recovery:
+Coverage:
+
+### Limitations
+
+React caches rejected lazy loader promises.
+Resetting an Error Boundary alone does not
+guarantee another module download.
+
+Full-page reload may recover from transient
+network failures or outdated deployment assets,
+but recovery is not guaranteed.

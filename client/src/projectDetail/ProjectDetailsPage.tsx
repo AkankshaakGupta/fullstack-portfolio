@@ -3,16 +3,24 @@ import { lazy, Suspense } from "react";
 
 import { StatusMessage } from "../components/ui/StatusMessage/StatusMessage";
 
+import {
+  LazyModuleLoadError,
+} from "../utils/LazyModuleLoadError";
+
 import "./ProjectDetailsPage.css";
+
 
 const LazyProjectDetailsContent = lazy(
   () =>
-    import("./ProjectDetailsContent").then(
-      (module) => ({
+    import("./ProjectDetailsContent")
+      .then((module) => ({
         default: module.ProjectDetailsContent,
+      }))
+      .catch((error: unknown) => {
+        throw new LazyModuleLoadError(error);
       })
-    )
 );
+
 
 export function ProjectDetailsPage() {
   return (

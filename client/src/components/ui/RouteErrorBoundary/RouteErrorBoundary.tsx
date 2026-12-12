@@ -15,16 +15,26 @@ import {
   StatusMessage,
 } from "../StatusMessage/StatusMessage";
 
+import {
+  LazyModuleLoadError,
+} from "../../../utils/LazyModuleLoadError";
+
+import { Button } from "../Button/Button";
+
 type BoundaryState = {
   hasError: boolean;
+  isModuleLoadError: boolean;
 };
 
 type FallbackProps = {
   onRetry: () => void;
+  isModuleLoadError: boolean;
 };
+
 
 function RouteErrorFallback({
   onRetry,
+  isModuleLoadError,
 }: FallbackProps) {
   const mainRef = useRef<HTMLElement>(null);
 
@@ -43,10 +53,33 @@ function RouteErrorFallback({
 
       <StatusMessage
         status="error"
-        message="Unable to display this page."
-        description="Please try again or return to the portfolio."
-        onRetry={onRetry}
+        message={
+          isModuleLoadError
+            ? "Unable to load the page code."
+            : "Unable to display this page."
+        }
+        description={
+          isModuleLoadError
+            ? "Reload the page to try loading it again, or return to the portfolio."
+            : "Please try again or return to the portfolio."
+        }
+        onRetry={
+          isModuleLoadError
+            ? undefined
+            : onRetry
+        }
       />
+
+      {isModuleLoadError && (
+        <p>
+          <Button
+            variant="primary"
+            onClick={() => window.location.reload()}
+          >
+            Reload page
+          </Button>
+        </p>
+      )}
 
       <Link
         to="/"
@@ -57,6 +90,7 @@ function RouteErrorFallback({
     </main>
   );
 }
+
 
 class RenderErrorBoundary extends Component<
   PropsWithChildren,

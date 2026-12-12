@@ -146,6 +146,7 @@ describe("Application — project details", () => {
     expect(await screen.findByText("Loading project...")).toBeInTheDocument();
 
     expect(screen.getByRole("main")).toBe(main);
+    expect(screen.getAllByRole("main")).toHaveLength(1);
 
     await act(async () => {
       pending.resolve(jsonResponse(project));
