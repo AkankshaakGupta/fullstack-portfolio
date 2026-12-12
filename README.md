@@ -1,3 +1,43 @@
+
+# Akanksha Gupta — Developer Portfolio
+
+A full-stack developer portfolio built using React,
+TypeScript, Express and MongoDB.
+
+The application demonstrates reusable frontend
+architecture, asynchronous resource management,
+accessible user interactions, REST API integration,
+database persistence and automated testing.
+
+## Core Features
+
+- Responsive portfolio interface.
+- Searchable and filterable project collection.
+- URL-based filter state.
+- Dynamic project details.
+- Contact form with server-side validation.
+- MongoDB persistence.
+- Light, dark and system theme preferences.
+- Request cancellation and retry handling.
+- Route-level rendering error recovery.
+- Accessible navigation and form feedback.
+
+## Technology Stack
+
+Frontend:
+React, TypeScript, Vite, React Router and CSS.
+
+Backend:
+Node.js, Express, TypeScript and MongoDB.
+
+Testing:
+Vitest, React Testing Library, user-event,
+jest-dom and Supertest.
+
+Architecture:
+Shared API contracts, service and repository
+layers, reusable components and custom hooks.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

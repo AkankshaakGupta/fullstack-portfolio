@@ -15,12 +15,12 @@ import App from './App.tsx';
 
 import { ProjectDetailsPage } from './projectDetailPage/ProjectDetailsPage.tsx';
 import { ThemeProvider } from './components/context/ThemeProvider.tsx';
-import { RouteFocus } from './components/RouteFocus/RouteFocus.tsx';
+import { AppRoutes } from './AppRoutes.tsx';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider>
     <BrowserRouter>
-     <RouteFocus />
+     <AppRoutes />
       
       <Routes>
         <Route

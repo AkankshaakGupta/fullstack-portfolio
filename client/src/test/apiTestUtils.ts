@@ -15,22 +15,9 @@ export const sampleProject = {
   highlights: ["Runtime configuration loading"],
 };
 
-// Create a simulated HTTP JSON response
 
-export function jsonResponse(
-  data: unknown,
-  status = 200
-): Response {
-  return new Response(
-    JSON.stringify(data),
-    {
-      status,
-      headers: {
-        "Content-Type": "application/json",
-      },
-    }
-  );
-}
+export { jsonResponse } from "./mocks/fetchMock";
+
 
 // Configure an isolated Fetch mock
 

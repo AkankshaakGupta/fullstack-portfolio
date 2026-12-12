@@ -179,4 +179,59 @@ describe("Textarea", () => {
     expect(handleChange)
       .not.toHaveBeenCalled();
   });
+
+  it("combines external descriptions, hints and errors", () => {
+  const { rerender } = render(
+    <>
+      <p id="message-count">
+        2/1000 characters
+      </p>
+
+      <Textarea
+        id="message"
+        label="Message"
+        aria-describedby="message-count"
+        hint="Enter at least 10 characters."
+        error="Message is too short."
+      />
+    </>
+  );
+
+  const textarea = screen.getByRole("textbox", {
+    name: "Message",
+  });
+
+  expect(textarea).toHaveAccessibleDescription(
+    "2/1000 characters Enter at least 10 characters. Message is too short."
+  );
+
+  expect(textarea).toHaveAttribute(
+    "aria-invalid",
+    "true"
+  );
+
+  rerender(
+    <>
+      <p id="message-count">
+        12/1000 characters
+      </p>
+
+      <Textarea
+        id="message"
+        label="Message"
+        aria-describedby="message-count"
+        hint="Enter at least 10 characters."
+      />
+    </>
+  );
+
+  expect(textarea).toHaveAccessibleDescription(
+    "12/1000 characters Enter at least 10 characters."
+  );
+
+  expect(textarea).not.toHaveAttribute(
+    "aria-invalid",
+    "true"
+  );
+});
 });

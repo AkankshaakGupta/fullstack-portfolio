@@ -23,10 +23,9 @@ describe("StatusMessage", () => {
         message="Loading projects..."
       />
     );
-
-    expect(
-      screen.getByText("Loading projects...")
-    ).toBeInTheDocument();
+expect(
+  screen.getByRole("status")
+).toHaveTextContent("Loading projects...");
   });
 
   it("renders an empty state", () => {
@@ -49,12 +48,9 @@ describe("StatusMessage", () => {
         message="Unable to load projects"
       />
     );
-
-    expect(
-      screen.getByText(
-        "Unable to load projects"
-      )
-    ).toBeInTheDocument();
+expect(
+  screen.getByRole("alert")
+).toHaveTextContent("Unable to load projects");
   });
 
   it("renders an optional description", () => {

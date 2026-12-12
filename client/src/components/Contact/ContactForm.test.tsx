@@ -1,26 +1,14 @@
+import { describe, it, expect, vi, beforeEach } from "vitest";
 
-import {
-  describe,
-  it,
-  expect,
-  vi,
-  beforeEach,
-} from "vitest";
-
-import {
-  render,
-  screen,
-  act,
-  fireEvent,
-} from "@testing-library/react";
+import { render, screen, act, fireEvent } from "@testing-library/react";
 
 import userEvent from "@testing-library/user-event";
 
 import { ContactForm } from "./ContactForm";
 
-import {
-  submitContact,
-} from "../../services/contactApi";
+import { submitContact } from "../../services/contactApi";
+
+import { createDeferred } from "../../test/helpers/deferred";
 
 import type {
   ContactFormValues,
@@ -83,7 +71,7 @@ function getResetButton() {
 
 async function fillForm(
   user: ReturnType<typeof userEvent.setup>,
-  overrides: Partial<ContactFormValues> = {}
+  overrides: Partial<ContactFormValues> = {},
 ) {
   const values = {
     ...validValues,
@@ -95,21 +83,6 @@ async function fillForm(
   await user.type(fields.name, values.name);
   await user.type(fields.email, values.email);
   await user.type(fields.message, values.message);
-}
-
-// Create a manually controlled Promise
-
-function createDeferred<T>() {
-  let resolve!: (value: T) => void;
-
-  const promise = new Promise<T>((res) => {
-    resolve = res;
-  });
-
-  return {
-    promise,
-    resolve,
-  };
 }
 
 beforeEach(() => {
@@ -128,8 +101,7 @@ describe("ContactForm — client validation", () => {
 
     expect(getSubmitButton()).toBeEnabled();
 
-    expect(mockSubmitContact)
-      .not.toHaveBeenCalled();
+    expect(mockSubmitContact).not.toHaveBeenCalled();
   });
 
   it("rejects an empty form without calling the API", async () => {
@@ -139,22 +111,15 @@ describe("ContactForm — client validation", () => {
 
     await user.click(getSubmitButton());
 
-    expect(
-      screen.getByText("Name is required.")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Name is required.")).toBeInTheDocument();
 
-    expect(
-      screen.getByText("Email is required.")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Email is required.")).toBeInTheDocument();
 
-    expect(
-      screen.getByText("Message is required.")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Message is required.")).toBeInTheDocument();
 
     expect(getFields().name).toHaveFocus();
 
-    expect(mockSubmitContact)
-      .not.toHaveBeenCalled();
+    expect(mockSubmitContact).not.toHaveBeenCalled();
   });
 
   it("rejects an invalid email", async () => {
@@ -169,18 +134,12 @@ describe("ContactForm — client validation", () => {
     await user.click(getSubmitButton());
 
     expect(
-      screen.getByText(
-        "Enter a valid email address."
-      )
+      screen.getByText("Enter a valid email address."),
     ).toBeInTheDocument();
 
-    expect(getFields().email).toHaveAttribute(
-      "aria-invalid",
-      "true"
-    );
+    expect(getFields().email).toHaveAttribute("aria-invalid", "true");
 
-    expect(mockSubmitContact)
-      .not.toHaveBeenCalled();
+    expect(mockSubmitContact).not.toHaveBeenCalled();
   });
 
   it("rejects a message below the minimum length", async () => {
@@ -195,13 +154,10 @@ describe("ContactForm — client validation", () => {
     await user.click(getSubmitButton());
 
     expect(
-      screen.getByText(
-        "Message must contain at least 10 characters."
-      )
+      screen.getByText("Message must contain at least 10 characters."),
     ).toBeInTheDocument();
 
-    expect(mockSubmitContact)
-      .not.toHaveBeenCalled();
+    expect(mockSubmitContact).not.toHaveBeenCalled();
   });
 
   it("updates the message character count", async () => {
@@ -209,14 +165,9 @@ describe("ContactForm — client validation", () => {
 
     render(<ContactForm />);
 
-    await user.type(
-      getFields().message,
-      "Hello"
-    );
+    await user.type(getFields().message, "Hello");
 
-    expect(
-      screen.getByText(/5\s*\/\s*1000 characters/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/5\s*\/\s*1000 characters/i)).toBeInTheDocument();
   });
 
   it("clears values and validation feedback on reset", async () => {
@@ -231,9 +182,7 @@ describe("ContactForm — client validation", () => {
     await user.click(getSubmitButton());
 
     expect(
-      screen.getByText(
-        "Enter a valid email address."
-      )
+      screen.getByText("Enter a valid email address."),
     ).toBeInTheDocument();
 
     await user.click(getResetButton());
@@ -245,13 +194,10 @@ describe("ContactForm — client validation", () => {
     expect(fields.message).toHaveValue("");
 
     expect(
-      screen.queryByText(
-        "Enter a valid email address."
-      )
+      screen.queryByText("Enter a valid email address."),
     ).not.toBeInTheDocument();
 
-    expect(mockSubmitContact)
-      .not.toHaveBeenCalled();
+    expect(mockSubmitContact).not.toHaveBeenCalled();
   });
 });
 
@@ -259,9 +205,7 @@ describe("ContactForm — successful submission", () => {
   it("submits normalized values and displays success feedback", async () => {
     const user = userEvent.setup();
 
-    mockSubmitContact.mockResolvedValueOnce(
-      successResponse
-    );
+    mockSubmitContact.mockResolvedValueOnce(successResponse);
 
     render(<ContactForm />);
 
@@ -272,24 +216,20 @@ describe("ContactForm — successful submission", () => {
 
     await user.click(getSubmitButton());
 
-    expect(mockSubmitContact)
-      .toHaveBeenCalledTimes(1);
+    expect(mockSubmitContact).toHaveBeenCalledTimes(1);
 
-    expect(mockSubmitContact)
-      .toHaveBeenCalledWith(
-        validValues,
-        expect.any(AbortSignal)
-      );
+    expect(mockSubmitContact).toHaveBeenCalledWith(
+      validValues,
+      expect.any(AbortSignal),
+    );
 
     expect(
-      await screen.findByText(
-        successResponse.message
-      )
+      await screen.findByText(successResponse.message),
     ).toBeInTheDocument();
 
-    expect(
-      screen.getByText(/test-submission-001/)
-    ).toBeInTheDocument();
+    expect(document.getElementById("contact-success")).toHaveFocus();
+
+    expect(screen.getByText(/test-submission-001/)).toBeInTheDocument();
 
     const fields = getFields();
 
@@ -305,12 +245,9 @@ describe("ContactForm — pending submission", () => {
   it("disables controls and prevents overlapping submissions", async () => {
     const user = userEvent.setup();
 
-    const pending =
-      createDeferred<ContactSubmissionResponse>();
+    const pending = createDeferred<ContactSubmissionResponse>();
 
-    mockSubmitContact.mockReturnValueOnce(
-      pending.promise
-    );
+    mockSubmitContact.mockReturnValueOnce(pending.promise);
 
     render(<ContactForm />);
 
@@ -318,12 +255,9 @@ describe("ContactForm — pending submission", () => {
 
     await user.click(getSubmitButton());
 
-    const sendingButton = screen.getByRole(
-      "button",
-      {
-        name: "Sending...",
-      }
-    );
+    const sendingButton = screen.getByRole("button", {
+      name: "Sending...",
+    });
 
     const fields = getFields();
 
@@ -349,8 +283,7 @@ describe("ContactForm — pending submission", () => {
 
     fireEvent.submit(form);
 
-    expect(mockSubmitContact)
-      .toHaveBeenCalledTimes(1);
+    expect(mockSubmitContact).toHaveBeenCalledTimes(1);
 
     // Complete the pending request
 
@@ -359,9 +292,7 @@ describe("ContactForm — pending submission", () => {
     });
 
     expect(
-      await screen.findByText(
-        successResponse.message
-      )
+      await screen.findByText(successResponse.message),
     ).toBeInTheDocument();
 
     expect(getSubmitButton()).toBeEnabled();
@@ -392,27 +323,19 @@ describe("ContactForm — error recovery", () => {
     await user.click(getSubmitButton());
 
     expect(
-      await screen.findByText(
-        "Email rejected by the server."
-      )
+      await screen.findByText("Email rejected by the server."),
     ).toBeInTheDocument();
 
     const fields = getFields();
 
-    expect(fields.name).toHaveValue(
-      validValues.name
-    );
+    expect(fields.name).toHaveValue(validValues.name);
 
-    expect(fields.email).toHaveValue(
-      validValues.email
-    );
+    expect(fields.email).toHaveValue(validValues.email);
 
-    expect(fields.message).toHaveValue(
-      validValues.message
-    );
+    expect(fields.message).toHaveValue(validValues.message);
 
     expect(fields.email).toHaveAccessibleDescription(
-      /Email rejected by the server/
+      /Email rejected by the server/,
     );
 
     expect(fields.email).toHaveFocus();
@@ -423,15 +346,10 @@ describe("ContactForm — error recovery", () => {
 
     await user.clear(fields.email);
 
-    await user.type(
-      fields.email,
-      "updated@example.com"
-    );
+    await user.type(fields.email, "updated@example.com");
 
     expect(
-      screen.queryByText(
-        "Email rejected by the server."
-      )
+      screen.queryByText("Email rejected by the server."),
     ).not.toBeInTheDocument();
   });
 
@@ -453,24 +371,16 @@ describe("ContactForm — error recovery", () => {
     await user.click(getSubmitButton());
 
     expect(
-      await screen.findByText(
-        "Unable to submit your enquiry."
-      )
+      await screen.findByText("Unable to submit your enquiry."),
     ).toBeInTheDocument();
 
     const fields = getFields();
 
-    expect(fields.name).toHaveValue(
-      validValues.name
-    );
+    expect(fields.name).toHaveValue(validValues.name);
 
-    expect(fields.email).toHaveValue(
-      validValues.email
-    );
+    expect(fields.email).toHaveValue(validValues.email);
 
-    expect(fields.message).toHaveValue(
-      validValues.message
-    );
+    expect(fields.message).toHaveValue(validValues.message);
 
     expect(getSubmitButton()).toBeEnabled();
 
@@ -479,13 +389,10 @@ describe("ContactForm — error recovery", () => {
     await user.click(getSubmitButton());
 
     expect(
-      await screen.findByText(
-        successResponse.message
-      )
+      await screen.findByText(successResponse.message),
     ).toBeInTheDocument();
 
-    expect(mockSubmitContact)
-      .toHaveBeenCalledTimes(2);
+    expect(mockSubmitContact).toHaveBeenCalledTimes(2);
 
     expect(getFields().name).toHaveValue("");
   });
@@ -493,9 +400,7 @@ describe("ContactForm — error recovery", () => {
   it("recovers from a rejected network request", async () => {
     const user = userEvent.setup();
 
-    mockSubmitContact.mockRejectedValueOnce(
-      new Error("Network failure")
-    );
+    mockSubmitContact.mockRejectedValueOnce(new Error("Network failure"));
 
     render(<ContactForm />);
 
@@ -505,27 +410,59 @@ describe("ContactForm — error recovery", () => {
 
     expect(
       await screen.findByText(
-        "Unable to confirm your submission. Please try again later."
-      )
+        "Unable to confirm your submission. Please try again later.",
+      ),
     ).toBeInTheDocument();
 
     const fields = getFields();
 
-    expect(fields.name).toHaveValue(
-      validValues.name
-    );
+    expect(fields.name).toHaveValue(validValues.name);
 
-    expect(fields.email).toHaveValue(
-      validValues.email
-    );
+    expect(fields.email).toHaveValue(validValues.email);
 
-    expect(fields.message).toHaveValue(
-      validValues.message
-    );
+    expect(fields.message).toHaveValue(validValues.message);
 
     expect(getSubmitButton()).toBeEnabled();
 
     expect(getResetButton()).toBeEnabled();
+  });
+
+  it("handles rate limiting without losing form values", async () => {
+    const user = userEvent.setup();
+
+    const message = "Too many contact requests. Please try again later.";
+
+    mockSubmitContact.mockResolvedValueOnce({
+      success: false,
+      code: "RATE_LIMITED",
+      message,
+    });
+
+    render(<ContactForm />);
+
+    await fillForm(user);
+
+    await user.click(getSubmitButton());
+
+    expect(await screen.findByText(message)).toBeInTheDocument();
+
+    expect(screen.getByRole("alert")).toHaveTextContent(message);
+
+    const fields = getFields();
+
+    expect(fields.name).toHaveValue(validValues.name);
+
+    expect(fields.email).toHaveValue(validValues.email);
+
+    expect(fields.message).toHaveValue(validValues.message);
+
+    expect(getSubmitButton()).toBeEnabled();
+
+    expect(getResetButton()).toBeEnabled();
+
+    expect(getSubmitButton()).toHaveFocus();
+
+    expect(mockSubmitContact).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -535,15 +472,13 @@ describe("ContactForm — request cancellation", () => {
 
     mockSubmitContact.mockImplementationOnce(
       (_values, signal) =>
-        new Promise<ContactSubmissionResponse>(
-          (_resolve, reject) => {
-            signal?.addEventListener(
-              "abort",
-              () => reject(new Error("Aborted")),
-              { once: true }
-            );
-          }
-        )
+        new Promise<ContactSubmissionResponse>((_resolve, reject) => {
+          signal?.addEventListener(
+            "abort",
+            () => reject(new Error("Aborted")),
+            { once: true },
+          );
+        }),
     );
 
     render(<ContactForm />);
@@ -552,8 +487,7 @@ describe("ContactForm — request cancellation", () => {
 
     await fillForm(user);
 
-    const form =
-      getSubmitButton().closest("form");
+    const form = getSubmitButton().closest("form");
 
     if (!form) {
       throw new Error("Contact form not found.");
@@ -566,11 +500,9 @@ describe("ContactForm — request cancellation", () => {
 
       fireEvent.submit(form);
 
-      expect(mockSubmitContact)
-        .toHaveBeenCalledTimes(1);
+      expect(mockSubmitContact).toHaveBeenCalledTimes(1);
 
-      const signal =
-        mockSubmitContact.mock.calls[0]?.[1];
+      const signal = mockSubmitContact.mock.calls[0]?.[1];
 
       expect(signal?.aborted).toBe(false);
 
@@ -593,15 +525,13 @@ describe("ContactForm — request cancellation", () => {
 
       expect(
         screen.getByText(
-          "The request timed out. Your submission could not be confirmed."
-        )
+          "The request timed out. Your submission could not be confirmed.",
+        ),
       ).toBeInTheDocument();
 
       expect(getSubmitButton()).toBeEnabled();
 
-      expect(getFields().name).toHaveValue(
-        validValues.name
-      );
+      expect(getFields().name).toHaveValue(validValues.name);
     } finally {
       vi.useRealTimers();
     }
@@ -612,30 +542,24 @@ describe("ContactForm — request cancellation", () => {
 
     mockSubmitContact.mockImplementationOnce(
       (_values, signal) =>
-        new Promise<ContactSubmissionResponse>(
-          (_resolve, reject) => {
-            signal?.addEventListener(
-              "abort",
-              () => reject(new Error("Aborted")),
-              { once: true }
-            );
-          }
-        )
+        new Promise<ContactSubmissionResponse>((_resolve, reject) => {
+          signal?.addEventListener(
+            "abort",
+            () => reject(new Error("Aborted")),
+            { once: true },
+          );
+        }),
     );
 
-    const { unmount } = render(
-      <ContactForm />
-    );
+    const { unmount } = render(<ContactForm />);
 
     await fillForm(user);
 
     await user.click(getSubmitButton());
 
-    expect(mockSubmitContact)
-      .toHaveBeenCalledTimes(1);
+    expect(mockSubmitContact).toHaveBeenCalledTimes(1);
 
-    const signal =
-      mockSubmitContact.mock.calls[0]?.[1];
+    const signal = mockSubmitContact.mock.calls[0]?.[1];
 
     expect(signal?.aborted).toBe(false);
 

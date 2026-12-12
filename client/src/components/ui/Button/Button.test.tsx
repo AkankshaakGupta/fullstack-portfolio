@@ -142,4 +142,63 @@ describe("Button", () => {
     expect(handleClick)
       .not.toHaveBeenCalled();
   });
+
+  it("supports Enter and Space keyboard activation", async () => {
+  const user = userEvent.setup();
+  const handleClick = vi.fn();
+
+  render(
+    <Button onClick={handleClick}>
+      Continue
+    </Button>
+  );
+
+  const button = screen.getByRole("button", {
+    name: "Continue",
+  });
+
+  await user.tab();
+
+  expect(button).toHaveFocus();
+
+  await user.keyboard("{Enter}");
+
+  expect(handleClick)
+    .toHaveBeenCalledTimes(1);
+
+  await user.keyboard(" ");
+
+  expect(handleClick)
+    .toHaveBeenCalledTimes(2);
+});
+
+it("skips disabled buttons during keyboard navigation", async () => {
+  const user = userEvent.setup();
+
+  render(
+    <>
+      <Button disabled>
+        Unavailable
+      </Button>
+
+      <Button>
+        Continue
+      </Button>
+    </>
+  );
+
+  await user.tab();
+
+  expect(
+    screen.getByRole("button", {
+      name: "Continue",
+    })
+  ).toHaveFocus();
+
+  expect(
+    screen.getByRole("button", {
+      name: "Unavailable",
+    })
+  ).not.toHaveFocus();
+});
 });

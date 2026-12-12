@@ -1,9 +1,4 @@
-
-import {
-  describe,
-  it,
-  expect,
-} from "vitest";
+import { describe, it, expect } from "vitest";
 
 import { submitContact } from "./contactApi";
 
@@ -36,46 +31,29 @@ describe("submitContact", () => {
   it("sends the correct POST request and returns success", async () => {
     const controller = new AbortController();
 
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse(successResponse, 201)
-    );
+    fetchMock.mockResolvedValueOnce(jsonResponse(successResponse, 201));
 
-    const result = await submitContact(
-      validValues,
-      controller.signal
-    );
+    const result = await submitContact(validValues, controller.signal);
 
     expect(result).toEqual(successResponse);
 
-    expect(fetchMock)
-      .toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
 
-    const [url, options] =
-      fetchMock.mock.calls[0];
+    const [url, options] = fetchMock.mock.calls[0];
 
     expect(url).toBe("/api/contact");
 
     expect(options?.method).toBe("POST");
 
-    expect(options?.signal).toBe(
-      controller.signal
-    );
+    expect(options?.signal).toBe(controller.signal);
 
-    const headers = new Headers(
-      options?.headers
-    );
+    const headers = new Headers(options?.headers);
 
-    expect(
-      headers.get("Content-Type")
-    ).toBe("application/json");
+    expect(headers.get("Content-Type")).toBe("application/json");
 
-    expect(
-      headers.get("Accept")
-    ).toBe("application/json");
+    expect(headers.get("Accept")).toBe("application/json");
 
-    expect(
-      JSON.parse(String(options?.body))
-    ).toEqual(validValues);
+    expect(JSON.parse(String(options?.body))).toEqual(validValues);
   });
 
   const errorCases: {
@@ -103,19 +81,26 @@ describe("submitContact", () => {
         message: "Unable to submit.",
       },
     },
+    {
+      status: 429,
+
+      response: {
+        success: false,
+        code: "RATE_LIMITED",
+        message: "Too many contact requests. Please try again later.",
+      },
+    },
   ];
 
   it.each(errorCases)(
     "returns a typed error for HTTP $status",
     async ({ status, response }) => {
-      fetchMock.mockResolvedValueOnce(
-        jsonResponse(response, status)
-      );
+      fetchMock.mockResolvedValueOnce(jsonResponse(response, status));
 
-      await expect(
-        submitContact(validValues)
-      ).resolves.toEqual(response);
-    }
+      await expect(submitContact(validValues)).resolves.toEqual(response);
+
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    },
   );
 
   it("rejects an invalid JSON response", async () => {
@@ -125,12 +110,10 @@ describe("submitContact", () => {
         headers: {
           "Content-Type": "application/json",
         },
-      })
+      }),
     );
 
-    await expect(
-      submitContact(validValues)
-    ).rejects.toThrow(/invalid JSON/i);
+    await expect(submitContact(validValues)).rejects.toThrow(/invalid JSON/i);
   });
 
   it("rejects an unexpected response structure", async () => {
@@ -141,23 +124,21 @@ describe("submitContact", () => {
           message: "Accepted",
           submissionId: 123,
         },
-        201
-      )
+        201,
+      ),
     );
 
-    await expect(
-      submitContact(validValues)
-    ).rejects.toThrow(/unexpected response/i);
+    await expect(submitContact(validValues)).rejects.toThrow(
+      /unexpected response/i,
+    );
   });
 
   it("rejects an inconsistent HTTP status and response", async () => {
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse(successResponse, 500)
-    );
+    fetchMock.mockResolvedValueOnce(jsonResponse(successResponse, 500));
 
-    await expect(
-      submitContact(validValues)
-    ).rejects.toThrow(/inconsistent response/i);
+    await expect(submitContact(validValues)).rejects.toThrow(
+      /inconsistent response/i,
+    );
   });
 
   it("propagates network failures", async () => {
@@ -165,36 +146,24 @@ describe("submitContact", () => {
 
     fetchMock.mockRejectedValueOnce(error);
 
-    await expect(
-      submitContact(validValues)
-    ).rejects.toBe(error);
+    await expect(submitContact(validValues)).rejects.toBe(error);
   });
 
   it("supports request cancellation", async () => {
     const controller = new AbortController();
 
-    fetchMock.mockImplementationOnce(
-      pendingUntilAborted
-    );
+    fetchMock.mockImplementationOnce(pendingUntilAborted);
 
-    const request = submitContact(
-      validValues,
-      controller.signal
-    );
+    const request = submitContact(validValues, controller.signal);
 
-    const reason = new DOMException(
-      "Request aborted",
-      "AbortError"
-    );
+    const reason = new DOMException("Request aborted", "AbortError");
 
-    const assertion =
-      expect(request).rejects.toBe(reason);
+    const assertion = expect(request).rejects.toBe(reason);
 
     controller.abort(reason);
 
     await assertion;
 
-    expect(controller.signal.aborted)
-      .toBe(true);
+    expect(controller.signal.aborted).toBe(true);
   });
 });

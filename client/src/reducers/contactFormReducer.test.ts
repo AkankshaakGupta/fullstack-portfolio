@@ -376,6 +376,43 @@ describe("Submission results", () => {
       expect(result).toEqual(state);
     }
   );
+
+
+it("preserves form values after rate limiting", () => {
+  const state = createState({
+    submission: {
+      status: "submitting",
+    },
+  });
+
+  const message =
+    "Too many contact requests. Please try again later.";
+
+  const result = contactFormReducer(state, {
+    type: "SUBMISSION_FINISHED",
+
+    response: {
+      success: false,
+      code: "RATE_LIMITED",
+      message,
+    },
+  });
+
+  expect(result.values).toEqual(
+    state.values
+  );
+
+  expect(result.submission).toEqual({
+    status: "error",
+    message,
+    errors: {},
+  });
+
+  expect(state.submission).toEqual({
+    status: "submitting",
+  });
+});
+
 });
 
 describe("Error recovery and reset", () => {
