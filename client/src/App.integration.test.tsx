@@ -1,41 +1,21 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
-import {
-  describe,
-  it,
-  expect,
-  vi,
-  beforeEach,
-  afterEach,
-} from "vitest";
-
-import {
-  screen,
-  act,
-} from "@testing-library/react";
+import { screen, act } from "@testing-library/react";
 
 import { AppRoutes } from "./AppRoutes";
 
-import {
-  ThemeProvider,
-} from "./components/context/ThemeProvider";
+import { ThemeProvider } from "./components/context/ThemeProvider";
 
-import {
-  renderWithProviders,
-} from "./test/renderWithProviders";
+import { renderWithProviders } from "./test/renderWithProviders";
 
 import {
   createProjectFixtures,
   createReactProject,
 } from "./test/fixtures/projects";
 
-import {
-  createDeferred,
-} from "./test/helpers/deferred";
+import { createDeferred } from "./test/helpers/deferred";
 
-import {
-  setupFetchMock,
-  jsonResponse,
-} from "./test/apiTestUtils";
+import { setupFetchMock, jsonResponse } from "./test/apiTestUtils";
 import { installMatchMediaMock } from "./test/mocks/matchMediaMock";
 
 const fetchMock = setupFetchMock();
@@ -55,204 +35,159 @@ function renderApplication(route = "/") {
     <ThemeProvider>
       <AppRoutes />
     </ThemeProvider>,
-    { route }
+    { route },
   );
 }
 
-
 describe("Application — homepage", () => {
-  it("displays loading followed by the project list",
-    async () => {
-      const projects = createProjectFixtures();
+  it("displays loading followed by the project list", async () => {
+    const projects = createProjectFixtures();
 
-      const pending =
-        createDeferred<Response>();
+    const pending = createDeferred<Response>();
 
-      fetchMock.mockReturnValueOnce(
-        pending.promise
-      );
+    fetchMock.mockReturnValueOnce(pending.promise);
 
-      renderApplication();
+    renderApplication();
 
-      expect(
-        screen.getByText("Loading projects...")
-      ).toBeInTheDocument();
+    expect(screen.getByText("Loading projects...")).toBeInTheDocument();
 
-      expect(
-        screen.queryByRole("heading", {
-          name: projects[0].title,
-        })
-      ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", {
+        name: projects[0].title,
+      }),
+    ).not.toBeInTheDocument();
 
-      await act(async () => {
-        pending.resolve(
-          jsonResponse(projects)
-        );
-      });
+    await act(async () => {
+      pending.resolve(jsonResponse(projects));
+    });
 
-      for (const project of projects) {
-        expect(
-          screen.getByRole("heading", {
-            name: project.title,
-          })
-        ).toBeInTheDocument();
-      }
-
-      expect(
-        screen.queryByText("Loading projects...")
-      ).not.toBeInTheDocument();
-
-      expect(fetchMock)
-        .toHaveBeenCalledWith(
-          "/api/projects",
-          expect.objectContaining({
-            signal: expect.any(AbortSignal),
-          })
-        );
-    }
-  );
-
-  it("displays an empty state for an empty project list",
-    async () => {
-      fetchMock.mockResolvedValueOnce(
-        jsonResponse([])
-      );
-
-      renderApplication();
-
-      expect(
-        await screen.findByText(
-          "No matching projects found."
-        )
-      ).toBeInTheDocument();
-
-      expect(
-        screen.getByText(
-          "Showing 0 of 0 projects"
-        )
-      ).toBeInTheDocument();
-    }
-  );
-
-  it("allows recovery after a project loading failure",
-    async () => {
-      const projects = createProjectFixtures();
-
-      fetchMock
-        .mockResolvedValueOnce(
-          jsonResponse(
-            { message: "Server error" },
-            500
-          )
-        )
-        .mockResolvedValueOnce(
-          jsonResponse(projects)
-        );
-
-      const { user } = renderApplication();
-
-      expect(
-        await screen.findByText(
-          "Unable to load projects."
-        )
-      ).toBeInTheDocument();
-
-      await user.click(
-        screen.getByRole("button", {
-          name: "Try Again",
-        })
-      );
-
-      expect(
-        await screen.findByRole("heading", {
-          name: projects[0].title,
-        })
-      ).toBeInTheDocument();
-
-      expect(
-        screen.queryByText(
-          "Unable to load projects."
-        )
-      ).not.toBeInTheDocument();
-
-      expect(fetchMock)
-        .toHaveBeenCalledTimes(2);
-    }
-  );
-});
-
-
-describe("Application — project details", () => {
-  it("loads project details from a direct URL",
-    async () => {
-      const project = createReactProject({
-        id: 2,
-      });
-
-      const pending =
-        createDeferred<Response>();
-
-      fetchMock.mockReturnValueOnce(
-        pending.promise
-      );
-
-      renderApplication("/projects/2");
-
-      expect(
-        screen.getByText("Loading project...")
-      ).toBeInTheDocument();
-
-      await act(async () => {
-        pending.resolve(
-          jsonResponse(project)
-        );
-      });
-
+    for (const project of projects) {
       expect(
         screen.getByRole("heading", {
-          level: 1,
           name: project.title,
-        })
+        }),
       ).toBeInTheDocument();
-
-      expect(
-        screen.getByText(project.description)
-      ).toBeInTheDocument();
-
-      for (const technology of project.technologies) {
-        expect(
-          screen.getByText(technology, {
-            exact: true,
-          })
-        ).toBeInTheDocument();
-      }
-
-      for (const highlight of project.highlights) {
-        expect(
-          screen.getByText(highlight)
-        ).toBeInTheDocument();
-      }
-
-      expect(fetchMock)
-        .toHaveBeenCalledTimes(1);
-
-      expect(fetchMock)
-        .toHaveBeenCalledWith(
-          "/api/projects/2",
-          expect.objectContaining({
-            signal: expect.any(AbortSignal),
-          })
-        );
-
-      expect(
-        screen.getByRole("link", {
-          name: /back to portfolio/i,
-        })
-      ).toHaveAttribute("href", "/");
     }
-  );
+
+    expect(screen.queryByText("Loading projects...")).not.toBeInTheDocument();
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/projects",
+      expect.objectContaining({
+        signal: expect.any(AbortSignal),
+      }),
+    );
+  });
+
+  it("displays an empty state for an empty project list", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse([]));
+
+    renderApplication();
+
+    expect(
+      await screen.findByText("No matching projects found."),
+    ).toBeInTheDocument();
+
+    expect(screen.getByText("Showing 0 of 0 projects")).toBeInTheDocument();
+  });
+
+  it("allows recovery after a project loading failure", async () => {
+    const projects = createProjectFixtures();
+
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse({ message: "Server error" }, 500))
+      .mockResolvedValueOnce(jsonResponse(projects));
+
+    const { user } = renderApplication();
+    const main = screen.getByRole("main");
+
+    expect(
+      await screen.findByText("Unable to load projects."),
+    ).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Try Again",
+      }),
+    );
+
+    expect(
+      await screen.findByRole("heading", {
+        name: projects[0].title,
+      }),
+    ).toBeInTheDocument();
+
+    expect(screen.getByRole("main")).toBe(main);
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+
+    expect(
+      screen.queryByText("Unable to load projects."),
+    ).not.toBeInTheDocument();
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
 });
 
+describe("Application — project details", () => {
+  it("loads project details from a direct URL", async () => {
+    const project = createReactProject({
+      id: 2,
+    });
+
+    const pending = createDeferred<Response>();
+
+    fetchMock.mockReturnValueOnce(pending.promise);
+    renderApplication("/projects/2");
+
+    const main = screen.getByRole("main");
+
+    expect(main).toHaveAttribute("id", "main-content");
+
+    expect(await screen.findByText("Loading project...")).toBeInTheDocument();
+
+    expect(screen.getByRole("main")).toBe(main);
+
+    await act(async () => {
+      pending.resolve(jsonResponse(project));
+    });
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: project.title,
+      }),
+    ).toBeInTheDocument();
+
+    expect(screen.getByText(project.description)).toBeInTheDocument();
+
+    for (const technology of project.technologies) {
+      expect(
+        screen.getByText(technology, {
+          exact: true,
+        }),
+      ).toBeInTheDocument();
+    }
+
+    for (const highlight of project.highlights) {
+      expect(screen.getByText(highlight)).toBeInTheDocument();
+    }
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/projects/2",
+      expect.objectContaining({
+        signal: expect.any(AbortSignal),
+      }),
+    );
+
+    expect(
+      screen.getByRole("link", {
+        name: /back to portfolio/i,
+      }),
+    ).toHaveAttribute("href", "/");
+  });
+});
 
 describe("Application — project detail failures", () => {
   it.each([
@@ -264,229 +199,181 @@ describe("Application — project detail failures", () => {
     {
       id: "999",
       status: 404,
-      message:
-        "The requested project does not exist.",
+      message: "The requested project does not exist.",
     },
   ])(
     "displays HTTP $status without a retry action",
     async ({ id, status, message }) => {
-      fetchMock.mockResolvedValueOnce(
-        jsonResponse({ message }, status)
-      );
+      fetchMock.mockResolvedValueOnce(jsonResponse({ message }, status));
 
       renderApplication(`/projects/${id}`);
 
       expect(
         await screen.findByRole("heading", {
           name: "Unable to load project",
-        })
+        }),
       ).toBeInTheDocument();
 
-      expect(
-        screen.getByRole("alert")
-      ).toHaveTextContent(message);
+      expect(screen.getByRole("alert")).toHaveTextContent(message);
 
       expect(
         screen.queryByRole("button", {
           name: "Try Again",
-        })
+        }),
       ).not.toBeInTheDocument();
 
       expect(
         screen.getByRole("link", {
           name: /back to portfolio/i,
-        })
+        }),
       ).toBeInTheDocument();
-    }
+    },
   );
 
-  it("recovers from a temporary detail API failure",
-    async () => {
-      const project = createReactProject({
-        id: 2,
-      });
+  it("recovers from a temporary detail API failure", async () => {
+    const project = createReactProject({
+      id: 2,
+    });
 
-      fetchMock
-        .mockResolvedValueOnce(
-          jsonResponse(
-            { message: "Server error" },
-            500
-          )
-        )
-        .mockResolvedValueOnce(
-          jsonResponse(project)
-        );
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse({ message: "Server error" }, 500))
+      .mockResolvedValueOnce(jsonResponse(project));
 
-      const { user } =
-        renderApplication("/projects/2");
+    const { user } = renderApplication("/projects/2");
 
-      expect(
-        await screen.findByRole("alert")
-      ).toHaveTextContent(
-        "Unable to load project. Please try again later."
-      );
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Unable to load project. Please try again later.",
+    );
 
-      await user.click(
-        screen.getByRole("button", {
-          name: "Try Again",
-        })
-      );
+    await user.click(
+      screen.getByRole("button", {
+        name: "Try Again",
+      }),
+    );
 
-      expect(
-        await screen.findByRole("heading", {
-          level: 1,
-          name: project.title,
-        })
-      ).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: project.title,
+      }),
+    ).toBeInTheDocument();
 
-      expect(fetchMock)
-        .toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
 
-      expect(
-        screen.queryByRole("alert")
-      ).not.toBeInTheDocument();
-    }
-  );
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
 });
-
 
 describe("Application — navigation workflow", () => {
-  it("preserves portfolio filters after visiting project details",
-    async () => {
-      const projects = createProjectFixtures();
+  it("preserves portfolio filters after visiting project details", async () => {
+    const projects = createProjectFixtures();
 
-      const project = projects[1];
+    const project = projects[1];
 
-      fetchMock
-        .mockResolvedValueOnce(
-          jsonResponse(projects)
-        )
-        .mockResolvedValueOnce(
-          jsonResponse(project)
-        )
-        .mockResolvedValueOnce(
-          jsonResponse(projects)
-        );
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse(projects))
+      .mockResolvedValueOnce(jsonResponse(project))
+      .mockResolvedValueOnce(jsonResponse(projects));
 
-      const { user } = renderApplication(
-        "/?technology=React&search=Configuration"
-      );
+    const { user } = renderApplication(
+      "/?technology=React&search=Configuration",
+    );
 
-      const openProject =
-        await screen.findByRole("link", {
-          name: `Open Project: ${project.title}`,
-        });
+    const openProject = await screen.findByRole("link", {
+      name: `Open Project: ${project.title}`,
+    });
 
-      await user.click(openProject);
+    await user.click(openProject);
 
-      expect(
-        await screen.findByRole("heading", {
-          level: 1,
-          name: project.title,
-        })
-      ).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: project.title,
+      }),
+    ).toBeInTheDocument();
 
-      expect(
-        screen.getByRole("main")
-      ).toHaveFocus();
+    expect(screen.getByRole("main")).toHaveFocus();
 
-      const backLink = screen.getByRole("link", {
-        name: /back to portfolio/i,
-      });
+    const backLink = screen.getByRole("link", {
+      name: /back to portfolio/i,
+    });
 
-      expect(backLink).toHaveAttribute(
-        "href",
-        "/?technology=React&search=Configuration"
-      );
+    expect(backLink).toHaveAttribute(
+      "href",
+      "/?technology=React&search=Configuration",
+    );
 
-      await user.click(backLink);
+    await user.click(backLink);
 
-      expect(
-        await screen.findByRole("link", {
-          name: `Open Project: ${project.title}`,
-        })
-      ).toBeInTheDocument();
+    expect(
+      await screen.findByRole("link", {
+        name: `Open Project: ${project.title}`,
+      }),
+    ).toBeInTheDocument();
 
-      expect(
-        screen.getByRole("button", {
-          name: /^React$/,
-        })
-      ).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.getByRole("button", {
+        name: /^React$/,
+      }),
+    ).toHaveAttribute("aria-pressed", "true");
 
-      expect(
-        screen.getByRole("searchbox", {
-          name: "Search Projects",
-        })
-      ).toHaveValue("Configuration");
+    expect(
+      screen.getByRole("searchbox", {
+        name: "Search Projects",
+      }),
+    ).toHaveValue("Configuration");
 
-      expect(
-        screen.queryByRole("heading", {
-          name: projects[0].title,
-        })
-      ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", {
+        name: projects[0].title,
+      }),
+    ).not.toBeInTheDocument();
 
-      expect(
-        screen.getByText(
-          "Showing 1 of 2 projects"
-        )
-      ).toBeInTheDocument();
+    expect(screen.getByText("Showing 1 of 2 projects")).toBeInTheDocument();
 
-      expect(fetchMock)
-        .toHaveBeenCalledTimes(3);
-    }
-  );
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
 });
 
-
 describe("Application — unknown routes", () => {
-  it("displays the fallback page and supports returning home",
-    async () => {
-      const projects = createProjectFixtures();
+  it("displays the fallback page and supports returning home", async () => {
+    const projects = createProjectFixtures();
 
-      fetchMock.mockResolvedValueOnce(
-        jsonResponse(projects)
-      );
+    fetchMock.mockResolvedValueOnce(jsonResponse(projects));
 
-      const { user } = renderApplication(
-        "/unknown-page"
-      );
+    const { user } = renderApplication("/unknown-page");
 
-      expect(
-        screen.getByRole("heading", {
-          name: "Page Not Found",
-          level: 1,
-        })
-      ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: "Page Not Found",
+        level: 1,
+      }),
+    ).toBeInTheDocument();
 
-      expect(
-        screen.getByText(
-          "The requested page does not exist."
-        )
-      ).toBeInTheDocument();
+    expect(
+      screen.getByText("The requested page does not exist."),
+    ).toBeInTheDocument();
 
-      expect(fetchMock)
-        .not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
 
-      await user.click(
-        screen.getByRole("link", {
-          name: "Back to portfolio",
-        })
-      );
+    await user.click(
+      screen.getByRole("link", {
+        name: "Back to portfolio",
+      }),
+    );
 
-      expect(
-        await screen.findByRole("heading", {
-          name: projects[0].title,
-        })
-      ).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", {
+        name: projects[0].title,
+      }),
+    ).toBeInTheDocument();
 
-      expect(
-        screen.queryByRole("heading", {
-          name: "Page Not Found",
-        })
-      ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", {
+        name: "Page Not Found",
+      }),
+    ).not.toBeInTheDocument();
 
-      expect(fetchMock)
-        .toHaveBeenCalledTimes(1);
-    }
-  );
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
 });

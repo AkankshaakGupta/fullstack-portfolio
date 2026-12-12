@@ -88,3 +88,44 @@ affected components and rendering reasons.
 
 No optimization benefit is claimed before
 comparative measurement.
+
+
+## Route-Level Code Splitting
+
+### Day 14 Step 4
+
+Source inspected:
+705dda5409ed8cf711b0cf710b99915757ffaf37
+
+### Implementation
+
+- Preserve eager homepage rendering.
+- Retain a lightweight ProjectDetailsPage shell.
+- Extract deferred ProjectDetailsContent.
+- Load detail content through React.lazy.
+- Adapt the named export to React.lazy.
+- Provide module-loading feedback through Suspense.
+- Preserve existing API loading and error states.
+- Preserve the main landmark during loading.
+- Retain the existing RouteErrorBoundary.
+
+### Verification
+
+- Direct project URL:
+- Filtered return navigation:
+- Destination focus:
+- API failure and retry:
+- Separate JavaScript chunk:
+- Initial network payload:
+
+### Bundle Comparison
+
+Before:
+After:
+Initial JavaScript reduction:
+
+### Remaining Considerations
+
+- Deterministic Suspense fallback testing.
+- Dynamic import failure recovery.
+- Potential first-navigation latency.

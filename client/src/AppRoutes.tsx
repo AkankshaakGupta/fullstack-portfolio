@@ -2,7 +2,7 @@ import { Routes, Route, Link } from "react-router";
 
 import App from "./App";
 
-import { ProjectDetailsPage } from "./projectDetailPage/ProjectDetailsPage";
+import { ProjectDetailsPage } from "./projectDetail/ProjectDetailsPage";
 
 import { RouteFocus } from "./components/RouteFocus/RouteFocus";
 

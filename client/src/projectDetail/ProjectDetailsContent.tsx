@@ -3,8 +3,6 @@ import { Link, useParams, useLocation } from "react-router";
 import { useProject } from "../hooks/useProject";
 import { StatusMessage } from "../components/ui/StatusMessage/StatusMessage";
 
-import "./ProjectDetailsPage.css";
-
 type ProjectDetailsProps = {
   id: string;
   returnSearch: string;
@@ -28,7 +26,7 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
   const { state, retry } = useProject(id);
 
   return (
-    <main id="main-content" tabIndex={-1} className="project-details-page">
+    <>
       <Link
         to={{
           pathname: "/",
@@ -92,11 +90,11 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
           </section>
         </article>
       )}
-    </main>
+    </>
   );
 }
 
-export function ProjectDetailsPage() {
+export function ProjectDetailsContent() {
   const { id } = useParams<"id">();
 
   const location = useLocation();
@@ -105,7 +103,7 @@ export function ProjectDetailsPage() {
 
   if (!id) {
     return (
-      <main id="main-content" tabIndex={-1} className="project-details-page">
+      <>
         <h1>Invalid project ID</h1>
 
         <Link
@@ -117,7 +115,7 @@ export function ProjectDetailsPage() {
         >
           ← Back to portfolio
         </Link>
-      </main>
+      </>
     );
   }
 
