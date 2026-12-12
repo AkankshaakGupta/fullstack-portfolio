@@ -1,59 +1,22 @@
 
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import './styles/tokens.css';
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
 
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Link,
-} from 'react-router';
+import "./styles/tokens.css";
+import "./index.css";
 
-import './index.css';
-import App from './App.tsx';
+import { ThemeProvider } from "./components/context/ThemeProvider";
+import { AppRoutes } from "./AppRoutes";
 
-import { ProjectDetailsPage } from './projectDetailPage/ProjectDetailsPage.tsx';
-import { ThemeProvider } from './components/context/ThemeProvider.tsx';
-import { AppRoutes } from './AppRoutes.tsx';
-createRoot(document.getElementById('root')!).render(
+createRoot(
+  document.getElementById("root")!
+).render(
   <StrictMode>
     <ThemeProvider>
-    <BrowserRouter>
-     <AppRoutes />
-      
-      <Routes>
-        <Route
-          path="/"
-          element={<App />}
-        />
-
-        <Route
-          path="/projects/:id"
-          element={<ProjectDetailsPage />}
-        />
-
-        <Route
-          path="*"
-          element={
-            <main 
-            id='main-content'
-            tabIndex={-1}
-            className="project-details-page">
-              <h1>Page Not Found</h1>
-
-              <p>
-                The requested page does not exist.
-              </p>
-
-              <Link to="/" className="back-link">
-                Back to portfolio
-              </Link>
-            </main>
-          }
-        />
-      </Routes>
-    </BrowserRouter>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
     </ThemeProvider>
   </StrictMode>
 );
