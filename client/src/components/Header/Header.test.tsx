@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
 
 import { render, screen } from "@testing-library/react";
 
@@ -11,23 +11,8 @@ import { installMatchMediaMock } from "../../test/mocks/matchMediaMock";
 
 beforeEach(() => {
   localStorage.removeItem("portfolio-theme");
+
   installMatchMediaMock(false);
-
-  const mediaQuery = {
-    matches: false,
-    media: "(prefers-color-scheme: dark)",
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(() => true),
-  };
-
-  vi.stubGlobal(
-    "matchMedia",
-    vi.fn(() => mediaQuery),
-  );
 });
 
 afterEach(() => {

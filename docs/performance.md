@@ -51,3 +51,40 @@ Preserve existing application behavior.
 Avoid unnecessary memoization.
 Verify functional regression after each change.
 Compare results using consistent conditions.
+
+## React Rendering Analysis
+
+Source commit:
+f9813c65948d55e7c303913467c6557bfbfcf23e
+
+Environment:
+React development build with StrictMode.
+
+### Profiled Interactions
+
+- Initial homepage rendering
+- ProjectCard detail toggling
+- Technology filter changes
+- Search input changes
+- Theme preference changes
+
+### Existing Optimizations
+
+- ProjectCard uses React.memo.
+- Resource hooks support request cancellation.
+- ProjectCard expansion state remains local.
+
+### Potential Improvements
+
+- Stable static data references in App.
+- ThemeContext value identity.
+- Measured project filtering optimization.
+- Route-level code splitting.
+
+### Actual Profiling Results
+
+Record measured commits, rendering durations,
+affected components and rendering reasons.
+
+No optimization benefit is claimed before
+comparative measurement.

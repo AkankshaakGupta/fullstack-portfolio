@@ -1,5 +1,5 @@
-
-import './Skills.css';
+import "./Skills.css";
+import { memo } from "react";
 
 export type SkillGroup = {
   id: string;
@@ -11,40 +11,30 @@ type SkillsProps = {
   groups: SkillGroup[];
 };
 
-export function Skills({ groups }: SkillsProps) {
+function SkillsComponent({ groups }: SkillsProps) {
   return (
     <section
       id="skills"
       className="skills-section"
       aria-labelledby="skills-heading"
     >
-      <p className="skills-label">
-        TECHNICAL EXPERTISE
-      </p>
+      <p className="skills-label">TECHNICAL EXPERTISE</p>
 
-      <h2 id="skills-heading">
-        Skills & Technologies
-      </h2>
+      <h2 id="skills-heading">Skills & Technologies</h2>
 
       <p className="skills-description">
-        Technologies and engineering practices
-        I've used across professional work
-        and personal projects.
+        Technologies and engineering practices I've used across professional
+        work and personal projects.
       </p>
 
       <div className="skills-grid">
         {groups.map((group) => (
-          <article
-            key={group.id}
-            className="skill-group"
-          >
+          <article key={group.id} className="skill-group">
             <h3>{group.title}</h3>
 
             <ul className="skill-list">
               {group.skills.map((skill) => (
-                <li key={skill}>
-                  {skill}
-                </li>
+                <li key={skill}>{skill}</li>
               ))}
             </ul>
           </article>
@@ -53,3 +43,5 @@ export function Skills({ groups }: SkillsProps) {
     </section>
   );
 }
+
+export const Skills = memo(SkillsComponent);
