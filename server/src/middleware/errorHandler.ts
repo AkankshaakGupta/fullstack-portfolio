@@ -1,28 +1,20 @@
-
-import type {
-  ErrorRequestHandler,
-} from "express";
+import type { ErrorRequestHandler } from "express";
 
 import { AppError } from "../errors/AppError.js";
 import { logEvent } from "../utils/logger.js";
 
 const ERROR_MESSAGES = {
-  PROJECT_LIST_FAILED:
-    "Unable to load projects.",
+  PROJECT_LIST_FAILED: "Unable to load projects.",
 
-  PROJECT_LOOKUP_FAILED:
-    "Unable to load the project.",
+  PROJECT_LOOKUP_FAILED: "Unable to load the project.",
 
   CONTACT_PERSISTENCE_FAILED:
     "Unable to submit your enquiry. Please try again.",
 
-  INTERNAL_ERROR:
-    "An unexpected server error occurred.",
+  INTERNAL_ERROR: "An unexpected server error occurred.",
 } as const;
 
-function getParserErrorType(
-  error: unknown
-): string | undefined {
+function getParserErrorType(error: unknown): string | undefined {
   if (
     typeof error === "object" &&
     error !== null &&
@@ -39,13 +31,11 @@ export const errorHandler: ErrorRequestHandler = (
   error: unknown,
   req,
   res,
-  next
+  next,
 ) => {
   if (res.headersSent) {
-    // Do not attempt a second response.
-    return next(
-      new Error("Response already started.")
-    );
+    res.setHeader("Cache-Control", "no-store");
+    return next(new Error("Response already started."));
   }
 
   const endpoint = String(res.locals.endpoint);
@@ -55,10 +45,7 @@ export const errorHandler: ErrorRequestHandler = (
 
   let statusCode = 500;
 
-  let code: string =
-    error instanceof AppError
-      ? error.code
-      : "INTERNAL_ERROR";
+  let code: string = error instanceof AppError ? error.code : "INTERNAL_ERROR";
 
   let message: string =
     error instanceof AppError
@@ -86,30 +73,22 @@ export const errorHandler: ErrorRequestHandler = (
       break;
   }
 
-  logEvent(
-    statusCode >= 500 ? "error" : "warn",
-    "request_failed",
-    {
-      requestId,
-      endpoint,
-      method: req.method,
-      statusCode,
-      errorCode: code,
-    }
-  );
+  logEvent(statusCode >= 500 ? "error" : "warn", "request_failed", {
+    requestId,
+    endpoint,
+    method: req.method,
+    statusCode,
+    errorCode: code,
+  });
 
   if (endpoint === "contact") {
     res.status(statusCode).json({
       success: false,
-      code: statusCode < 500
-        ? "VALIDATION_ERROR"
-        : "SERVER_ERROR",
+      code: statusCode < 500 ? "VALIDATION_ERROR" : "SERVER_ERROR",
 
       message,
 
-      ...(statusCode < 500
-        ? { errors: {} }
-        : {}),
+      ...(statusCode < 500 ? { errors: {} } : {}),
     });
 
     return;

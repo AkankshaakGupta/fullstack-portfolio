@@ -1,4 +1,3 @@
-
 # Akanksha Gupta — Developer Portfolio
 
 A full-stack developer portfolio built using React,
@@ -67,9 +66,9 @@ If you are developing a production application, we recommend updating the config
 
 ```js
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(["dist"]),
   {
-    files: ['**/*.{ts,tsx}'],
+    files: ["**/*.{ts,tsx}"],
     extends: [
       // Other configs...
 
@@ -84,44 +83,42 @@ export default defineConfig([
     ],
     languageOptions: {
       parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
         tsconfigRootDir: import.meta.dirname,
       },
       // other options...
     },
   },
-])
-
+]);
 ```
 
 You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
 ```js
 // eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+import reactX from "eslint-plugin-react-x";
+import reactDom from "eslint-plugin-react-dom";
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(["dist"]),
   {
-    files: ['**/*.{ts,tsx}'],
+    files: ["**/*.{ts,tsx}"],
     extends: [
       // Other configs...
       // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
+      reactX.configs["recommended-typescript"],
       // Enable lint rules for React DOM
       reactDom.configs.recommended,
     ],
     languageOptions: {
       parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
         tsconfigRootDir: import.meta.dirname,
       },
       // other options...
     },
   },
-])
-
+]);
 ```
 
 ## Testing & Quality Assurance
@@ -163,7 +160,6 @@ The application factory supports dependency injection, allowing backend integrat
 ### Current Limitations
 
 Automated browser-based end-to-end testing, production load testing and production security assessment remain separate areas for improvement.
-
 
 ## React Performance & Architecture
 
@@ -273,8 +269,6 @@ The project uses TypeScript, ESLint, Vitest, React Testing Library and Supertest
 - Verify clean-install and deployment workflows.
 - Introduce automated CI/CD quality gates.
 
-
-
 ## Backend & Database Architecture
 
 The application uses a layered Express backend with
@@ -340,10 +334,39 @@ to avoid duplicate records during repeated execution.
 
 ### Run the Application
 
-    npm.cmd run dev
+Install the required dependencies and configure the local database environment before starting the application.
 
-Frontend: http://localhost:5173
-Backend: http://127.0.0.1:4000
+Compile shared contracts:
+
+```powershell
+npm.cmd run build:shared
+```
+
+Start MongoDB, Express and React in separate terminals.
+
+**Terminal 1 — MongoDB**
+
+```powershell
+npm.cmd run db:start
+```
+
+**Terminal 2 — Express**
+
+```powershell
+npm.cmd --prefix server run dev
+```
+
+**Terminal 3 — React**
+
+```powershell
+npm.cmd run dev
+```
+
+- Frontend: http://localhost:5173
+- Backend: http://127.0.0.1:4000
+- MongoDB: 127.0.0.1:27018
+
+The frontend uses the Vite development proxy to access relative API endpoints.
 
 ### Quality Checks
 
@@ -376,3 +399,100 @@ Generate ordinary coverage reports:
 
 Use fictional contact data during local development.
 
+## React Performance & Architecture
+
+The application follows a measurement-driven approach to performance optimization, prioritizing correctness, maintainability, accessibility and user experience.
+
+### Rendering Optimization
+
+- Localized component state ownership.
+- Stable references for static homepage data.
+- Targeted component memoization using React.memo.
+- Memoized theme context values.
+- Stable resource retry callbacks.
+- Pure, reusable project filtering logic.
+
+### Loading and Application Resilience
+
+- Route-level code splitting through React.lazy and dynamic imports.
+- Lightweight eager route shells that preserve accessibility during asynchronous loading.
+- Scoped Suspense boundaries with accessible loading feedback.
+- Dedicated recovery for component rendering failures and rejected lazy imports.
+- Independent API loading, validation, cancellation and retry mechanisms.
+
+### Network Efficiency
+
+- Browser-managed HTTP caching for successful project retrieval.
+- Private cache freshness period of 60 seconds.
+- ETag-based conditional requests and HTTP 304 responses.
+- Non-cacheable project error responses.
+- Client-side filtering without additional project-list requests.
+
+### Production Bundle Analysis
+
+A dependency-free Node.js analyzer uses the Vite build manifest to identify initial and deferred JavaScript dependencies, measure generated assets and estimate gzip-compressed sizes.
+
+Run bundle analysis:
+
+```bash
+npm --prefix client run build:analyze
+```
+
+### Performance Budgets
+
+| Measurement                         |  Budget |
+| ----------------------------------- | ------: |
+| Initial JavaScript — raw            | 320 KiB |
+| Initial JavaScript — estimated gzip | 100 KiB |
+| Initial CSS — estimated gzip        |   6 KiB |
+
+Project details must remain outside the initial static dependency graph.
+
+Run automated performance verification:
+
+```bash
+npm --prefix client run check:performance
+```
+
+The performance quality gate returns a nonzero exit code when a configured budget or deferred-loading requirement is violated.
+
+Detailed implementation decisions, benchmark results and limitations are documented in [docs/performance.md](docs/performance.md).
+
+
+## Current Limitations & Future Improvements
+
+The portfolio currently provides a full-stack development application with modular React components, an Express REST API, MongoDB persistence, shared TypeScript contracts, automated regression tests and performance verification.
+
+The following areas remain under development:
+
+### API and Data Management
+
+- Project pagination and scalable server-side filtering.
+- Contact submission idempotency.
+- Explicit cache invalidation for future mutable project workflows.
+- Application-level concurrent request deduplication where justified.
+- Optional migration of legacy JSON contact data.
+
+### Database and Environment
+
+- Authenticated MongoDB access and least-privilege database permissions.
+- Cross-platform local development scripts.
+- Reproducible clean-install and environment setup verification.
+- Protected production database and application configuration.
+
+### Testing and Performance
+
+- Automated real-browser end-to-end testing.
+- Reproducible before-and-after performance benchmarks.
+- Real-user Core Web Vitals monitoring.
+- Production load testing and comprehensive security assessment.
+
+### Deployment and Operations
+
+- Automated CI/CD quality gates.
+- Production HTTPS and frontend document security headers.
+- Deployment-specific asset caching and compression.
+- Production logging, monitoring and alerting.
+- Distributed rate limiting where required.
+
+The application is intended for development and portfolio demonstration. Production readiness requires additional infrastructure, security and operational verification.

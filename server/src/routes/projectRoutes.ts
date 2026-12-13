@@ -17,7 +17,20 @@ export function createProjectRouter(
   const controller =
     createProjectController(service);
 
-  router.get("/", controller.getProjects);
+  // Do not cache responses by default.
+  router.use((_req, res, next) => {
+    res.setHeader(
+      "Cache-Control",
+      "no-store"
+    );
+
+    next();
+  });
+
+  router.get(
+    "/",
+    controller.getProjects
+  );
 
   router.get(
     "/:id",

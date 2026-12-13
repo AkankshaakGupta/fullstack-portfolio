@@ -378,3 +378,78 @@ describe("Application — unknown routes", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
+
+
+it("filters and searches loaded projects without refetching",
+  async () => {
+    const projects = createProjectFixtures();
+
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(projects)
+    );
+
+    const { user } = renderApplication();
+
+    await screen.findByRole("heading", {
+      name: projects[0].title,
+    });
+
+    const search = screen.getByRole(
+      "searchbox",
+      { name: "Search Projects" }
+    );
+
+    await user.type(
+      search,
+      "Configuration"
+    );
+
+    expect(search).toHaveValue(
+      "Configuration"
+    );
+
+    expect(
+      await screen.findByText(
+        "Showing 1 of 2 projects"
+      )
+    ).toBeInTheDocument();
+
+    expect(
+      screen.queryByRole("heading", {
+        name: projects[0].title,
+      })
+    ).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Angular",
+      })
+    );
+
+    expect(
+      await screen.findByText(
+        "No matching projects found."
+      )
+    ).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Reset Filters",
+      })
+    );
+
+    expect(search).toHaveValue("");
+
+    expect(
+      await screen.findByText(
+        "Showing 2 of 2 projects"
+      )
+    ).toBeInTheDocument();
+
+    expect(search).toHaveFocus();
+
+    expect(fetchMock)
+      .toHaveBeenCalledTimes(1);
+  }
+);
+

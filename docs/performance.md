@@ -172,3 +172,257 @@ guarantee another module download.
 Full-page reload may recover from transient
 network failures or outdated deployment assets,
 but recovery is not guaranteed.
+
+## Search Performance and Deferred Rendering
+
+### Day 14 Step 6
+
+Source inspected:
+e1140e3ae172ab53ad1f15b5b9d629fbd8efff91
+
+### Existing Architecture
+
+- URL-based search and technology filtering.
+- Client-side filtering of loaded project data.
+- Replace navigation for search changes.
+- Existing memoized ProjectCard components.
+- Pure filtering utility with ten existing tests.
+
+### Performance Experiment
+
+Compared immediate and deferred rendering
+using 2,000 synthetic project records.
+
+Measured results:
+Observations:
+
+### Production Decision
+
+Retain synchronous filtering unless profiling
+demonstrates a meaningful performance problem.
+
+Avoid unnecessary debouncing of local search.
+
+Temporary performance experiment removed
+from the production application.
+
+### Regression Verification
+
+- Search results update correctly.
+- Technology filters combine with search.
+- Reset restores all projects and search focus.
+- Filtering does not trigger additional API calls.
+
+### Corrective Maintenance
+
+Completed the missing module error classification
+in RouteErrorBoundary from Day 14 Step 5.
+
+Actual test results:
+
+## Network Efficiency and HTTP Caching
+
+### Day 14 Step 7
+
+### Strategy
+
+- Browser-managed HTTP caching.
+- Successful project responses are cacheable
+  for 60 seconds in private caches.
+- Stale responses require revalidation.
+- Express ETag support retained.
+- Project failures use no-store.
+- No new contact response caching.
+- Existing AbortController behavior retained.
+
+### Regression Verification
+
+- Project list and detail cache headers.
+- Conditional GET and HTTP 304.
+- Changed representation and updated ETag.
+- Invalid ID and missing project responses.
+- Infrastructure failure responses.
+
+### Measured Results
+
+Server requests before:
+Server requests after:
+Full response transfers before:
+Full response transfers after:
+Transferred bytes before:
+Transferred bytes after:
+
+### Limitations
+
+HTTP caching does not guarantee concurrent
+application request deduplication.
+
+Conditional responses can still require
+database reads and response serialization.
+
+Project data may remain cached during
+the configured freshness period.
+
+Explicit application cache invalidation
+will be reconsidered when mutations
+are introduced.
+
+## Production Bundle Analysis
+
+### Day 14 Step 8
+
+Remote source inspected:
+e1140e3ae172ab53ad1f15b5b9d629fbd8efff91
+
+Steps 6-8 developed locally.
+Remote verification pending end-of-day commit.
+
+### Implementation
+
+- Added dependency-free Node.js bundle analyzer.
+- Added build:analyze package script.
+- Analyze Vite manifest static dependencies.
+- Deduplicate shared chunk filenames.
+- Measure generated JavaScript and CSS.
+- Estimate gzip sizes.
+- Identify dynamic entry chunks.
+- Preserve existing Vite configuration.
+
+### Static Asset Audit
+
+- Reviewed imported source assets.
+- Reviewed public directory assets.
+- Removed confirmed unused assets, if applicable.
+- Retained existing system font stack.
+
+### Actual Build Results
+
+Initial JavaScript raw:
+Initial JavaScript gzip:
+Other JavaScript:
+Total JavaScript:
+Initial CSS:
+Build duration:
+Project details deferred:
+
+### Limitations
+
+Manifest analysis does not represent every
+runtime network request.
+
+Gzip estimates do not establish actual
+production server compression.
+
+Performance budgets will be introduced
+after recording the measured build.
+
+## Performance Regression and Bundle Budgets
+
+### Day 14 Step 9
+
+### Measured Step 8 Baseline
+
+- Initial JavaScript raw: 280.38 KiB
+- Initial JavaScript gzip: 87.67 KiB
+- Other JavaScript raw: 2.50 KiB
+- Initial CSS raw: 23.93 KiB
+- Initial CSS gzip: 4.50 KiB
+- Build duration: 5.21 seconds
+- Deferred project details: Verified
+- Total manifest JavaScript: Recheck analyzer
+
+### Performance Budgets
+
+- Initial JavaScript raw: 320 KiB
+- Initial JavaScript gzip: 100 KiB
+- Initial CSS gzip: 6 KiB
+- Project details must remain deferred.
+
+### Automated Verification
+
+- Dependency-free budget evaluator.
+- Seven Node.js budget regression tests.
+- Manifest-based deferred chunk verification.
+- Nonzero exit code on budget violations.
+- Dedicated check:performance command.
+
+### Final Local Verification
+
+Budget tests:
+Performance quality gate:
+Frontend quality checks:
+Backend quality checks:
+
+### Lighthouse Benchmark
+
+Performance score:
+FCP:
+LCP:
+TBT:
+CLS:
+Speed Index:
+
+### Limitations
+
+- Gzip estimates are not actual server
+  compression measurements.
+- Initial graph analysis does not capture
+  every runtime network request.
+- Original Day 14 Lighthouse baseline
+  was not recorded.
+- Build duration is environment-dependent.
+- CI enforcement remains a future milestone.
+
+## Day 14 — Final Performance Summary
+
+### Completed Implementation
+
+- Single application routing tree.
+- Stable static data references.
+- Targeted component memoization.
+- Stable theme context values.
+- Route-level code splitting.
+- Accessible Suspense loading states.
+- Lazy module failure recovery.
+- Search performance analysis.
+- Browser HTTP caching and ETag support.
+- Manifest-based bundle analysis.
+- Automated performance budgets.
+
+### Step 8 Reported Bundle Baseline
+
+- Initial JavaScript raw: 280.38 KiB
+- Initial JavaScript gzip: 87.67 KiB
+- Initial CSS raw: 23.93 KiB
+- Initial CSS gzip: 4.50 KiB
+- Other JavaScript: 2.50 KiB
+- Total JavaScript: Recheck actual analyzer output
+- Build duration: 5.21 seconds
+
+### Performance Budgets
+
+- Initial JavaScript raw: 320 KiB
+- Initial JavaScript gzip: 100 KiB
+- Initial CSS gzip: 6 KiB
+- Deferred project details: Required
+
+### Final Verification
+
+Frontend quality gate:
+Backend quality gate:
+Security tests:
+MongoDB integration tests:
+Performance budget tests:
+Performance quality gate:
+Browser regression audit:
+
+### Benchmark Limitations
+
+Original pre-optimization Lighthouse results
+were not recorded.
+
+Gzip estimates represent local compression
+measurements, not verified production transfers.
+
+No unsupported percentage improvement in
+loading speed is claimed.

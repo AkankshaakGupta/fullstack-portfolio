@@ -1,28 +1,8 @@
 {
-  "name": "server",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "vitest run --environment node",
-    "dev": "tsx watch src/index.ts",
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "test:watch": "vitest --environment node",
-    "test:coverage": "vitest run --coverage",
-    "typecheck": "tsc --noEmit",
-    "typecheck:tests": "tsc -p tests/tsconfig.json",
-    "check": "npm run typecheck && npm run typecheck:tests && npm run test",
-    "seed:projects": "npm run build && node dist/database/seed.js",
-    "db:seed": "npm run build:shared --prefix .. && npm run seed:projects",
-    "db:prepare": "npm run build && node dist/database/prepareDatabase.js",
-    "test:mongo": "vitest run --config vitest.mongo.config.ts",
-    "test:security": "vitest run configuration.test.ts securityHeaders.test.ts corsPolicy.test.ts rateLimiters.test.ts inputSecurity.test.ts errorHandling.test.ts readiness.test.ts gracefulShutdown.test.ts security.integration.test.ts"
+  "allowScripts": {
+    "esbuild@0.28.2": true
   },
-  "keywords": [],
   "author": "",
-  "license": "ISC",
-  "type": "module",
   "dependencies": {
     "@portfolio/contracts": "file:../shared",
     "cors": "^2.8.6",
@@ -31,6 +11,7 @@
     "helmet": "^9.0.0",
     "mongodb": "^7.10.0"
   },
+  "description": "",
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
@@ -43,7 +24,26 @@
     "vite": "^7.3.8",
     "vitest": "^4.1.12"
   },
-  "allowScripts": {
-    "esbuild@0.28.2": true
-  }
+  "keywords": [],
+  "license": "ISC",
+  "main": "index.js",
+  "name": "server",
+  "scripts": {
+    "build": "tsc",
+    "check": "npm run typecheck && npm run typecheck:tests && npm run test",
+    "db:prepare": "npm run build && node dist/database/prepareDatabase.js",
+    "db:seed": "npm run build:shared --prefix .. && npm run seed:projects",
+    "dev": "tsx watch src/index.ts",
+    "seed:projects": "npm run build && node dist/database/seed.js",
+    "start": "node dist/index.js",
+    "test": "vitest run --environment node",
+    "test:coverage": "vitest run --coverage",
+    "test:mongo": "vitest run --config vitest.mongo.config.ts",
+    "test:secruity": "vitest run configuration.test.ts securityHeaders.test.ts corsPolicy.test.ts rateLimiters.test.ts inputSecurity.test.ts errorHandling.test.ts readiness.test.ts gracefulShutdown.test.ts security.integration.test.ts",
+    "test:watch": "vitest --environment node",
+    "typecheck": "tsc --noEmit",
+    "typecheck:tests": "tsc -p tests/tsconfig.json"
+  },
+  "type": "module",
+  "version": "1.0.0"
 }

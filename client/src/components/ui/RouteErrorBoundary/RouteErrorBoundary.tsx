@@ -1,23 +1,10 @@
+import { Component, useEffect, useRef, type PropsWithChildren } from "react";
 
-import {
-  Component,
-  useEffect,
-  useRef,
-  type PropsWithChildren,
-} from "react";
+import { Link, useLocation } from "react-router";
 
-import {
-  Link,
-  useLocation,
-} from "react-router";
+import { StatusMessage } from "../StatusMessage/StatusMessage";
 
-import {
-  StatusMessage,
-} from "../StatusMessage/StatusMessage";
-
-import {
-  LazyModuleLoadError,
-} from "../../../utils/LazyModuleLoadError";
+import { LazyModuleLoadError } from "../../../utils/LazyModuleLoadError";
 
 import { Button } from "../Button/Button";
 
@@ -31,11 +18,7 @@ type FallbackProps = {
   isModuleLoadError: boolean;
 };
 
-
-function RouteErrorFallback({
-  onRetry,
-  isModuleLoadError,
-}: FallbackProps) {
+function RouteErrorFallback({ onRetry, isModuleLoadError }: FallbackProps) {
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -63,28 +46,18 @@ function RouteErrorFallback({
             ? "Reload the page to try loading it again, or return to the portfolio."
             : "Please try again or return to the portfolio."
         }
-        onRetry={
-          isModuleLoadError
-            ? undefined
-            : onRetry
-        }
+        onRetry={isModuleLoadError ? undefined : onRetry}
       />
 
       {isModuleLoadError && (
         <p>
-          <Button
-            variant="primary"
-            onClick={() => window.location.reload()}
-          >
+          <Button variant="primary" onClick={() => window.location.reload()}>
             Reload page
           </Button>
         </p>
       )}
 
-      <Link
-        to="/"
-        className="back-link"
-      >
+      <Link to="/" className="back-link">
         Back to portfolio
       </Link>
     </main>
@@ -98,18 +71,23 @@ class RenderErrorBoundary extends Component<
 > {
   state: BoundaryState = {
     hasError: false,
+    isModuleLoadError: false,
   };
 
-  static getDerivedStateFromError():
-    BoundaryState {
+  static getDerivedStateFromError(
+    error: unknown
+  ): BoundaryState {
     return {
       hasError: true,
+      isModuleLoadError:
+        error instanceof LazyModuleLoadError,
     };
   }
 
   private retry = (): void => {
     this.setState({
       hasError: false,
+      isModuleLoadError: false,
     });
   };
 
@@ -118,6 +96,9 @@ class RenderErrorBoundary extends Component<
       return (
         <RouteErrorFallback
           onRetry={this.retry}
+          isModuleLoadError={
+            this.state.isModuleLoadError
+          }
         />
       );
     }
@@ -126,14 +107,9 @@ class RenderErrorBoundary extends Component<
   }
 }
 
-export function RouteErrorBoundary({
-  children,
-}: PropsWithChildren) {
+
+export function RouteErrorBoundary({ children }: PropsWithChildren) {
   const { pathname } = useLocation();
 
-  return (
-    <RenderErrorBoundary key={pathname}>
-      {children}
-    </RenderErrorBoundary>
-  );
+  return <RenderErrorBoundary key={pathname}>{children}</RenderErrorBoundary>;
 }

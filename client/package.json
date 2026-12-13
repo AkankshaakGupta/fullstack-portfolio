@@ -1,18 +1,4 @@
 {
-  "name": "client",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "check": "npm run lint && npm run test && npm run build"
-  },
   "dependencies": {
     "@portfolio/contracts": "file:../shared",
     "react": "^19.3.1",
@@ -39,5 +25,22 @@
     "typescript-eslint": "^8.72.1",
     "vite": "^8.3.6",
     "vitest": "^4.1.12"
-  }
+  },
+  "name": "client",
+  "private": true,
+  "scripts": {
+    "build": "tsc -b && vite build",
+    "build:analyze": "npm run build -- --manifest && node scripts/analyze-build.mjs",
+    "check": "npm run lint && npm run test && npm run build",
+    "check:performance": "npm run test:performance && npm run build -- --manifest && node scripts/analyze-build.mjs --check",
+    "dev": "vite",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:performance": "node --test scripts/bundle-budgets.test.mjs",
+    "test:watch": "vitest"
+  },
+  "type": "module",
+  "version": "0.0.0"
 }
