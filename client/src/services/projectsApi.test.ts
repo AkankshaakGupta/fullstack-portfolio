@@ -16,6 +16,23 @@ import {
   setupFetchMock,
 } from "../test/apiTestUtils";
 
+import {
+  PROJECT_QUERY_LIMITS,
+  type ProjectPageQuery,
+} from "@portfolio/contracts";
+
+import {
+  getProjectsPage,
+} from "./projectsApi";
+
+import {
+  createProjectPage,
+} from "../test/fixtures/projectPage";
+
+import {
+  createProjectFixtures,
+} from "../test/fixtures/projects";
+
 const fetchMock = setupFetchMock();
 
 describe("Projects API", () => {
@@ -125,5 +142,153 @@ describe("Projects API", () => {
         status,
       });
     }
+  );
+});
+
+
+describe("getProjectsPage", () => {
+  const query: ProjectPageQuery = {
+    page: 1,
+    pageSize:
+      PROJECT_QUERY_LIMITS.defaultPageSize,
+    search: "",
+    technology: "All",
+  };
+
+  it("returns a valid paginated response", async () => {
+    const page = createProjectPage(
+      createProjectFixtures(),
+    );
+
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(page),
+    );
+
+    await expect(
+      getProjectsPage(query),
+    ).resolves.toEqual(page);
+  });
+
+  it("encodes query parameters", async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(
+        createProjectPage([]),
+      ),
+    );
+
+    await getProjectsPage({
+      ...query,
+      search: "C++ & React",
+    });
+
+    const input =
+      fetchMock.mock.calls[0][0];
+
+    const url = new URL(
+      String(input),
+      "http://localhost",
+    );
+
+    expect(url.pathname)
+      .toBe("/api/projects/page");
+
+    expect(
+      url.searchParams.get("search"),
+    ).toBe("C++ & React");
+  });
+
+  it("forwards the abort signal", async () => {
+    const controller =
+      new AbortController();
+
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(
+        createProjectPage([]),
+      ),
+    );
+
+    await getProjectsPage(
+      query,
+      controller.signal,
+    );
+
+    expect(fetchMock)
+      .toHaveBeenCalledWith(
+        expect.any(String),
+        {
+          signal: controller.signal,
+        },
+      );
+  });
+
+  it("rejects malformed responses", async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse({
+        items: [],
+      }),
+    );
+
+    await expect(
+      getProjectsPage(query),
+    ).rejects.toThrow(
+      "Invalid paginated projects response",
+    );
+  });
+
+  it("rejects inconsistent pagination metadata", async () => {
+    const page = createProjectPage([]);
+
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse({
+        ...page,
+        pagination: {
+          ...page.pagination,
+          totalPages: 100,
+        },
+      }),
+    );
+
+    await expect(
+      getProjectsPage(query),
+    ).rejects.toThrow(
+      "Invalid paginated projects response",
+    );
+  });
+
+  it("rejects an unexpected response page", async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(
+        createProjectPage([], {
+          page: 2,
+        }),
+      ),
+    );
+
+    await expect(
+      getProjectsPage(query),
+    ).rejects.toThrow(
+      "Unexpected pagination metadata",
+    );
+  });
+
+  it.each([400, 429, 500])(
+    "handles HTTP %s",
+    async (status) => {
+      fetchMock.mockResolvedValueOnce(
+        jsonResponse(
+          {
+            message: "Request failed",
+          },
+          status,
+        ),
+      );
+
+      await expect(
+        getProjectsPage(query),
+      ).rejects.toMatchObject({
+        name: "ProjectApiError",
+        status,
+      });
+    },
   );
 });

@@ -29,6 +29,16 @@ import {
   createProjectFixtures,
 } from "../../test/fixtures/projects";
 
+import {
+  setupFetchMock,
+} from "../../test/apiTestUtils";
+
+import {
+  respondWithProjectPage,
+} from "../../test/mocks/projectPageApiMock";
+
+const fetchMock = setupFetchMock();
+
 function NavigationProbe() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -52,17 +62,27 @@ function NavigationProbe() {
   );
 }
 
+
 function renderFeaturedWork(route = "/") {
-  const projects = createProjectFixtures();
+  const projects =
+    createProjectFixtures();
+
+  fetchMock.mockImplementation(
+    async (input) =>
+      respondWithProjectPage(
+        input,
+        projects,
+      ),
+  );
 
   const rendered = renderWithProviders(
     createElement(
       Fragment,
       null,
-      createElement(FeaturedWork, { projects }),
-      createElement(NavigationProbe)
+      createElement(FeaturedWork),
+      createElement(NavigationProbe),
     ),
-    { route }
+    { route },
   );
 
   return {
@@ -101,11 +121,11 @@ describe("FeaturedWork — URL initialization", () => {
     expect(getSearchInput())
       .toHaveValue("Configuration");
 
-    expect(
-      screen.getByRole("heading", {
-        name: projects[1].title,
-      })
-    ).toBeInTheDocument();
+ expect(
+  await screen.findByRole("heading", {
+    name: projects[1].title,
+  })
+).toBeInTheDocument();
 
     expect(
       screen.queryByRole("heading", {
@@ -323,4 +343,149 @@ describe("FeaturedWork — navigation history", () => {
       ).toBeInTheDocument();
     }
   );
+});
+
+
+describe("FeaturedWork — pagination", () => {
+  it("navigates to the next page", async () => {
+    const { user, projects } =
+      renderFeaturedWork(
+        "/?pageSize=1",
+      );
+
+    await screen.findByRole(
+      "heading",
+      { name: projects[0].title },
+    );
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Next",
+      }),
+    );
+
+    expect(
+      await screen.findByRole(
+        "heading",
+        { name: projects[1].title },
+      ),
+    ).toBeInTheDocument();
+
+    expect(
+      getSearchParams().get("page"),
+    ).toBe("2");
+
+    expect(
+      screen.getByRole("button", {
+        name: "Next",
+      }),
+    ).toBeDisabled();
+  });
+
+  it("resets the page when technology changes", async () => {
+    const { user, projects } =
+      renderFeaturedWork(
+        "/?page=2&pageSize=1",
+      );
+
+    await screen.findByRole(
+      "heading",
+      { name: projects[1].title },
+    );
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Angular",
+      }),
+    );
+
+    expect(
+      await screen.findByRole(
+        "heading",
+        { name: projects[0].title },
+      ),
+    ).toBeInTheDocument();
+
+    expect(
+      getSearchParams().has("page"),
+    ).toBe(false);
+  });
+
+  it("resets the page when page size changes", async () => {
+    const { user } =
+      renderFeaturedWork(
+        "/?page=2&pageSize=1",
+      );
+
+    await screen.findByText(
+      "Page 2 of 2",
+    );
+
+    await user.selectOptions(
+      screen.getByRole("combobox", {
+        name: "Projects per page",
+      }),
+      "2",
+    );
+
+    expect(
+      await screen.findByText(
+        "Page 1 of 1",
+      ),
+    ).toBeInTheDocument();
+
+    expect(
+      getSearchParams().has("page"),
+    ).toBe(false);
+
+    expect(
+      getSearchParams().get("pageSize"),
+    ).toBe("2");
+  });
+
+  it("supports recovery from an out-of-range page", async () => {
+    const { user } =
+      renderFeaturedWork(
+        "/?page=99&pageSize=1",
+      );
+
+    expect(
+      await screen.findByText(
+        "No projects on this page.",
+      ),
+    ).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Go to First Page",
+      }),
+    );
+
+    expect(
+      await screen.findByText(
+        "Page 1 of 2",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("restores search focus after resetting filters", async () => {
+    const { user } =
+      renderFeaturedWork(
+        "/?technology=React",
+      );
+
+    await screen.findByText(
+      "Showing 1 of 1 matching projects",
+    );
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Reset Filters",
+      }),
+    );
+
+    expect(
+      getSearchInput(),
+    ).toHaveFocus();
+  });
 });

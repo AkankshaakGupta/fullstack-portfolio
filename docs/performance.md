@@ -426,3 +426,41 @@ measurements, not verified production transfers.
 
 No unsupported percentage improvement in
 loading speed is claimed.
+
+## Day 15 — Server-side Pagination
+
+### Implementation
+
+- Migrated project browsing to server-side
+  pagination and filtering.
+- Added 300 ms search debouncing.
+- Preserved request cancellation and
+  stale-response protection.
+- Retained HTTP caching and ETags.
+- Removed redundant unpaginated homepage
+  requests.
+- Preserved deferred project detail loading.
+
+### Day 14 Baseline
+
+Initial JavaScript raw: 280.38 KiB
+Initial JavaScript gzip: 87.67 KiB
+Initial CSS gzip: 4.50 KiB
+
+### Day 15 Measurements
+
+Initial JavaScript raw:
+Initial JavaScript gzip:
+Initial CSS gzip:
+Deferred project details:
+Performance quality gate:
+
+### Limitations
+
+No measured improvement in response time
+or rendering speed is claimed without
+comparative benchmarking.
+
+The current portfolio dataset is small.
+Server-side pagination demonstrates an
+architecture suitable for larger collections.

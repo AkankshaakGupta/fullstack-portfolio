@@ -39,7 +39,7 @@
     "test": "vitest run --environment node",
     "test:coverage": "vitest run --coverage",
     "test:mongo": "vitest run --config vitest.mongo.config.ts",
-    "test:secruity": "vitest run configuration.test.ts securityHeaders.test.ts corsPolicy.test.ts rateLimiters.test.ts inputSecurity.test.ts errorHandling.test.ts readiness.test.ts gracefulShutdown.test.ts security.integration.test.ts",
+    "test:security": "vitest run configuration.test.ts securityHeaders.test.ts corsPolicy.test.ts rateLimiters.test.ts inputSecurity.test.ts errorHandling.test.ts readiness.test.ts gracefulShutdown.test.ts security.integration.test.ts",
     "test:watch": "vitest --environment node",
     "typecheck": "tsc --noEmit",
     "typecheck:tests": "tsc -p tests/tsconfig.json"

@@ -1,5 +1,8 @@
-import type { Project } from "@portfolio/contracts";
-
+import type {
+  Project,
+  ProjectPageQuery,
+  ProjectPageResponse,
+} from "@portfolio/contracts";
 import type { ProjectRepository } from "../repositories/projectRepository.js";
 
 export type ProjectDetailsResult =
@@ -17,9 +20,12 @@ export type ProjectDetailsResult =
 
 export type ProjectService = {
   listProjects(): Promise<Project[]>;
+  listProjectsPage(query: ProjectPageQuery): Promise<ProjectPageResponse>;
   findProjectDetails(rawId: string): Promise<ProjectDetailsResult>;
   getProjects(): Promise<Project[]>;
-  getProjectById(rawId: string): Promise<
+  getProjectById(
+    rawId: string,
+  ): Promise<
     | { status: "success"; project: Project }
     | { status: "invalid"; message: string }
     | { status: "not-found" }
@@ -33,7 +39,7 @@ export function createProjectService(
     await repository.findAll();
 
   const findProjectDetails = async (
-    rawId: string
+    rawId: string,
   ): Promise<ProjectDetailsResult> => {
     if (rawId.length > 1 && rawId.startsWith("0")) {
       return {
@@ -43,14 +49,9 @@ export function createProjectService(
     }
 
     const projectId =
-      rawId.length > 0 && !/[^0-9]/.test(rawId)
-        ? Number(rawId)
-        : NaN;
+      rawId.length > 0 && !/[^0-9]/.test(rawId) ? Number(rawId) : NaN;
 
-    if (
-      !Number.isSafeInteger(projectId) ||
-      projectId <= 0
-    ) {
+    if (!Number.isSafeInteger(projectId) || projectId <= 0) {
       return {
         status: "invalid-id",
         message: "Invalid project ID. ",
@@ -70,6 +71,38 @@ export function createProjectService(
     async listProjects(): Promise<Project[]> {
       return await listProjects();
     },
+
+
+async listProjectsPage(
+  query: ProjectPageQuery,
+): Promise<ProjectPageResponse> {
+  const { items, total } =
+    await repository.findPage(query);
+
+  const { page, pageSize } = query;
+
+  const totalPages = Math.ceil(
+    total / pageSize,
+  );
+
+  return {
+    items,
+
+    pagination: {
+      page,
+      pageSize,
+      total,
+      totalPages,
+
+      hasNextPage:
+        page < totalPages,
+
+      hasPreviousPage:
+        totalPages > 0 && page > 1,
+    },
+  };
+},
+
 
     async findProjectDetails(rawId: string): Promise<ProjectDetailsResult> {
       return await findProjectDetails(rawId);

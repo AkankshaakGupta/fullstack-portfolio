@@ -5,8 +5,6 @@ import { FeaturedWork } from "./components/FeaturedWork/FeaturedWork";
 import { About, type Strength } from "./components/About/About";
 import { Skills, type SkillGroup } from "./components/Skills/Skills";
 import { Contact } from "./components/Contact/Contact";
-import { useProjects } from "./hooks/useProjects";
-import { StatusMessage } from "./components/ui/StatusMessage/StatusMessage";
 import "./App.css";
 
 const technologies = [
@@ -66,11 +64,7 @@ const strengths: Strength[] = [
 ];
 
 function App() {
-  const {
-    projects: featuredProjects,
-    status: projectsStatus,
-    retry: retryProjects,
-  } = useProjects();
+
 
   return (
     <>
@@ -91,42 +85,7 @@ function App() {
 
           <Skills groups={skillGroups} />
 
-          {projectsStatus === "loading" && (
-            <section
-              id="work"
-              className="featured-work"
-              aria-labelledby="work-loading-heading"
-            >
-              <h2 id="work-loading-heading">Featured Work</h2>
-
-              <StatusMessage
-                status="loading"
-                message="Loading projects..."
-                description="Retrieving project information."
-              />
-            </section>
-          )}
-
-          {projectsStatus === "error" && (
-            <section
-              id="work"
-              className="featured-work"
-              aria-labelledby="work-error-heading"
-            >
-              <h2 id="work-error-heading">Featured Work</h2>
-
-              <StatusMessage
-                status="error"
-                message="Unable to load projects."
-                description="Something went wrong while retrieving projects. Please try again."
-                onRetry={retryProjects}
-              />
-            </section>
-          )}
-
-          {projectsStatus === "success" && (
-            <FeaturedWork projects={featuredProjects} />
-          )}
+         <FeaturedWork />
 
           <About summary={aboutSummary} strengths={strengths} />
 

@@ -1,86 +1,209 @@
-import { useSearchParams } from "react-router";
 
-import type { Project } from "@portfolio/contracts";
-import { ProjectCard } from "../ProjectCard/ProjectCard";
-import { Button } from "../ui/Button/Button";
-import { Input } from "../ui/Input/Input";
-import { StatusMessage } from "../ui/StatusMessage/StatusMessage";
+import {
+  useSearchParams,
+} from "react-router";
+
+import {
+  PROJECT_QUERY_LIMITS,
+  type ProjectTechnologyFilter,
+} from "@portfolio/contracts";
+
+import {
+  ProjectCard,
+} from "../ProjectCard/ProjectCard";
+
+import {
+  Button,
+} from "../ui/Button/Button";
+
+import {
+  Input,
+} from "../ui/Input/Input";
+
+import {
+  StatusMessage,
+} from "../ui/StatusMessage/StatusMessage";
+
+import {
+  Pagination,
+} from "../ui/Pagination/Pagination";
+
+import {
+  useProjectsPage,
+} from "../../hooks/useProjectsPage";
+
+import {
+  readProjectPageQuery,
+} from "../../utils/projectPageQuery";
+
 import "./FeaturedWork.css";
-import { filterProjects } from "../../utils/projectFilters";
 
-type FeaturedWorkProps = {
-  projects: Project[];
-};
+const filters = [
+  "All",
+  "Angular",
+  "React",
+] as const;
 
-const filters = ["All", "Angular", "React"] as const;
-
-type FilterOption = (typeof filters)[number];
+const pageSizeOptions = [
+  ...new Set([
+    1,
+    2,
+    5,
+    10,
+    25,
+    PROJECT_QUERY_LIMITS.defaultPageSize,
+  ]),
+]
+  .filter(
+    (size) =>
+      size <= PROJECT_QUERY_LIMITS.maxPageSize,
+  )
+  .sort((a, b) => a - b);
 
 function focusSearchInput() {
-  document.getElementById("project-search")?.focus();
+  document
+    .getElementById("project-search")
+    ?.focus();
 }
-export function FeaturedWork({ projects }: FeaturedWorkProps) {
-  const [searchParams, setSearchParams] = useSearchParams();
 
-  const technologyParam = searchParams.get("technology");
+export function FeaturedWork() {
+  const [
+    searchParams,
+    setSearchParams,
+  ] = useSearchParams();
 
-  const selectedFilter: FilterOption =
-    technologyParam === "Angular" || technologyParam === "React"
-      ? technologyParam
-      : "All";
+  const query =
+    readProjectPageQuery(searchParams);
 
-  const searchQuery = searchParams.get("search") ?? "";
+  const {
+    page,
+    pageSize,
+    technology: selectedFilter,
+  } = query;
 
-  function updateFilter(filter: FilterOption) {
-    const nextParams = new URLSearchParams(searchParams);
+  // Preserve the raw input for typing.
+  const searchQuery =
+    searchParams.get("search") ?? "";
+
+  const { state, retry } =
+    useProjectsPage(query);
+
+  function updateFilter(
+    filter: ProjectTechnologyFilter,
+  ) {
+    const nextParams =
+      new URLSearchParams(searchParams);
 
     if (filter === "All") {
       nextParams.delete("technology");
     } else {
-      nextParams.set("technology", filter);
+      nextParams.set(
+        "technology",
+        filter,
+      );
     }
+
+    nextParams.delete("page");
 
     setSearchParams(nextParams);
   }
 
-  function updateSearch(query: string) {
-    const nextParams = new URLSearchParams(searchParams);
+  function updateSearch(value: string) {
+    const nextParams =
+      new URLSearchParams(searchParams);
 
-    if (query === "") {
+    if (value === "") {
       nextParams.delete("search");
     } else {
-      nextParams.set("search", query);
+      nextParams.set("search", value);
     }
+
+    nextParams.delete("page");
 
     setSearchParams(nextParams, {
       replace: true,
     });
   }
 
-  function resetFilters() {
-    const nextParams = new URLSearchParams(searchParams);
+  function updatePage(nextPage: number) {
+    const nextParams =
+      new URLSearchParams(searchParams);
 
-    nextParams.delete("technology");
-    nextParams.delete("search");
+    if (
+      nextPage ===
+      PROJECT_QUERY_LIMITS.defaultPage
+    ) {
+      nextParams.delete("page");
+    } else {
+      nextParams.set(
+        "page",
+        String(nextPage),
+      );
+    }
 
     setSearchParams(nextParams);
   }
 
+  function updatePageSize(
+    nextPageSize: number,
+  ) {
+    const nextParams =
+      new URLSearchParams(searchParams);
 
-  const filteredProjects = filterProjects(
-    projects,
-    searchQuery,
-    selectedFilter
-  );
+    if (
+      nextPageSize ===
+      PROJECT_QUERY_LIMITS.defaultPageSize
+    ) {
+      nextParams.delete("pageSize");
+    } else {
+      nextParams.set(
+        "pageSize",
+        String(nextPageSize),
+      );
+    }
 
-  
+    nextParams.delete("page");
+
+    setSearchParams(nextParams);
+  }
+
+  function resetFilters() {
+    const nextParams =
+      new URLSearchParams(searchParams);
+
+    nextParams.delete("technology");
+    nextParams.delete("search");
+    nextParams.delete("page");
+
+    setSearchParams(nextParams);
+  }
+
+  const hasActiveFilters =
+    selectedFilter !== "All" ||
+    searchQuery !== "";
+
+  const availablePageSizes =
+    [...new Set([
+      ...pageSizeOptions,
+      pageSize,
+    ])].sort((a, b) => a - b);
+
   return (
-    <section id="work" className="featured-work" aria-labelledby="work-heading">
-      <h2 id="work-heading">Featured Work</h2>
+    <section
+      id="work"
+      className="featured-work"
+      aria-labelledby="work-heading"
+    >
+      <h2 id="work-heading">
+        Featured Work
+      </h2>
 
       <p className="work-intro">
-        Selected engineering projects and contributions.
+        Selected engineering projects
+        and contributions.
       </p>
+
+      {/* Technology filters */}
 
       <div
         className="work-filters"
@@ -96,13 +219,19 @@ export function FeaturedWork({ projects }: FeaturedWorkProps) {
                 ? "filter-button active"
                 : "filter-button"
             }
-            onClick={() => updateFilter(filter)}
-            aria-pressed={selectedFilter === filter}
+            aria-pressed={
+              selectedFilter === filter
+            }
+            onClick={() =>
+              updateFilter(filter)
+            }
           >
             {filter}
           </button>
         ))}
       </div>
+
+      {/* Search controls */}
 
       <div className="work-search">
         <div className="search-controls">
@@ -112,7 +241,14 @@ export function FeaturedWork({ projects }: FeaturedWorkProps) {
             type="search"
             placeholder="Search projects..."
             value={searchQuery}
-            onChange={(event) => updateSearch(event.target.value)}
+            maxLength={
+              PROJECT_QUERY_LIMITS.maxSearchLength
+            }
+            onChange={(event) =>
+              updateSearch(
+                event.target.value,
+              )
+            }
             containerClassName="project-search-field"
           />
 
@@ -120,8 +256,11 @@ export function FeaturedWork({ projects }: FeaturedWorkProps) {
             <Button
               variant="secondary"
               size="medium"
-              onClick={() => updateSearch("")}
               aria-label="Clear project search"
+              onClick={() => {
+                updateSearch("");
+                focusSearchInput();
+              }}
             >
               Clear
             </Button>
@@ -129,12 +268,22 @@ export function FeaturedWork({ projects }: FeaturedWorkProps) {
         </div>
       </div>
 
-      <div className="work-results-bar">
-        <p className="work-count" role="status">
-          Showing {filteredProjects.length} of {projects.length} projects
-        </p>
+      {/* Results toolbar */}
 
-        {(selectedFilter !== "All" || searchQuery !== "") && (
+      <div className="work-results-bar">
+        {state.status === "success" && (
+          <p
+            className="work-count"
+            role="status"
+          >
+            Showing {state.data.items.length}
+            {" of "}
+            {state.data.pagination.total}
+            {" matching projects"}
+          </p>
+        )}
+
+        {hasActiveFilters && (
           <Button
             variant="secondary"
             size="small"
@@ -146,20 +295,105 @@ export function FeaturedWork({ projects }: FeaturedWorkProps) {
             Reset Filters
           </Button>
         )}
+
+        <div className="work-page-size">
+          <label htmlFor="project-page-size">
+            Projects per page
+          </label>
+
+          <select
+            id="project-page-size"
+            value={pageSize}
+            onChange={(event) =>
+              updatePageSize(
+                Number(event.target.value),
+              )
+            }
+          >
+            {availablePageSizes.map(
+              (size) => (
+                <option
+                  key={size}
+                  value={size}
+                >
+                  {size}
+                </option>
+              ),
+            )}
+          </select>
+        </div>
       </div>
 
-      {filteredProjects.length === 0 ? (
+      {/* Loading and error states */}
+
+      {state.status === "loading" && (
         <StatusMessage
-          status="empty"
-          message="No matching projects found."
-          description="Try another search term or filter."
+          status="loading"
+          message="Loading projects..."
+          description="Retrieving project information."
         />
-      ) : (
-        <div className="work-grid">
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
+      )}
+
+      {state.status === "error" && (
+        <StatusMessage
+          status="error"
+          message="Unable to load projects."
+          description="Something went wrong while retrieving projects. Please try again."
+          onRetry={retry}
+        />
+      )}
+
+      {/* Successful response */}
+
+      {state.status === "success" && (
+        <>
+          {state.data.pagination.total === 0 ? (
+            <StatusMessage
+              status="empty"
+              message="No matching projects found."
+              description="Try another search term or filter."
+            />
+          ) : state.data.items.length === 0 ? (
+            <StatusMessage
+              status="empty"
+              message="No projects on this page."
+              description="Return to an earlier page or the first page."
+            />
+          ) : (
+            <div className="work-grid">
+              {state.data.items.map(
+                (project) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                  />
+                ),
+              )}
+            </div>
+          )}
+
+          <Pagination
+            pagination={
+              state.data.pagination
+            }
+            onPageChange={updatePage}
+          />
+
+          {page >
+            state.data.pagination.totalPages &&
+            state.data.pagination.total === 0 &&
+            page !==
+              PROJECT_QUERY_LIMITS.defaultPage && (
+              <Button
+                variant="secondary"
+                onClick={() =>
+                  updatePage(1)
+                }
+              >
+                Go to First Page
+              </Button>
+            )}
+        </>
       )}
     </section>
   );

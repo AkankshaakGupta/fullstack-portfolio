@@ -1,4 +1,3 @@
-
 // ============================
 // Project contracts
 // ============================
@@ -11,6 +10,57 @@ export type Project = {
   highlights: string[];
 };
 
+// ============================
+// Project pagination contracts
+// ============================
+
+export const PROJECT_QUERY_LIMITS = {
+  defaultPage: 1,
+  defaultPageSize: 10,
+  maxPage: 1000,
+  maxPageSize: 25,
+  maxSearchLength: 100,
+} as const;
+
+export type ProjectTechnologyFilter = "All" | "Angular" | "React";
+
+export type ProjectPageQuery = {
+  page: number;
+  pageSize: number;
+  search: string;
+  technology: ProjectTechnologyFilter;
+};
+
+export type PaginationMetadata = {
+  page: number;
+  pageSize: number;
+  totalItems: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+};
+
+export type PaginatedProjectsResponse = {
+  items: Project[];
+  pagination: PaginationMetadata;
+};
+
+export type ProjectQueryFailure = {
+  code: "INVALID_PROJECT_QUERY";
+  message: string;
+};
+
+export type ProjectQueryField = keyof ProjectPageQuery;
+
+export type ProjectQueryErrors = Partial<
+  Record<ProjectQueryField | "query", string>
+>;
+
+export type ProjectQueryValidationFailure = {
+  code: "VALIDATION_ERROR";
+  message: string;
+  errors: ProjectQueryErrors;
+};
 
 // ============================
 // Contact request contracts
@@ -22,15 +72,11 @@ export type ContactValues = {
   message: string;
 };
 
-export type ContactField =
-  keyof ContactValues;
+export type ContactField = keyof ContactValues;
 
-export type ContactFieldErrors =
-  Partial<Record<ContactField, string>>;
+export type ContactFieldErrors = Partial<Record<ContactField, string>>;
 
-export type ContactSubmissionRequest =
-  ContactValues;
-
+export type ContactSubmissionRequest = ContactValues;
 
 // ============================
 // Contact response contracts
@@ -67,7 +113,6 @@ export type ContactSubmissionResponse =
   | ContactServerFailure
   | ContactRateLimitFailure;
 
-
 // ============================
 // Shared validation constraints
 // ============================
@@ -76,8 +121,6 @@ export const CONTACT_FIELD_LIMITS = {
   name: 100,
   email: 254,
   message: 1000,
-} as const satisfies Readonly<
-  Record<ContactField, number>
->;
+} as const satisfies Readonly<Record<ContactField, number>>;
 
 export const CONTACT_MESSAGE_MIN_LENGTH = 10;

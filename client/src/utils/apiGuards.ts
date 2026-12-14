@@ -1,11 +1,14 @@
 import type {
   Project,
+  ProjectPageResponse,
   ContactFieldErrors,
   ContactSubmissionResponse,
 } from "@portfolio/contracts";
 
-import { CONTACT_FIELD_LIMITS } from "@portfolio/contracts";
-
+import {
+  CONTACT_FIELD_LIMITS,
+  PROJECT_QUERY_LIMITS,
+} from "@portfolio/contracts";
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -80,3 +83,73 @@ export function isContactSubmissionResponse(
       return false;
   }
 }
+
+
+function isSafeIntegerInRange(
+  value: unknown,
+  minimum: number,
+  maximum: number,
+): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isSafeInteger(value) &&
+    value >= minimum &&
+    value <= maximum
+  );
+}
+
+export function isProjectPageResponse(
+  value: unknown,
+): value is ProjectPageResponse {
+  if (
+    !isRecord(value) ||
+    !isProjectList(value.items) ||
+    !isRecord(value.pagination)
+  ) {
+    return false;
+  }
+
+  const {
+    page,
+    pageSize,
+    total,
+    totalPages,
+    hasNextPage,
+    hasPreviousPage,
+  } = value.pagination;
+
+  if (
+    !isSafeIntegerInRange(
+      page,
+      1,
+      PROJECT_QUERY_LIMITS.maxPage,
+    ) ||
+    !isSafeIntegerInRange(
+      pageSize,
+      1,
+      PROJECT_QUERY_LIMITS.maxPageSize,
+    ) ||
+    !isSafeIntegerInRange(
+      total,
+      0,
+      Number.MAX_SAFE_INTEGER,
+    ) ||
+    !isSafeIntegerInRange(
+      totalPages,
+      0,
+      Number.MAX_SAFE_INTEGER,
+    )
+  ) {
+    return false;
+  }
+
+  return (
+    typeof hasNextPage === "boolean" &&
+    typeof hasPreviousPage === "boolean" &&
+    totalPages === Math.ceil(total / pageSize) &&
+    hasNextPage === (page < totalPages) &&
+    hasPreviousPage === (totalPages > 0 && page > 1) &&
+    value.items.length <= pageSize
+  );
+}
+

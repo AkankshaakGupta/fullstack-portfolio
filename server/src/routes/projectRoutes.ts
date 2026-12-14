@@ -10,7 +10,7 @@ import {
 } from "../controllers/projectController.js";
 
 export function createProjectRouter(
-  service: ProjectService
+  service: ProjectService,
 ) {
   const router = Router();
 
@@ -18,23 +18,35 @@ export function createProjectRouter(
     createProjectController(service);
 
   // Do not cache responses by default.
+
   router.use((_req, res, next) => {
     res.setHeader(
       "Cache-Control",
-      "no-store"
+      "no-store",
     );
 
     next();
   });
 
+  // Existing project list
+
   router.get(
     "/",
-    controller.getProjects
+    controller.getProjects,
   );
+
+  // Paginated project list
+
+  router.get(
+    "/page",
+    controller.getProjectsPage,
+  );
+
+  // Existing project details
 
   router.get(
     "/:id",
-    controller.getProjectDetails
+    controller.getProjectDetails,
   );
 
   return router;

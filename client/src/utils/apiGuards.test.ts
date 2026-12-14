@@ -13,6 +13,10 @@ import {
   isContactSubmissionResponse,
 } from "./apiGuards";
 
+import {
+  createProjectPage,
+} from "../test/fixtures/projectPage";
+
 const project = {
   id: 2,
   title: "Runtime Configuration Manager",
@@ -150,4 +154,91 @@ it("recognizes rate-limited contact responses", () => {
       message: "Please try again later.",
     })
   ).toBe(true);
+});
+
+
+describe("Paginated project response guard", () => {
+  const validPage =
+    createProjectPage([project]);
+
+  it("accepts a valid response", () => {
+    expect(
+      isProjectPageResponse(validPage),
+    ).toBe(true);
+  });
+
+  it("accepts an empty successful response", () => {
+    expect(
+      isProjectPageResponse(
+        createProjectPage([]),
+      ),
+    ).toBe(true);
+  });
+
+  it.each([
+    null,
+    undefined,
+    [],
+    {},
+    { items: [] },
+    { items: [], pagination: null },
+  ])(
+    "rejects malformed response %j",
+    (response) => {
+      expect(
+        isProjectPageResponse(response),
+      ).toBe(false);
+    },
+  );
+
+  it.each([
+    { page: 0 },
+    { pageSize: 0 },
+    { total: -1 },
+    { totalPages: -1 },
+    { totalPages: 10 },
+    { total: "1" },
+    { hasNextPage: true },
+    { hasPreviousPage: true },
+  ])(
+    "rejects invalid metadata %j",
+    (metadata) => {
+      expect(
+        isProjectPageResponse({
+          ...validPage,
+
+          pagination: {
+            ...validPage.pagination,
+            ...metadata,
+          },
+        }),
+      ).toBe(false);
+    },
+  );
+
+  it("rejects malformed project objects", () => {
+    expect(
+      isProjectPageResponse({
+        ...validPage,
+        items: [{ id: 1 }],
+      }),
+    ).toBe(false);
+  });
+
+  it("rejects more items than the page size", () => {
+    const response = createProjectPage(
+      [
+        project,
+        { ...project, id: 3 },
+      ],
+      {
+        pageSize: 1,
+        total: 2,
+      },
+    );
+
+    expect(
+      isProjectPageResponse(response),
+    ).toBe(false);
+  });
 });

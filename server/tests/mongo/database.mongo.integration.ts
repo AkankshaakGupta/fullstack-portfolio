@@ -46,6 +46,14 @@ import {
   createApp,
 } from "../../src/app.js";
 
+import type {
+  ProjectPageQuery,
+} from "@portfolio/contracts";
+
+import {
+  createInMemoryProjectRepository,
+} from "../../src/repositories/projectRepository.js";
+
 const TEST_URI = "mongodb://127.0.0.1:27018";
 
 const databaseName =
@@ -434,3 +442,402 @@ describe("MongoDB database constraints", () => {
   });
 });
 
+
+describe("MongoDB repository pagination", () => {
+  const projectThree: Project = {
+    id: 3,
+    title: "React.js Portfolio",
+    description: "A personal portfolio.",
+    technologies: ["React", "TypeScript"],
+    highlights: ["Pagination"],
+  };
+
+  const projectFour: Project = {
+    id: 4,
+    title: "ReactXjs Dashboard",
+    description: "A fictional dashboard.",
+    technologies: ["React"],
+    highlights: ["Reusable components"],
+  };
+
+  const paginationProjects: Project[] = [
+    projectThree,
+    projectOne,
+    projectFour,
+    projectTwo,
+  ];
+
+  const defaultQuery: ProjectPageQuery = {
+    page: 1,
+    pageSize: 10,
+    search: "",
+    technology: "All",
+  };
+
+  beforeEach(async () => {
+    await seedProjects(
+      getProjectCollection(db),
+      paginationProjects,
+    );
+  });
+
+  function createRepository() {
+    return createMongoProjectRepository(
+      getProjectCollection(db),
+    );
+  }
+
+  it("returns the first page in ascending ID order", async () => {
+    const result =
+      await createRepository().findPage({
+        ...defaultQuery,
+        pageSize: 2,
+      });
+
+    expect(
+      result.items.map((project) => project.id),
+    ).toEqual([1, 2]);
+
+    expect(result.total).toBe(4);
+  });
+
+  it("returns the second page", async () => {
+    const result =
+      await createRepository().findPage({
+        ...defaultQuery,
+        page: 2,
+        pageSize: 2,
+      });
+
+    expect(
+      result.items.map((project) => project.id),
+    ).toEqual([3, 4]);
+
+    expect(result.total).toBe(4);
+  });
+
+  it("filters projects by technology", async () => {
+    const result =
+      await createRepository().findPage({
+        ...defaultQuery,
+        technology: "React",
+        pageSize: 2,
+      });
+
+    expect(
+      result.items.map((project) => project.id),
+    ).toEqual([2, 3]);
+
+    expect(result.total).toBe(3);
+  });
+
+  it("performs case-insensitive search", async () => {
+    const result =
+      await createRepository().findPage({
+        ...defaultQuery,
+        search: "PORTFOLIO",
+      });
+
+    expect(
+      result.items.map((project) => project.id),
+    ).toEqual([3]);
+
+    expect(result.total).toBe(1);
+  });
+
+  it("treats regex metacharacters literally", async () => {
+    const result =
+      await createRepository().findPage({
+        ...defaultQuery,
+        search: "React.js",
+      });
+
+    expect(
+      result.items.map((project) => project.id),
+    ).toEqual([3]);
+
+    expect(result.total).toBe(1);
+  });
+
+  it("does not treat wildcard text as a wildcard", async () => {
+    await expect(
+      createRepository().findPage({
+        ...defaultQuery,
+        search: ".*",
+      }),
+    ).resolves.toEqual({
+      items: [],
+      total: 0,
+    });
+  });
+
+  it("returns no results for conflicting filters", async () => {
+    await expect(
+      createRepository().findPage({
+        ...defaultQuery,
+        technology: "Angular",
+        search: "portfolio",
+      }),
+    ).resolves.toEqual({
+      items: [],
+      total: 0,
+    });
+  });
+
+  it("returns an empty out-of-range page", async () => {
+    await expect(
+      createRepository().findPage({
+        ...defaultQuery,
+        page: 100,
+      }),
+    ).resolves.toEqual({
+      items: [],
+      total: 4,
+    });
+  });
+
+  const parityQueries: ProjectPageQuery[] = [
+    defaultQuery,
+
+    {
+      ...defaultQuery,
+      page: 2,
+      pageSize: 2,
+    },
+
+    {
+      ...defaultQuery,
+      technology: "React",
+    },
+
+    {
+      ...defaultQuery,
+      search: "TypeScript",
+    },
+
+    {
+      ...defaultQuery,
+      search: "React.js",
+    },
+
+    {
+      ...defaultQuery,
+      technology: "React",
+      search: "portfolio",
+    },
+
+    {
+      ...defaultQuery,
+      search: "Nonexistent project",
+    },
+
+    {
+      ...defaultQuery,
+      page: 100,
+    },
+  ];
+
+  it.each(parityQueries)(
+    "matches in-memory results for %j",
+    async (query) => {
+      const mongoRepository =
+        createRepository();
+
+      const memoryRepository =
+        createInMemoryProjectRepository(
+          paginationProjects,
+        );
+
+      const [mongoResult, memoryResult] =
+        await Promise.all([
+          mongoRepository.findPage(query),
+          memoryRepository.findPage(query),
+        ]);
+
+      expect(mongoResult).toEqual(
+        memoryResult,
+      );
+    },
+  );
+});
+
+
+describe("MongoDB paginated project API", () => {
+  const thirdProject: Project = {
+    id: 3,
+    title: "React.js Portfolio",
+    description: "Personal developer portfolio.",
+    technologies: ["React", "TypeScript"],
+    highlights: ["Pagination"],
+  };
+
+  beforeEach(async () => {
+    await seedProjects(
+      getProjectCollection(db),
+      [
+        thirdProject,
+        projectTwo,
+        projectOne,
+      ],
+    );
+  });
+
+  it("returns the first paginated database result", async () => {
+    const response = await request(
+      createTestApp(),
+    )
+      .get("/api/projects/page")
+      .query({
+        page: 1,
+        pageSize: 2,
+      })
+      .expect(200);
+
+    expect(response.body.items).toEqual([
+      projectOne,
+      projectTwo,
+    ]);
+
+    expect(response.body.pagination).toEqual({
+      page: 1,
+      pageSize: 2,
+      total: 3,
+      totalPages: 2,
+      hasNextPage: true,
+      hasPreviousPage: false,
+    });
+  });
+
+  it("returns the partial final database page", async () => {
+    const response = await request(
+      createTestApp(),
+    )
+      .get("/api/projects/page")
+      .query({
+        page: 2,
+        pageSize: 2,
+      })
+      .expect(200);
+
+    expect(response.body.items).toEqual([
+      thirdProject,
+    ]);
+
+    expect(response.body.pagination).toEqual({
+      page: 2,
+      pageSize: 2,
+      total: 3,
+      totalPages: 2,
+      hasNextPage: false,
+      hasPreviousPage: true,
+    });
+  });
+
+  it("applies database technology filtering", async () => {
+    const response = await request(
+      createTestApp(),
+    )
+      .get("/api/projects/page")
+      .query({
+        technology: "React",
+        pageSize: 1,
+      })
+      .expect(200);
+
+    expect(response.body.items).toEqual([
+      projectTwo,
+    ]);
+
+    expect(response.body.pagination.total)
+      .toBe(2);
+
+    expect(response.body.pagination.totalPages)
+      .toBe(2);
+  });
+
+  it("applies database search and technology together", async () => {
+    const response = await request(
+      createTestApp(),
+    )
+      .get("/api/projects/page")
+      .query({
+        technology: "React",
+        search: "PORTFOLIO",
+      })
+      .expect(200);
+
+    expect(response.body.items).toEqual([
+      thirdProject,
+    ]);
+
+    expect(response.body.pagination.total)
+      .toBe(1);
+  });
+
+  it("does not expose internal MongoDB fields", async () => {
+    const response = await request(
+      createTestApp(),
+    )
+      .get("/api/projects/page")
+      .expect(200);
+
+    for (const item of response.body.items) {
+      expect(item).not.toHaveProperty("_id");
+    }
+  });
+
+  it("rejects invalid query parameters", async () => {
+    const response = await request(
+      createTestApp(),
+    )
+      .get("/api/projects/page?page=0")
+      .expect(400);
+
+    expect(response.body.code)
+      .toBe("VALIDATION_ERROR");
+
+    expect(response.body.errors.page)
+      .toEqual(expect.any(String));
+  });
+
+  it("returns a successful empty database result", async () => {
+    const response = await request(
+      createTestApp(),
+    )
+      .get("/api/projects/page")
+      .query({
+        search: "nonexistent-project",
+      })
+      .expect(200);
+
+    expect(response.body.items)
+      .toEqual([]);
+
+    expect(response.body.pagination.total)
+      .toBe(0);
+
+    expect(response.body.pagination.totalPages)
+      .toBe(0);
+  });
+
+  it("supports conditional database-backed requests", async () => {
+    const app = createTestApp();
+
+    const initial = await request(app)
+      .get("/api/projects/page")
+      .expect(200);
+
+    expect(initial.headers.etag)
+      .toBeTruthy();
+
+    const response = await request(app)
+      .get("/api/projects/page")
+      .set(
+        "If-None-Match",
+        initial.headers.etag,
+      )
+      .expect(304);
+
+    expect(response.text).toBe("");
+  });
+});

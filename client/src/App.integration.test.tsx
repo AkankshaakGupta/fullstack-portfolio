@@ -18,6 +18,14 @@ import { createDeferred } from "./test/helpers/deferred";
 import { setupFetchMock, jsonResponse } from "./test/apiTestUtils";
 import { installMatchMediaMock } from "./test/mocks/matchMediaMock";
 
+import {
+  createProjectPage,
+} from "./test/fixtures/projectPage";
+
+import {
+  respondWithProjectPage,
+} from "./test/mocks/projectPageApiMock";
+
 const fetchMock = setupFetchMock();
 
 beforeEach(() => {
@@ -380,76 +388,94 @@ describe("Application — unknown routes", () => {
 });
 
 
-it("filters and searches loaded projects without refetching",
-  async () => {
-    const projects = createProjectFixtures();
+it("requests server-filtered project results", async () => {
+  const projects =
+    createProjectFixtures();
 
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse(projects)
+  fetchMock.mockImplementation(
+    async (input) =>
+      respondWithProjectPage(
+        input,
+        projects,
+      ),
+  );
+
+  const { user } =
+    renderApplication();
+
+  await screen.findByText(
+    "Showing 2 of 2 matching projects",
+  );
+
+  const search = screen.getByRole(
+    "searchbox",
+    {
+      name: "Search Projects",
+    },
+  );
+
+  await user.type(
+    search,
+    "Configuration",
+  );
+
+  expect(search).toHaveValue(
+    "Configuration",
+  );
+
+  await screen.findByText(
+    "Showing 1 of 1 matching projects",
+  );
+
+  const urls =
+    fetchMock.mock.calls.map(
+      ([input]) =>
+        new URL(
+          String(input),
+          "http://localhost",
+        ),
     );
 
-    const { user } = renderApplication();
+  expect(
+    urls.some(
+      (url) =>
+        url.pathname ===
+          "/api/projects/page" &&
+        url.searchParams.get("search") ===
+          "Configuration",
+    ),
+  ).toBe(true);
 
-    await screen.findByRole("heading", {
-      name: projects[0].title,
-    });
+  await user.click(
+    screen.getByRole("button", {
+      name: "Angular",
+    }),
+  );
 
-    const search = screen.getByRole(
-      "searchbox",
-      { name: "Search Projects" }
-    );
+  expect(
+    await screen.findByText(
+      "No matching projects found.",
+    ),
+  ).toBeInTheDocument();
 
-    await user.type(
-      search,
-      "Configuration"
-    );
+  await user.click(
+    screen.getByRole("button", {
+      name: "Reset Filters",
+    }),
+  );
 
-    expect(search).toHaveValue(
-      "Configuration"
-    );
+  expect(
+    await screen.findByText(
+      "Showing 2 of 2 matching projects",
+    ),
+  ).toBeInTheDocument();
 
-    expect(
-      await screen.findByText(
-        "Showing 1 of 2 projects"
-      )
-    ).toBeInTheDocument();
+  expect(search).toHaveValue("");
+  expect(search).toHaveFocus();
 
-    expect(
-      screen.queryByRole("heading", {
-        name: projects[0].title,
-      })
-    ).not.toBeInTheDocument();
+  expect(
+    fetchMock.mock.calls.length,
+  ).toBeGreaterThan(1);
+});
 
-    await user.click(
-      screen.getByRole("button", {
-        name: "Angular",
-      })
-    );
-
-    expect(
-      await screen.findByText(
-        "No matching projects found."
-      )
-    ).toBeInTheDocument();
-
-    await user.click(
-      screen.getByRole("button", {
-        name: "Reset Filters",
-      })
-    );
-
-    expect(search).toHaveValue("");
-
-    expect(
-      await screen.findByText(
-        "Showing 2 of 2 projects"
-      )
-    ).toBeInTheDocument();
-
-    expect(search).toHaveFocus();
-
-    expect(fetchMock)
-      .toHaveBeenCalledTimes(1);
-  }
-);
 

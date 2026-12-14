@@ -503,3 +503,359 @@ at the end of each completed milestone.
 
 Day 15 - Advanced API and Data Management
 Subject to final Day 14 verification.
+
+## Current Milestone
+
+Day 15 - Advanced API and Data Management
+
+## Completed Milestones
+
+Days 1-14: Complete.
+
+Day 14 final commit:
+699af1661326dce675e7d309ec926e42539f4220
+
+## Current Progress
+
+Day 15 Step 1:
+API architecture and shared contract design
+- In progress.
+
+## Architecture Decisions
+
+- Offset-based pagination.
+- Backward-compatible API extension.
+- Shared typed pagination contracts.
+- Existing database indexes retained.
+- Existing HTTP caching retained.
+
+## Next Step
+
+Day 15 Step 2:
+Query parameter validation and normalization.
+
+### Step 2: Project query validation
+
+- Implemented project query validator.
+- Added strict pagination parameter validation.
+- Added search normalization and length validation.
+- Added case-insensitive technology filtering.
+- Rejected unsupported and non-scalar query parameters.
+- Reused shared API contracts and validation limits.
+- Verified TypeScript compilation and regression tests.
+
+### Step 3: Project query validator testing
+
+- Added projectQueryValidator.test.ts.
+- Added 60 parameterized and standalone test cases.
+- Verified default pagination values.
+- Verified query normalization.
+- Verified pagination boundaries.
+- Verified invalid and non-scalar input handling.
+- Verified unsupported parameter rejection.
+- Verified multiple validation error responses.
+- Executed backend regression tests.
+- Reviewed validator coverage.
+
+No new dependencies introduced.
+No production code changes required.
+
+### Day 15 Step 3: Verification results
+
+Tests passed: 60
+Tests failed: 0
+Tests skipped: 0
+
+Project query validator coverage:
+- Statements: 100%
+- Branches: 100%
+- Functions: 100%
+- Lines: 100%
+
+### Day 15 Step 4: Repository pagination
+
+- Extended ProjectRepository with findPage().
+- Implemented in-memory pagination.
+- Implemented MongoDB pagination.
+- Implemented technology and search filtering.
+- Added literal regex escaping.
+- Reused existing unique project ID index.
+- Added deterministic sorting.
+- Added filtered document counting.
+- Preserved existing project methods.
+- Updated repository test mocks.
+- Added three repository smoke tests.
+- Executed backend quality checks.
+
+No new dependencies introduced.
+
+Git workflow:
+Commit and push at the end of Day 15.
+### Day 15 Step 5: Repository testing
+
+- Added 13 in-memory repository regression tests.
+- Added 15 regex escaping tests.
+- Added 14 mocked MongoDB pagination tests.
+- Added 16 real MongoDB integration tests.
+- Verified search and technology filtering.
+- Verified pagination boundaries and empty results.
+- Verified deterministic sorting.
+- Verified literal regex search behavior.
+- Verified database failure propagation.
+- Added repository parity testing.
+- Reused existing MongoDB test infrastructure.
+
+Total additional test cases: 58
+
+### Verification
+
+Focused unit tests passed:
+Backend tests passed:
+MongoDB integration tests passed:
+
+Statements coverage:
+Branches coverage:
+Functions coverage:
+Lines coverage:
+
+### Git workflow
+
+Commit and push at the end of Day 15.
+
+### Next step
+
+Day 15 Step 6:
+Paginated project service and response metadata.
+
+### Day 15 Step 6: Paginated project service
+
+- Reused shared pagination response contracts.
+- Extended ProjectService with listProjectsPage().
+- Delegated filtered retrieval to ProjectRepository.
+- Implemented total page calculations.
+- Implemented next and previous page metadata.
+- Handled empty and out-of-range pages.
+- Preserved existing project service methods.
+- Preserved repository failure propagation.
+- Added 13 pagination service unit tests.
+- Verified backend type checking and regression tests.
+
+### Verification
+
+Project service tests passed:
+Project service tests failed:
+Total backend tests passed:
+Total backend tests failed:
+
+No new dependencies introduced.
+
+### Next step
+
+Day 15 Step 7:
+Project controller and paginated API route integration.
+
+### Git workflow
+
+Commit and push at the end of Day 15.
+
+### Day 15 Step 7: Paginated project API
+
+- Reused shared pagination and validation contracts.
+- Extended ProjectController with getProjectsPage().
+- Integrated project query validation.
+- Integrated paginated project service.
+- Registered GET /api/projects/page.
+- Preserved existing project endpoints.
+- Verified static and dynamic route ordering.
+- Added structured HTTP 400 validation responses.
+- Reused centralized error handling.
+- Reused existing project rate limiting.
+- Preserved HTTP caching and ETag behavior.
+- Verified no-store policy for validation failures.
+- Executed manual API verification.
+- Executed backend regression tests.
+
+### Verification
+
+Manual API cases passed:
+Manual API cases failed:
+
+Backend tests passed:
+Backend tests failed:
+
+Conditional request verified:
+Existing API compatibility verified:
+
+No new dependencies introduced.
+
+### Next step
+
+Day 15 Step 8:
+Comprehensive paginated API integration tests.
+
+### Git workflow
+
+Commit and push at the end of Day 15.
+
+### Day 15 Step 8: Paginated API integration testing
+
+- Created projectPagination.integration.test.ts.
+- Reused Express application factory and dependency injection.
+- Added 10 successful response tests.
+- Added 16 validation and rejection tests.
+- Added 5 HTTP caching and ETag tests.
+- Added 4 resilience and middleware tests.
+- Added 5 backward compatibility tests.
+- Added 8 real MongoDB HTTP integration tests.
+- Verified invalid requests do not reach the repository.
+- Verified normalized query delegation.
+- Verified existing API contracts remain unchanged.
+- Verified safe server error handling.
+
+Total additional test cases: 48
+
+### Verification
+
+Focused HTTP integration tests passed:
+Focused HTTP integration tests failed:
+
+Backend tests passed:
+Backend tests failed:
+
+MongoDB integration tests passed:
+MongoDB integration tests failed:
+
+Statements coverage:
+Branches coverage:
+Functions coverage:
+Lines coverage:
+
+No new dependencies introduced.
+No production changes planned.
+
+### Next step
+
+Day 15 Step 9:
+React frontend server-side pagination integration.
+
+### Git workflow
+
+Commit and push at the end of Day 15.
+
+### Day 15 Step 9: React server-side pagination
+
+- Extended paginated API response guards.
+- Implemented getProjectsPage().
+- Created useProjectsPage() hook.
+- Reused asynchronous request lifecycle.
+- Added 300 ms search debouncing.
+- Preserved request cancellation.
+- Added URL query normalization.
+- Created reusable Pagination component.
+- Migrated FeaturedWork to server-side filtering.
+- Added page-size selection.
+- Preserved URL navigation and history.
+- Preserved search input focus.
+- Added empty and out-of-range states.
+- Preserved project details navigation.
+- Removed redundant homepage project fetching.
+- Migrated existing frontend regression tests.
+- Added pagination API and component tests.
+- Verified responsive behavior.
+- Reviewed performance budgets.
+
+### Verification
+
+Frontend tests passed:
+Frontend tests failed:
+Backend tests passed:
+Backend tests failed:
+
+Frontend statements coverage:
+Frontend branches coverage:
+Frontend functions coverage:
+Frontend lines coverage:
+
+Production build:
+Performance budget:
+Manual verification:
+
+No new dependencies introduced.
+
+### Next step
+
+Day 15 Step 10:
+Final architecture review, full quality gate,
+performance verification and Git commit.
+
+### Git workflow
+
+Commit and push at the end of Day 15.
+
+## Day 15 — Advanced API and Data Management
+
+### Completed Implementation
+
+- Shared pagination and filtering contracts.
+- Query validation and normalization.
+- MongoDB and in-memory pagination.
+- Deterministic project ordering.
+- Safe literal search handling.
+- Filtered document counting.
+- Service pagination metadata.
+- Paginated project HTTP endpoint.
+- Structured query validation errors.
+- HTTP caching and ETag preservation.
+- Repository and API integration tests.
+- URL-based React pagination.
+- Debounced server-side search.
+- Request cancellation.
+- Runtime API response validation.
+- Accessible pagination controls.
+- Backward-compatible project endpoints.
+- Final regression and performance review.
+
+### Quality Verification
+
+Frontend tests:
+Backend tests:
+MongoDB integration tests:
+
+Frontend coverage:
+Backend coverage:
+
+Release quality gate:
+Performance quality gate:
+
+### Manual Verification
+
+Step 9 checklist: 20/20 reported complete.
+
+### Technical Debt
+
+- Cursor pagination for large collections.
+- Database search indexing if required.
+- Concurrent pagination count consistency.
+- Explicit application-level caching if needed.
+- Browser end-to-end automation.
+- Measured performance benchmarking.
+
+### Documentation
+
+- docs/project-api.md
+- docs/performance.md
+- docs/PROJECT_PROGRESS.md
+
+### Git
+
+Branch: master
+Commit message:
+feat: implement full-stack project pagination
+and server-side filtering
+
+Commit hash:
+
+### Status
+
+Day 15 completion pending final
+verification and Git commit.
