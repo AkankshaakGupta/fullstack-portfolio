@@ -958,4 +958,4 @@ database schema, index, persistence, and idempotency behavior separately.
 
 ### Git
 
-Consolidated backend commit: pending.
+Consolidated backend commit: `1369167` (`test: complete backend reliability coverage`).
