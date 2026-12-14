@@ -31,18 +31,18 @@ export type ProjectPageQuery = {
   technology: ProjectTechnologyFilter;
 };
 
-export type PaginationMetadata = {
+export type ProjectPagination = {
   page: number;
   pageSize: number;
-  totalItems: number;
+  total: number;
   totalPages: number;
   hasNextPage: boolean;
   hasPreviousPage: boolean;
 };
 
-export type PaginatedProjectsResponse = {
+export type ProjectPageResponse = {
   items: Project[];
-  pagination: PaginationMetadata;
+  pagination: ProjectPagination;
 };
 
 export type ProjectQueryFailure = {

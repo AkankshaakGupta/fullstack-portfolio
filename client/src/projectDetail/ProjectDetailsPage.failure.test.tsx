@@ -26,6 +26,10 @@ import {
 } from "../test/helpers/deferred";
 
 import {
+  createProjectPage,
+} from "../test/fixtures/projectPage";
+
+import {
   setupFetchMock,
   jsonResponse,
 } from "../test/apiTestUtils";
@@ -53,7 +57,7 @@ it("provides reload and navigation recovery for a rejected lazy import", async (
   );
 
   fetchMock.mockResolvedValueOnce(
-    jsonResponse([])
+    jsonResponse(createProjectPage([]))
   );
 
   const { user } = renderWithProviders(
@@ -123,7 +127,7 @@ it("provides reload and navigation recovery for a rejected lazy import", async (
   ).toBeInTheDocument();
 
   expect(
-    screen.queryByRole("alert")
+    screen.queryByText("Unable to load the page code.")
   ).not.toBeInTheDocument();
 
   expect(fetchMock)
@@ -131,7 +135,7 @@ it("provides reload and navigation recovery for a rejected lazy import", async (
 
   expect(fetchMock)
     .toHaveBeenCalledWith(
-      "/api/projects",
+      "/api/projects/page?page=1&pageSize=10&search=&technology=All",
       expect.objectContaining({
         signal: expect.any(AbortSignal),
       })

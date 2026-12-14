@@ -48,6 +48,10 @@ function createFixture() {
       id === project.id ? project : null
     );
 
+  const findPage =
+    vi.fn<ProjectRepository["findPage"]>()
+      .mockResolvedValue({ items: [project], total: 1 });
+
   const save = vi
     .fn<ContactRepository["save"]>()
     .mockResolvedValue(undefined);
@@ -70,6 +74,7 @@ function createFixture() {
     projectRepository: {
       findAll,
       findById,
+      findPage,
     },
     contactRepository: {
       save,

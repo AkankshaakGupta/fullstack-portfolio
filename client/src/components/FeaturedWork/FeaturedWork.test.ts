@@ -107,7 +107,7 @@ function getSearchInput() {
 
 
 describe("FeaturedWork — URL initialization", () => {
-  it("restores filters from search parameters", () => {
+  it("restores filters from search parameters", async () => {
     const { projects } = renderFeaturedWork(
       "/?technology=React&search=Configuration"
     );
@@ -135,12 +135,12 @@ describe("FeaturedWork — URL initialization", () => {
 
     expect(
       screen.getByText(
-        "Showing 1 of 2 projects"
+        "Showing 1 of 1 matching projects"
       )
     ).toBeInTheDocument();
   });
 
-  it("falls back to All for an unknown technology", () => {
+  it("falls back to All for an unknown technology", async () => {
     renderFeaturedWork(
       "/?technology=Unknown"
     );
@@ -152,8 +152,8 @@ describe("FeaturedWork — URL initialization", () => {
     ).toHaveAttribute("aria-pressed", "true");
 
     expect(
-      screen.getByText(
-        "Showing 2 of 2 projects"
+      await screen.findByText(
+        "Showing 2 of 2 matching projects"
       )
     ).toBeInTheDocument();
   });
@@ -259,8 +259,8 @@ describe("FeaturedWork — filter interactions", () => {
         .toHaveFocus();
 
       expect(
-        screen.getByText(
-          "Showing 2 of 2 projects"
+        await screen.findByText(
+          "Showing 2 of 2 matching projects"
         )
       ).toBeInTheDocument();
     }
@@ -276,14 +276,14 @@ describe("FeaturedWork — filter interactions", () => {
       );
 
       expect(
-        screen.getByText(
+        await screen.findByText(
           "No matching projects found."
         )
       ).toBeInTheDocument();
 
       expect(
         screen.getByText(
-          "Showing 0 of 2 projects"
+          "Showing 0 of 0 matching projects"
         )
       ).toBeInTheDocument();
 
@@ -338,7 +338,7 @@ describe("FeaturedWork — navigation history", () => {
 
       expect(
         screen.getByText(
-          "Showing 2 of 2 projects"
+          "Showing 2 of 2 matching projects"
         )
       ).toBeInTheDocument();
     }

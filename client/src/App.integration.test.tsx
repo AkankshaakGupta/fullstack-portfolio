@@ -18,13 +18,8 @@ import { createDeferred } from "./test/helpers/deferred";
 import { setupFetchMock, jsonResponse } from "./test/apiTestUtils";
 import { installMatchMediaMock } from "./test/mocks/matchMediaMock";
 
-import {
-  createProjectPage,
-} from "./test/fixtures/projectPage";
-
-import {
-  respondWithProjectPage,
-} from "./test/mocks/projectPageApiMock";
+import { respondWithProjectPage } from "./test/mocks/projectPageApiMock";
+import { createProjectPage } from "./test/fixtures/projectPage";
 
 const fetchMock = setupFetchMock();
 
@@ -66,7 +61,7 @@ describe("Application — homepage", () => {
     ).not.toBeInTheDocument();
 
     await act(async () => {
-      pending.resolve(jsonResponse(projects));
+      pending.resolve(jsonResponse(createProjectPage(projects)));
     });
 
     for (const project of projects) {
@@ -80,7 +75,7 @@ describe("Application — homepage", () => {
     expect(screen.queryByText("Loading projects...")).not.toBeInTheDocument();
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "/api/projects",
+      "/api/projects/page?page=1&pageSize=10&search=&technology=All",
       expect.objectContaining({
         signal: expect.any(AbortSignal),
       }),
@@ -88,7 +83,7 @@ describe("Application — homepage", () => {
   });
 
   it("displays an empty state for an empty project list", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse([]));
+    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([])));
 
     renderApplication();
 
@@ -96,7 +91,7 @@ describe("Application — homepage", () => {
       await screen.findByText("No matching projects found."),
     ).toBeInTheDocument();
 
-    expect(screen.getByText("Showing 0 of 0 projects")).toBeInTheDocument();
+    expect(screen.getByText("Showing 0 of 0 matching projects")).toBeInTheDocument();
   });
 
   it("allows recovery after a project loading failure", async () => {
@@ -104,7 +99,7 @@ describe("Application — homepage", () => {
 
     fetchMock
       .mockResolvedValueOnce(jsonResponse({ message: "Server error" }, 500))
-      .mockResolvedValueOnce(jsonResponse(projects));
+      .mockResolvedValueOnce(jsonResponse(createProjectPage(projects)));
 
     const { user } = renderApplication();
     const main = screen.getByRole("main");
@@ -279,10 +274,19 @@ describe("Application — navigation workflow", () => {
 
     const project = projects[1];
 
-    fetchMock
-      .mockResolvedValueOnce(jsonResponse(projects))
-      .mockResolvedValueOnce(jsonResponse(project))
-      .mockResolvedValueOnce(jsonResponse(projects));
+    fetchMock.mockImplementation(async (input) => {
+      const url = new URL(String(input), "http://localhost");
+
+      if (url.pathname === "/api/projects/page") {
+        return respondWithProjectPage(input, projects);
+      }
+
+      if (url.pathname === "/api/projects/2") {
+        return jsonResponse(project);
+      }
+
+      throw new Error(`Unexpected API request: ${url.pathname}`);
+    });
 
     const { user } = renderApplication(
       "/?technology=React&search=Configuration",
@@ -338,7 +342,7 @@ describe("Application — navigation workflow", () => {
       }),
     ).not.toBeInTheDocument();
 
-    expect(screen.getByText("Showing 1 of 2 projects")).toBeInTheDocument();
+    expect(screen.getByText("Showing 1 of 1 matching projects")).toBeInTheDocument();
 
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
@@ -348,7 +352,7 @@ describe("Application — unknown routes", () => {
   it("displays the fallback page and supports returning home", async () => {
     const projects = createProjectFixtures();
 
-    fetchMock.mockResolvedValueOnce(jsonResponse(projects));
+    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage(projects)));
 
     const { user } = renderApplication("/unknown-page");
 
@@ -387,62 +391,36 @@ describe("Application — unknown routes", () => {
   });
 });
 
-
 it("requests server-filtered project results", async () => {
-  const projects =
-    createProjectFixtures();
+  const projects = createProjectFixtures();
 
-  fetchMock.mockImplementation(
-    async (input) =>
-      respondWithProjectPage(
-        input,
-        projects,
-      ),
+  fetchMock.mockImplementation(async (input) =>
+    respondWithProjectPage(input, projects),
   );
 
-  const { user } =
-    renderApplication();
+  const { user } = renderApplication();
 
-  await screen.findByText(
-    "Showing 2 of 2 matching projects",
+  await screen.findByText("Showing 2 of 2 matching projects");
+
+  const search = screen.getByRole("searchbox", {
+    name: "Search Projects",
+  });
+
+  await user.type(search, "Configuration");
+
+  expect(search).toHaveValue("Configuration");
+
+  await screen.findByText("Showing 1 of 1 matching projects");
+
+  const urls = fetchMock.mock.calls.map(
+    ([input]) => new URL(String(input), "http://localhost"),
   );
-
-  const search = screen.getByRole(
-    "searchbox",
-    {
-      name: "Search Projects",
-    },
-  );
-
-  await user.type(
-    search,
-    "Configuration",
-  );
-
-  expect(search).toHaveValue(
-    "Configuration",
-  );
-
-  await screen.findByText(
-    "Showing 1 of 1 matching projects",
-  );
-
-  const urls =
-    fetchMock.mock.calls.map(
-      ([input]) =>
-        new URL(
-          String(input),
-          "http://localhost",
-        ),
-    );
 
   expect(
     urls.some(
       (url) =>
-        url.pathname ===
-          "/api/projects/page" &&
-        url.searchParams.get("search") ===
-          "Configuration",
+        url.pathname === "/api/projects/page" &&
+        url.searchParams.get("search") === "Configuration",
     ),
   ).toBe(true);
 
@@ -453,9 +431,7 @@ it("requests server-filtered project results", async () => {
   );
 
   expect(
-    await screen.findByText(
-      "No matching projects found.",
-    ),
+    await screen.findByText("No matching projects found."),
   ).toBeInTheDocument();
 
   await user.click(
@@ -465,17 +441,11 @@ it("requests server-filtered project results", async () => {
   );
 
   expect(
-    await screen.findByText(
-      "Showing 2 of 2 matching projects",
-    ),
+    await screen.findByText("Showing 2 of 2 matching projects"),
   ).toBeInTheDocument();
 
   expect(search).toHaveValue("");
   expect(search).toHaveFocus();
 
-  expect(
-    fetchMock.mock.calls.length,
-  ).toBeGreaterThan(1);
+  expect(fetchMock.mock.calls.length).toBeGreaterThan(1);
 });
-
-

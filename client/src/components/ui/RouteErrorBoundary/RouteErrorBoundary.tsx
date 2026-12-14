@@ -66,7 +66,7 @@ function RouteErrorFallback({ onRetry, isModuleLoadError }: FallbackProps) {
 
 
 class RenderErrorBoundary extends Component<
-  PropsWithChildren,
+  PropsWithChildren<{ pathname: string }>,
   BoundaryState
 > {
   state: BoundaryState = {
@@ -82,6 +82,20 @@ class RenderErrorBoundary extends Component<
       isModuleLoadError:
         error instanceof LazyModuleLoadError,
     };
+  }
+
+  componentDidUpdate(
+    previousProps: PropsWithChildren<{ pathname: string }>,
+  ) {
+    if (
+      previousProps.pathname !== this.props.pathname &&
+      this.state.hasError
+    ) {
+      this.setState({
+        hasError: false,
+        isModuleLoadError: false,
+      });
+    }
   }
 
   private retry = (): void => {
@@ -111,5 +125,12 @@ class RenderErrorBoundary extends Component<
 export function RouteErrorBoundary({ children }: PropsWithChildren) {
   const { pathname } = useLocation();
 
-  return <RenderErrorBoundary key={pathname}>{children}</RenderErrorBoundary>;
+  return (
+    <RenderErrorBoundary
+      key={pathname}
+      pathname={pathname}
+    >
+      {children}
+    </RenderErrorBoundary>
+  );
 }

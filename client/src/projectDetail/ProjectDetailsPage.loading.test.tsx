@@ -30,6 +30,10 @@ import {
 } from "../test/fixtures/projects";
 
 import {
+  createProjectPage,
+} from "../test/fixtures/projectPage";
+
+import {
   setupFetchMock,
   jsonResponse,
 } from "../test/apiTestUtils";
@@ -63,7 +67,7 @@ it("preserves accessible page structure through module and API loading", async (
 
   fetchMock
     .mockResolvedValueOnce(
-      jsonResponse(projects)
+      jsonResponse(createProjectPage(projects))
     )
     .mockReturnValueOnce(
       apiGate.promise

@@ -35,6 +35,10 @@ function createFixture() {
     vi.fn<ProjectRepository["findById"]>()
       .mockResolvedValue(null);
 
+  const findPage =
+    vi.fn<ProjectRepository["findPage"]>()
+      .mockResolvedValue({ items: [], total: 0 });
+
   const app = createApp({
     config: loadAppConfig({
       NODE_ENV: "test",
@@ -45,6 +49,7 @@ function createFixture() {
     projectRepository: {
       findAll,
       findById,
+      findPage,
     },
   });
 
