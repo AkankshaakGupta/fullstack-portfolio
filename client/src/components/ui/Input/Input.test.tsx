@@ -28,7 +28,6 @@ describe("Input", () => {
     const input = screen.getByRole("textbox", {
       name: "Email address",
     });
-
     expect(input).toHaveAttribute(
       "id",
       "contact-email"
@@ -208,5 +207,152 @@ describe("Input", () => {
 
     expect(handleChange)
       .toHaveBeenCalledTimes(4);
+  });
+});
+
+
+describe("Input — accessibility regression", () => {
+  it("combines external descriptions, hints and errors", () => {
+    render(
+      <>
+        <p id="external-info">
+          Account information.
+        </p>
+
+        <Input
+          id="email"
+          label="Email"
+          aria-describedby="external-info"
+          hint="Use a valid email address."
+          error="Email is required."
+        />
+      </>,
+    );
+
+    const input =
+      screen.getByRole("textbox", {
+        name: "Email",
+      });
+
+    expect(input)
+      .toHaveAccessibleDescription(
+        "Account information. Use a valid email address. Email is required.",
+      );
+
+    expect(input)
+      .toHaveAttribute(
+        "aria-invalid",
+        "true",
+      );
+  });
+
+  it("removes obsolete error descriptions", () => {
+    const { rerender } = render(
+      <Input
+        id="email"
+        label="Email"
+        hint="Enter your email."
+        error="Invalid email."
+      />,
+    );
+
+    const input =
+      screen.getByLabelText("Email");
+
+    expect(input)
+      .toHaveAccessibleDescription(
+        "Enter your email. Invalid email.",
+      );
+
+    rerender(
+      <Input
+        id="email"
+        label="Email"
+        hint="Enter your email."
+      />,
+    );
+
+    expect(input)
+      .toHaveAccessibleDescription(
+        "Enter your email.",
+      );
+
+    expect(input)
+      .not.toHaveAttribute(
+        "aria-invalid",
+        "true",
+      );
+
+    expect(
+      screen.queryByText("Invalid email."),
+    ).not.toBeInTheDocument();
+  });
+
+  it("preserves externally supplied invalid state", () => {
+    render(
+      <Input
+        label="Email"
+        aria-invalid="true"
+      />,
+    );
+
+    expect(
+      screen.getByLabelText("Email"),
+    ).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+  });
+
+  it("prioritizes validation errors over aria-invalid false", () => {
+    render(
+      <Input
+        label="Email"
+        aria-invalid={false}
+        error="Email is required."
+      />,
+    );
+
+    expect(
+      screen.getByLabelText("Email"),
+    ).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+  });
+
+  it("omits aria-describedby when no descriptions exist", () => {
+    render(
+      <Input label="Name" />,
+    );
+
+    expect(
+      screen.getByLabelText("Name"),
+    ).not.toHaveAttribute(
+      "aria-describedby",
+    );
+  });
+
+  it("retains its generated ID after rerendering", () => {
+    const { rerender } = render(
+      <Input label="Name" />,
+    );
+
+    const initialId =
+      screen.getByLabelText("Name").id;
+
+    rerender(
+      <Input
+        label="Name"
+        error="Name is required."
+      />,
+    );
+
+    expect(
+      screen.getByLabelText("Name").id,
+    ).toBe(initialId);
+
+    expect(initialId)
+      .not.toBe("");
   });
 });

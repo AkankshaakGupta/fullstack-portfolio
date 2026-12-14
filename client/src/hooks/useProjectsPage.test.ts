@@ -269,6 +269,49 @@ describe("useProjectsPage", () => {
       });
   });
 
+  it("exposes pending search state until debouncing completes", async () => {
+    vi.useFakeTimers();
+
+    fetchMock.mockImplementation(
+      pendingUntilAborted,
+    );
+
+    const { result, rerender } = renderHook(
+      ({ query }) => useProjectsPage(query),
+      {
+        initialProps: {
+          query: defaultQuery,
+        },
+      },
+    );
+
+    rerender({
+      query: {
+        ...defaultQuery,
+        search: "React",
+      },
+    });
+
+    expect(result.current.isSearchPending).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(300);
+    });
+
+    expect(result.current.isSearchPending).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    const requestUrl = new URL(
+      String(fetchMock.mock.calls[1][0]),
+      "http://localhost",
+    );
+
+    expect(
+      requestUrl.searchParams.get("search"),
+    ).toBe("React");
+  });
+
   it("recovers after a temporary request failure", async () => {
     const page = createProjectPage(projects);
 

@@ -82,6 +82,50 @@ describe("readProjectPageQuery", () => {
     );
   });
 
+  it("accepts the inclusive page and page-size boundaries", () => {
+    const params = new URLSearchParams({
+      page: String(PROJECT_QUERY_LIMITS.maxPage),
+      pageSize: String(PROJECT_QUERY_LIMITS.maxPageSize),
+    });
+
+    expect(readProjectPageQuery(params).page).toBe(
+      PROJECT_QUERY_LIMITS.maxPage,
+    );
+
+    expect(readProjectPageQuery(params).pageSize).toBe(
+      PROJECT_QUERY_LIMITS.maxPageSize,
+    );
+  });
+
+  it.each([
+    ["  ", ""],
+    ["+React", "+React"],
+    ["%React%", "%React%"],
+  ])("normalizes search value %j", (search, expected) => {
+    const params = new URLSearchParams({ search });
+
+    expect(readProjectPageQuery(params).search).toBe(expected);
+  });
+
+  it("preserves an exact-length search and truncates larger input", () => {
+    const exactLength = "r".repeat(
+      PROJECT_QUERY_LIMITS.maxSearchLength,
+    );
+    const tooLong = `${exactLength}extra`;
+
+    expect(
+      readProjectPageQuery(
+        new URLSearchParams({ search: exactLength }),
+      ).search,
+    ).toBe(exactLength);
+
+    expect(
+      readProjectPageQuery(
+        new URLSearchParams({ search: tooLong }),
+      ).search,
+    ).toBe(exactLength);
+  });
+
   it("normalizes unknown technologies", () => {
     const params = new URLSearchParams({
       technology: "Unknown",

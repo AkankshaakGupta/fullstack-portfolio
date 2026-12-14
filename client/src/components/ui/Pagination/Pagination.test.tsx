@@ -162,4 +162,53 @@ describe("Pagination", () => {
     expect(onPageChange)
       .toHaveBeenCalledWith(1);
   });
+
+  it("displays the current and last page on the middle page", () => {
+    render(
+      <Pagination
+        pagination={{
+          ...pagination,
+          page: 2,
+          hasNextPage: true,
+          hasPreviousPage: true,
+        }}
+        onPageChange={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.getByRole("status"),
+    ).toHaveTextContent("Page 2 of 3");
+
+    expect(
+      screen.getByRole("button", { name: "Previous" }),
+    ).toBeEnabled();
+
+    expect(
+      screen.getByRole("button", { name: "Next" }),
+    ).toBeEnabled();
+  });
+
+  it("prevents navigation beyond the shared maximum page", () => {
+    render(
+      <Pagination
+        pagination={{
+          ...pagination,
+          page: 1000,
+          totalPages: 1000,
+          hasNextPage: true,
+          hasPreviousPage: true,
+        }}
+        onPageChange={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.getByRole("status"),
+    ).toHaveTextContent("Page 1000 of 1000");
+
+    expect(
+      screen.getByRole("button", { name: "Next" }),
+    ).toBeDisabled();
+  });
 });

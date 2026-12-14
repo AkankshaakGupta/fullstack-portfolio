@@ -9,6 +9,7 @@ import {
 import {
   act,
   screen,
+  waitFor,
 } from "@testing-library/react";
 
 import { AppRoutes } from "../AppRoutes";
@@ -89,9 +90,11 @@ it("provides reload and navigation recovery for a rejected lazy import", async (
     "Unable to load the page code."
   );
 
-  expect(
-    screen.getByRole("main")
-  ).toHaveFocus();
+  await waitFor(() => {
+    expect(
+      screen.getByRole("main")
+    ).toHaveFocus();
+  });
 
   expect(
     screen.getByRole("button", {

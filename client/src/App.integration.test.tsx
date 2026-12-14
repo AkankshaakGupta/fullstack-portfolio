@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
-import { screen, act } from "@testing-library/react";
+import { screen, act, within } from "@testing-library/react";
 
 import { AppRoutes } from "./AppRoutes";
 
@@ -269,6 +269,152 @@ describe("Application — project detail failures", () => {
 });
 
 describe("Application — navigation workflow", () => {
+  it("preserves paginated project state through detail navigation and return", async () => {
+    const projects = createProjectFixtures();
+    const detailProject = projects[1];
+
+    fetchMock.mockImplementation(async (input) => {
+      const url = new URL(String(input), "http://localhost");
+
+      if (url.pathname === "/api/projects/page") {
+        return respondWithProjectPage(input, projects);
+      }
+
+      if (url.pathname === `/api/projects/${detailProject.id}`) {
+        return jsonResponse(detailProject);
+      }
+
+      throw new Error(`Unexpected API request: ${url.pathname}`);
+    });
+
+    const { user } = renderApplication("/?pageSize=1");
+
+    expect(
+      await screen.findByRole("heading", {
+        name: projects[0].title,
+      }),
+    ).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Next",
+      }),
+    );
+
+    expect(
+      await screen.findByRole("heading", {
+        name: detailProject.title,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Page 2 of 2")).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("link", {
+        name: `Open Project: ${detailProject.title}`,
+      }),
+    );
+
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: detailProject.title,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("main")).toHaveFocus();
+
+    const backLink = screen.getByRole("link", {
+      name: /back to portfolio/i,
+    });
+    expect(backLink).toHaveAttribute(
+      "href",
+      "/?pageSize=1&page=2",
+    );
+
+    await user.click(backLink);
+
+    expect(
+      await screen.findByRole("heading", {
+        name: detailProject.title,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Page 2 of 2")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it("submits a contact enquiry from the portfolio and announces success", async () => {
+    const projects = createProjectFixtures();
+    const success = {
+      success: true,
+      message: "Your enquiry has been received.",
+      submissionId: "app-integration-001",
+    };
+
+    fetchMock.mockImplementation(async (input, init) => {
+      const url = new URL(String(input), "http://localhost");
+
+      if (url.pathname === "/api/projects/page") {
+        return respondWithProjectPage(input, projects);
+      }
+
+      if (url.pathname === "/api/contact" && init?.method === "POST") {
+        return jsonResponse(success, 201);
+      }
+
+      throw new Error(`Unexpected API request: ${url.pathname}`);
+    });
+
+    const { user } = renderApplication();
+
+    await screen.findByText("Showing 2 of 2 matching projects");
+
+    await user.click(
+      within(
+        screen.getByRole("navigation", {
+          name: "Main navigation",
+        }),
+      ).getByRole("link", {
+        name: "Contact",
+      }),
+    );
+
+    await user.type(
+      screen.getByRole("textbox", { name: "Full name" }),
+      "Alex Example",
+    );
+    await user.type(
+      screen.getByRole("textbox", { name: "Email address" }),
+      "alex@example.com",
+    );
+    await user.type(
+      screen.getByRole("textbox", { name: "Message" }),
+      "This is a sample enquiry.",
+    );
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Send Message",
+      }),
+    );
+
+    expect(
+      await screen.findByText(success.message),
+    ).toBeInTheDocument();
+    expect(document.getElementById("contact-success")).toHaveFocus();
+
+    const contactRequest = fetchMock.mock.calls.find(
+      ([input]) =>
+        new URL(String(input), "http://localhost").pathname ===
+        "/api/contact",
+    );
+
+    expect(contactRequest?.[1]?.method).toBe("POST");
+    expect(JSON.parse(String(contactRequest?.[1]?.body))).toEqual({
+      name: "Alex Example",
+      email: "alex@example.com",
+      message: "This is a sample enquiry.",
+    });
+  });
+
   it("preserves portfolio filters after visiting project details", async () => {
     const projects = createProjectFixtures();
 

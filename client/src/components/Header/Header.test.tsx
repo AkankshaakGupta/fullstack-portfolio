@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 
 import userEvent from "@testing-library/user-event";
 
@@ -19,6 +19,7 @@ afterEach(() => {
   localStorage.removeItem("portfolio-theme");
 
   delete document.documentElement.dataset.theme;
+  window.history.replaceState(null, "", "/");
 });
 
 function renderHeader() {
@@ -118,6 +119,28 @@ describe("Header — navigation accessibility", () => {
     await user.click(workLink);
 
     expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(window.location.hash).toBe("#work");
+  });
+
+  it("activates section navigation with the keyboard and closes the menu", async () => {
+    const { user } = renderHeader();
+
+    const toggle = getMenuToggle();
+
+    toggle.focus();
+    await user.keyboard("{Enter}");
+    await user.tab();
+
+    const homeLink = screen.getByRole("link", {
+      name: /^Home$/,
+    });
+
+    expect(homeLink).toHaveFocus();
+
+    await user.keyboard("{Enter}");
+
+    expect(window.location.hash).toBe("#home");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
   describe("Header — theme preference", () => {
@@ -157,6 +180,73 @@ describe("Header — navigation accessibility", () => {
       ).toHaveValue("dark");
 
       expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    });
+
+    it("follows system changes until a manual preference is selected", async () => {
+      const media = installMatchMediaMock(false);
+      const { user } = renderHeader();
+      const selector = screen.getByRole("combobox", {
+        name: "Theme",
+      });
+
+      act(() => {
+        media.setDark(true);
+      });
+
+      expect(document.documentElement).toHaveAttribute(
+        "data-theme",
+        "dark",
+      );
+      expect(selector).toHaveValue("system");
+
+      await user.selectOptions(selector, "light");
+
+      act(() => {
+        media.setDark(false);
+        media.setDark(true);
+      });
+
+      expect(document.documentElement).toHaveAttribute(
+        "data-theme",
+        "light",
+      );
+      expect(localStorage.getItem("portfolio-theme")).toBe("light");
+    });
+
+    it("restores system-following behavior after switching back from a fixed theme", async () => {
+      const media = installMatchMediaMock(false);
+      const { user } = renderHeader();
+      const selector = screen.getByRole("combobox", {
+        name: "Theme",
+      });
+
+      await user.selectOptions(selector, "dark");
+
+      act(() => {
+        media.setDark(false);
+      });
+
+      expect(document.documentElement).toHaveAttribute(
+        "data-theme",
+        "dark",
+      );
+
+      await user.selectOptions(selector, "system");
+
+      expect(document.documentElement).toHaveAttribute(
+        "data-theme",
+        "light",
+      );
+      expect(localStorage.getItem("portfolio-theme")).toBe("system");
+
+      act(() => {
+        media.setDark(true);
+      });
+
+      expect(document.documentElement).toHaveAttribute(
+        "data-theme",
+        "dark",
+      );
     });
   });
 });

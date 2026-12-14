@@ -90,6 +90,58 @@ beforeEach(() => {
 });
 
 describe("ContactForm — client validation", () => {
+  it("exposes the form, field requirements, hints, and character count accessibly", () => {
+    render(<ContactForm />);
+
+    const form = getSubmitButton().closest("form");
+    const fields = getFields();
+
+    expect(form).toHaveAccessibleName("Send a Message");
+    expect(fields.name).toBeRequired();
+    expect(fields.email).toBeRequired();
+    expect(fields.message).toBeRequired();
+    expect(fields.name).toHaveAttribute("maxlength", "100");
+    expect(fields.email).toHaveAttribute("maxlength", "254");
+    expect(fields.message).toHaveAttribute("maxlength", "1000");
+    expect(fields.message).toHaveAttribute(
+      "minlength",
+      "10",
+    );
+    expect(fields.message).toHaveAccessibleDescription(
+      /Enter between 10 and 1,000 characters/,
+    );
+    expect(fields.message).toHaveAccessibleDescription(
+      /0\/1000 characters/,
+    );
+  });
+
+  it("shows field validation after blur and removes it after correction", async () => {
+    const user = userEvent.setup();
+
+    render(<ContactForm />);
+
+    await user.click(getFields().email);
+    await user.tab();
+
+    expect(
+      screen.getByText("Email is required."),
+    ).toBeInTheDocument();
+    expect(getFields().email).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+
+    await user.type(getFields().email, "alex@example.com");
+
+    expect(
+      screen.queryByText("Email is required."),
+    ).not.toBeInTheDocument();
+    expect(getFields().email).not.toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+  });
+
   it("renders empty fields and an enabled submit button", () => {
     render(<ContactForm />);
 
@@ -239,6 +291,35 @@ describe("ContactForm — successful submission", () => {
 
     expect(getSubmitButton()).toBeEnabled();
   });
+
+  it("announces success and reset restores the idle form", async () => {
+    const user = userEvent.setup();
+
+    mockSubmitContact.mockResolvedValueOnce(successResponse);
+
+    render(<ContactForm />);
+
+    await fillForm(user);
+    await user.click(getSubmitButton());
+
+    const success = await screen.findByText(
+      successResponse.message,
+    );
+
+    expect(success.closest('[role="status"]')).not.toBeNull();
+    expect(document.getElementById("contact-success")).toHaveFocus();
+
+    await user.click(getResetButton());
+
+    expect(
+      screen.queryByText(successResponse.message),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Reference ID:/),
+    ).not.toBeInTheDocument();
+    expect(getFields().name).toHaveValue("");
+    expect(getSubmitButton()).toBeEnabled();
+  });
 });
 
 describe("ContactForm — pending submission", () => {
@@ -303,6 +384,49 @@ describe("ContactForm — pending submission", () => {
 });
 
 describe("ContactForm — error recovery", () => {
+  it("focuses the first server-rejected field and preserves independent errors", async () => {
+    const user = userEvent.setup();
+
+    mockSubmitContact.mockResolvedValueOnce({
+      success: false,
+      code: "VALIDATION_ERROR",
+      message: "Please correct the highlighted fields.",
+      errors: {
+        name: "Name rejected by the server.",
+        email: "Email rejected by the server.",
+      },
+    });
+
+    render(<ContactForm />);
+
+    await fillForm(user);
+    await user.click(getSubmitButton());
+
+    expect(
+      await screen.findByText("Name rejected by the server."),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Email rejected by the server."),
+    ).toBeInTheDocument();
+    expect(getFields().name).toHaveFocus();
+    expect(getFields().name).toHaveAccessibleDescription(
+      /Name rejected by the server/,
+    );
+    expect(getFields().email).toHaveAccessibleDescription(
+      /Email rejected by the server/,
+    );
+
+    await user.clear(getFields().name);
+    await user.type(getFields().name, "Updated Name");
+
+    expect(
+      screen.queryByText("Name rejected by the server."),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText("Email rejected by the server."),
+    ).toBeInTheDocument();
+  });
+
   it("displays server validation errors and preserves values", async () => {
     const user = userEvent.setup();
 
@@ -467,6 +591,32 @@ describe("ContactForm — error recovery", () => {
 });
 
 describe("ContactForm — request cancellation", () => {
+  it("announces pending status and supports Enter-key submission", async () => {
+    const user = userEvent.setup();
+    const pending = createDeferred<ContactSubmissionResponse>();
+
+    mockSubmitContact.mockReturnValueOnce(pending.promise);
+
+    render(<ContactForm />);
+
+    await fillForm(user);
+    getFields().email.focus();
+    await user.keyboard("{Enter}");
+
+    expect(mockSubmitContact).toHaveBeenCalledTimes(1);
+    expect(
+      screen.getByRole("status"),
+    ).toHaveTextContent("Submitting your enquiry...");
+
+    await act(async () => {
+      pending.resolve(successResponse);
+    });
+
+    expect(
+      await screen.findByText(successResponse.message),
+    ).toBeInTheDocument();
+  });
+
   it("aborts the request after the configured timeout", async () => {
     const user = userEvent.setup();
 

@@ -488,4 +488,60 @@ describe("FeaturedWork — pagination", () => {
       getSearchInput(),
     ).toHaveFocus();
   });
+
+  it("clears search and resets an out-of-range page", async () => {
+    const { user } =
+      renderFeaturedWork(
+        "/?search=Configuration&page=2&pageSize=1",
+      );
+
+    expect(
+      await screen.findByText(
+        "No projects on this page.",
+      ),
+    ).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Clear project search",
+      }),
+    );
+
+    expect(getSearchParams().has("page")).toBe(false);
+    expect(getSearchParams().has("search")).toBe(false);
+
+    expect(
+      await screen.findByText("Page 1 of 2"),
+    ).toBeInTheDocument();
+
+    expect(getSearchInput()).toHaveFocus();
+  });
+
+  it("enforces the search length limit and encodes retained text", async () => {
+    const { user } =
+      renderFeaturedWork();
+
+    await user.type(
+      getSearchInput(),
+      "C++ & React ",
+    );
+
+    expect(getSearchInput()).toHaveValue(
+      "C++ & React ",
+    );
+    expect(getSearchParams().get("search")).toBe(
+      "C++ & React ",
+    );
+
+    await user.clear(getSearchInput());
+    await user.type(
+      getSearchInput(),
+      "r".repeat(
+        110,
+      ),
+    );
+
+    expect(getSearchInput()).toHaveValue("r".repeat(100));
+    expect(getSearchParams().get("search")?.length).toBe(100);
+  });
 });

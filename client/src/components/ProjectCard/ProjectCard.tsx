@@ -1,7 +1,6 @@
 import type { Project } from "@portfolio/contracts";
+import { memo, useState, useId } from "react";
 import { Link, useLocation } from "react-router";
-import { useState } from "react";
-import { memo } from "react";
 
 type ProjectCardProps = {
   project: Project;
@@ -10,6 +9,8 @@ type ProjectCardProps = {
 // function ProjectCard({ project }: ProjectCardProps) {
 function ProjectCardComponent({ project }: ProjectCardProps) {
   const [showDetails, setShowDetails] = useState(false);
+
+  const detailsId = useId();
 
   const location = useLocation();
 
@@ -35,6 +36,7 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
           className="work-details-toggle"
           onClick={toggleDetails}
           aria-expanded={showDetails}
+          aria-controls={detailsId}
         >
           {showDetails ? "Hide Details" : "View Details"}
         </button>
@@ -51,21 +53,17 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
         </Link>
       </div>
 
-      {showDetails && (
-        <div className="work-details">
-          <h4>Key Contributions</h4>
+      <div id={detailsId} className="work-details" hidden={!showDetails}>
+        <h4>Key Contributions</h4>
 
-          <ul>
-            {project.highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
-            ))}
-          </ul>
-        </div>
-      )}
+        <ul>
+          {project.highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
+      </div>
     </article>
   );
 }
 
 export const ProjectCard = memo(ProjectCardComponent);
-
-// export default memo(ProjectCard);

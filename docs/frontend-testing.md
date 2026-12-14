@@ -300,3 +300,24 @@ Coverage inclusion rules remain unchanged.
 
 Actual test counts and coverage:
 Pending local results.
+
+## Day 16 Coverage and Regression Results
+
+Coverage was collected with the full frontend suite:
+
+- 30 test files, 333 tests passed.
+- Statements: 86.13% (466/541).
+- Branches: 86.28% (365/423).
+- Functions: 85.96% (147/171).
+- Lines: 86.54% (463/535).
+
+Focused regression work covers reusable controls, project pagination
+and search boundaries, contact workflows and accessibility, theme
+preferences, navigation focus, and application-level route/API flows.
+
+The `TypedSelect` invalid-value guard was a measurable branch gap;
+its focused four-test suite now covers 100% of statements, branches,
+functions, and lines. Unused learning-demo components remain uncovered
+because they are not part of the active portfolio routes.
+
+Final frontend lint, regression tests, and production build passed.
