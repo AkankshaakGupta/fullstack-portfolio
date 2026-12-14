@@ -155,6 +155,22 @@ it("recognizes rate-limited contact responses", () => {
       message: "Please try again later.",
     })
   ).toBe(true);
+
+  expect(
+    isContactSubmissionResponse({
+      success: false,
+      code: "IDEMPOTENCY_CONFLICT",
+      message: "Key was already used.",
+    }),
+  ).toBe(true);
+
+  expect(
+    isContactSubmissionResponse({
+      success: false,
+      code: "INVALID_IDEMPOTENCY_KEY",
+      message: "Invalid key.",
+    }),
+  ).toBe(true);
 });
 
 

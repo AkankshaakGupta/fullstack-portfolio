@@ -44,6 +44,8 @@ export function ContactForm() {
 const activeRequest =
   useRef<AbortController | null>(null);
 
+const pendingIdempotencyKey = useRef<string | null>(null);
+
   // Derived validation state
 
   const errors = validateContactForm(values);
@@ -53,6 +55,10 @@ const activeRequest =
   // Dispatch field-change action
 
   function updateField(field: ContactField, value: string) {
+    if (values[field] !== value) {
+      pendingIdempotencyKey.current = null;
+    }
+
     dispatch({
       type: "FIELD_CHANGED",
       field,
@@ -130,10 +136,14 @@ async function handleSubmit(
   try {
     const request =
       normalizeContactValues(values);
+    const idempotencyKey =
+      pendingIdempotencyKey.current ?? window.crypto.randomUUID();
+    pendingIdempotencyKey.current = idempotencyKey;
 
     const response = await submitContact(
       request,
-      controller.signal
+      controller.signal,
+      idempotencyKey,
     );
 
     // Ignore results belonging to an old
@@ -146,6 +156,7 @@ async function handleSubmit(
     // Determine the accessible focus target
 
     if (response.success) {
+      pendingIdempotencyKey.current = null;
       pendingFocus.current = "success";
     } else if (
       response.code === "VALIDATION_ERROR"
@@ -200,6 +211,7 @@ async function handleSubmit(
   }
 
   pendingFocus.current = null;
+  pendingIdempotencyKey.current = null;
 
   dispatch({
     type: "RESET_FORM",

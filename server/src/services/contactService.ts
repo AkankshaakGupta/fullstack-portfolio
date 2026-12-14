@@ -6,8 +6,12 @@ import type {
   ContactFieldErrors,
   ContactValidationResult,
 } from "../models/contact.js";
+import { ContactIdempotencyConflictError } from "../errors/contactIdempotencyConflict.js";
 import { ContactPersistenceError } from "../errors/contactPersistenceError.js";
-import { ContactRepository } from "../repositories/contactRepository.js";
+import type {
+  ContactRepository,
+  ContactRepositorySaveResult,
+} from "../repositories/contactRepository.js";
 
 // Dependencies required by the service
 type ContactServiceDependencies = {
@@ -24,6 +28,7 @@ export type ContactCreationResult =
   | {
       status: "created";
       submissionId: string;
+      replayed: boolean;
     }
   | {
       status: "invalid";
@@ -35,7 +40,8 @@ export type ContactCreationResult =
 
 export type ContactService = {
   create: (
-    body: unknown
+    body: unknown,
+    idempotencyKey?: string,
   ) => Promise<ContactCreationResult>;
 };
 
@@ -46,7 +52,8 @@ export function createContactService({
 }: ContactServiceDependencies): ContactService {
   return {
     async create(
-      body: unknown
+      body: unknown,
+      idempotencyKey?: string,
     ): Promise<ContactCreationResult> {
       // Validate and normalize input
 
@@ -75,14 +82,25 @@ export function createContactService({
 
       // Persist the resource
 
-try {
-  await repository.save(submission);
-} catch {
-  throw new ContactPersistenceError();
-}
+      let saveResult: ContactRepositorySaveResult;
+
+      try {
+        saveResult =
+          idempotencyKey === undefined
+            ? await repository.save(submission)
+            : await repository.save(submission, idempotencyKey);
+      } catch (error) {
+        if (error instanceof ContactIdempotencyConflictError) {
+          throw error;
+        }
+
+        throw new ContactPersistenceError();
+      }
+
       return {
         status: "created",
-        submissionId: submission.id,
+        submissionId: saveResult.submissionId,
+        replayed: saveResult.replayed,
       };
     },
   };

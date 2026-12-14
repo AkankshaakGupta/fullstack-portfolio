@@ -54,7 +54,10 @@ Production deployment requires authenticated database
 access, appropriate permissions, HTTPS and protected
 environment configuration.
 
-Server-side request idempotency is not implemented.
+Contact requests support optional server-side
+idempotency keys. Keys are retained with submissions;
+identical normalized payloads replay the original
+success, while conflicting reuse returns HTTP 409.
 
 ## Security Verification
 
@@ -141,7 +144,8 @@ empty allowlist. Configured production origins
 must use HTTPS.
 
 The API permits GET, HEAD and POST through its
-cross-origin policy.
+cross-origin policy. The `Idempotency-Key` header
+is explicitly allowed for contact submissions.
 
 Credentialed CORS access is not enabled.
 
@@ -296,9 +300,10 @@ indefinite application shutdown.
 Database-dependent API failures retain controlled
 public error responses.
 
-Automatic contact POST retries are not implemented
-because a timeout does not prove that persistence
-failed.
+Automatic background contact POST retries are not
+implemented because a timeout does not prove that
+persistence failed. A user-initiated retry reuses its
+idempotency key to avoid duplicate persistence.
 
 Production timeout tuning, circuit breakers,
 infrastructure-level traffic controls and

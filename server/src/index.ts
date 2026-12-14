@@ -28,10 +28,6 @@ async function startServer(): Promise<void> {
 
   console.log("MongoDB connected successfully.");
 
-  const projectCollection = getProjectCollection(database.db);
-
-  const projectRepository = createMongoProjectRepository(projectCollection);
-
   try {
     const contactCollection = getContactCollection(database.db);
     const projectCollection = getProjectCollection(database.db);

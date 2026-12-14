@@ -206,6 +206,41 @@ describe("Contact repository — persistence", () => {
 });
 
 describe("Contact repository — concurrent writes", () => {
+  it("replays one record for concurrent requests with the same key and values", async () => {
+    const repository =
+      createFileContactRepository(storageDir);
+    const first = createSubmission();
+    const second = createSubmission();
+
+    const results = await Promise.all([
+      repository.save(first, "retry-key"),
+      repository.save(second, "retry-key"),
+    ]);
+
+    expect(results.map((result) => result.replayed).sort()).toEqual([
+      false,
+      true,
+    ]);
+    expect(results[0]?.submissionId).toBe(results[1]?.submissionId);
+    expect(await readdir(storageDir)).toEqual([
+      expect.stringMatching(/^idempotency-[a-f0-9]{64}\.json$/),
+    ]);
+  });
+
+  it("rejects reuse of a key with different values", async () => {
+    const repository =
+      createFileContactRepository(storageDir);
+
+    await repository.save(createSubmission(), "retry-key");
+
+    await expect(
+      repository.save(
+        createSubmission({ message: "A different enquiry message." }),
+        "retry-key",
+      ),
+    ).rejects.toThrow("already used with different contact values");
+  });
+
   it("persists concurrent submissions without leaving temporary files", async () => {
     const repository =
       createFileContactRepository(storageDir);

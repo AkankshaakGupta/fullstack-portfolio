@@ -35,7 +35,10 @@ const validValues: ContactValues = {
 function createTestService() {
   const save = vi
     .fn<ContactRepository["save"]>()
-    .mockResolvedValue(undefined);
+    .mockImplementation(async (submission) => ({
+      submissionId: submission.id,
+      replayed: false,
+    }));
 
   const validate = vi.fn(
     validateContactSubmission
@@ -140,11 +143,34 @@ describe("Contact service — validation and creation", () => {
     expect(result).toEqual({
       status: "created",
       submissionId: submission.id,
+      replayed: false,
     });
   });
 });
 
 describe("Contact service — asynchronous persistence", () => {
+  it("passes the idempotency key and returns the original replayed ID", async () => {
+    const { service, save } = createTestService();
+
+    save.mockResolvedValueOnce({
+      submissionId: "original-submission-id",
+      replayed: true,
+    });
+
+    await expect(
+      service.create(validValues, "request-key"),
+    ).resolves.toEqual({
+      status: "created",
+      submissionId: "original-submission-id",
+      replayed: true,
+    });
+
+    expect(save).toHaveBeenCalledWith(
+      expect.objectContaining(validValues),
+      "request-key",
+    );
+  });
+
   it("waits for persistence before reporting success", async () => {
     const {
       service,
@@ -153,9 +179,13 @@ describe("Contact service — asynchronous persistence", () => {
 
     let resolveSave!: () => void;
 
-    const pendingSave = new Promise<void>(
+    const pendingSave = new Promise<{
+      submissionId: string;
+      replayed: boolean;
+    }>(
       (resolve) => {
-        resolveSave = resolve;
+        resolveSave = () =>
+          resolve({ submissionId: "test-submission", replayed: false });
       }
     );
 
@@ -193,7 +223,8 @@ describe("Contact service — asynchronous persistence", () => {
     expect(onCompleted)
       .toHaveBeenCalledWith({
         status: "created",
-        submissionId: expect.any(String),
+        submissionId: "test-submission",
+        replayed: false,
       });
   });
 });
@@ -253,11 +284,13 @@ describe("Contact service — persistence behavior", () => {
     expect(first).toEqual({
       status: "created",
       submissionId: firstId,
+      replayed: false,
     });
 
     expect(second).toEqual({
       status: "created",
       submissionId: secondId,
+      replayed: false,
     });
   });
 });

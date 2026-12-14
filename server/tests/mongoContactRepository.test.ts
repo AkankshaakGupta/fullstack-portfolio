@@ -9,6 +9,8 @@ import {
 import {
   ObjectId,
   type Collection,
+  type Filter,
+  type WithId,
 } from "mongodb";
 import { ContactSubmission } from "../src/models/contact.js";
 import { ContactDocument } from "../src/database/models/contactDocument.js";
@@ -28,21 +30,27 @@ function createRepositoryFixture() {
   const insertOne = vi.fn<
     Collection<ContactDocument>["insertOne"]
   >();
+  const findOne = vi.fn<
+    (filter: Filter<ContactDocument>) =>
+      Promise<WithId<ContactDocument> | null>
+  >();
 
   const repository =
     createMongoContactRepository({
       insertOne,
+      findOne,
     });
 
   return {
     insertOne,
+    findOne,
     repository,
   };
 }
 
 describe("Mongo contact repository", () => {
   it("inserts a mapped contact document", async () => {
-    const { insertOne, repository } =
+    const { insertOne, findOne, repository } =
       createRepositoryFixture();
 
     insertOne.mockResolvedValue({
@@ -61,6 +69,50 @@ describe("Mongo contact repository", () => {
       message: submission.message,
       createdAt: new Date(submission.createdAt),
     });
+    expect(findOne).not.toHaveBeenCalled();
+  });
+
+  it("replays the existing submission after a duplicate idempotency key", async () => {
+    const { insertOne, findOne, repository } =
+      createRepositoryFixture();
+    const existingId = "original-submission-id";
+
+    insertOne.mockRejectedValueOnce({ code: 11000 });
+    findOne.mockResolvedValueOnce({
+      _id: new ObjectId(),
+      ...submission,
+      id: existingId,
+      idempotencyKey: "retry-key",
+      createdAt: new Date(submission.createdAt),
+    });
+
+    await expect(
+      repository.save(submission, "retry-key"),
+    ).resolves.toEqual({
+      submissionId: existingId,
+      replayed: true,
+    });
+    expect(findOne).toHaveBeenCalledWith({
+      idempotencyKey: "retry-key",
+    });
+  });
+
+  it("rejects a duplicate key when the contact values differ", async () => {
+    const { insertOne, findOne, repository } =
+      createRepositoryFixture();
+
+    insertOne.mockRejectedValueOnce({ code: 11000 });
+    findOne.mockResolvedValueOnce({
+      _id: new ObjectId(),
+      ...submission,
+      message: "A different enquiry message.",
+      idempotencyKey: "retry-key",
+      createdAt: new Date(submission.createdAt),
+    });
+
+    await expect(
+      repository.save(submission, "retry-key"),
+    ).rejects.toThrow("already used with different contact values");
   });
 
   it("propagates database insertion failures", async () => {

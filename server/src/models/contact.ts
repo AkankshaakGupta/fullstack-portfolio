@@ -11,6 +11,7 @@ export type {
 export type ContactSubmission = ContactValues & {
   id: string;
   createdAt: string;
+  idempotencyKey?: string;
 };
 
 // Runtime validation result

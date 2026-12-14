@@ -56,6 +56,19 @@ describe("submitContact", () => {
     expect(JSON.parse(String(options?.body))).toEqual(validValues);
   });
 
+  it("sends an optional idempotency key and accepts a replay response", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(successResponse, 200));
+
+    await expect(
+      submitContact(validValues, undefined, "retry-key"),
+    ).resolves.toEqual(successResponse);
+
+    const [, options] = fetchMock.mock.calls[0];
+    expect(new Headers(options?.headers).get("Idempotency-Key")).toBe(
+      "retry-key",
+    );
+  });
+
   const errorCases: {
     status: number;
     response: ContactSubmissionResponse;

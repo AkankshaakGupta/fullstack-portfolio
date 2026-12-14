@@ -904,7 +904,7 @@ reports 100% statement, branch, function, and line coverage.
 ### Final Frontend Verification
 
 - ESLint: passed.
-- Frontend tests: 333 passed across 30 files.
+- Frontend tests: 335 passed across 30 files.
 - TypeScript and production build: passed.
 - Full frontend coverage: completed.
 
@@ -913,4 +913,49 @@ asynchronous integration scenarios under the observed runner load.
 
 ### Git
 
-Consolidated commit: pending.
+Consolidated commit: `e7ae41a` (`test: complete frontend regression coverage`).
+
+## Backend Testing and Reliability Milestone
+
+### Architecture and Baseline
+
+- Reviewed HTTP, service, repository, database, middleware, readiness,
+  shutdown, and MongoDB test architecture.
+- Baseline backend tests: 336 passed across 24 files.
+- Baseline coverage: 78.77% statements, 88.31% branches, 76.78% functions,
+  and 79.02% lines.
+- Identified missing contact idempotency, startup-entrypoint coverage, and
+  database/bootstrap utility coverage.
+
+### Implementation and Regression Coverage
+
+- Added optional `Idempotency-Key` support without changing requests that
+  omit the header.
+- Same-key requests with the same normalized contact values return the
+  original submission with HTTP 200; conflicting values return HTTP 409.
+- Added HTTP 400 handling for malformed keys and CORS preflight support.
+- Added atomic file-repository deduplication and a unique partial MongoDB
+  index so retries remain safe across concurrent requests and restarts.
+- Added client retry-key retention and key rotation when form values change.
+- Added service, repository, HTTP, client, and real-MongoDB regression cases.
+- Added global backend coverage minimums: 75% statements, 80% branches,
+  70% functions, and 75% lines.
+- Removed duplicate project repository initialization in server startup.
+
+### Final Verification
+
+- Frontend: 335 tests passed across 30 files; lint and production build passed.
+- Backend: 345 tests passed across 25 files; typechecks and build passed.
+- Backend security suite: 98 tests passed.
+- Real MongoDB integration: 38 tests passed.
+- `npm run check:release`: passed.
+- Final backend coverage: 79.89% statements, 89.24% branches, 77.96%
+  functions, and 80.13% lines.
+
+The startup entrypoint and database preparation/seeding utilities remain
+outside ordinary unit coverage. MongoDB-backed integration tests exercise
+database schema, index, persistence, and idempotency behavior separately.
+
+### Git
+
+Consolidated backend commit: pending.

@@ -336,6 +336,43 @@ describe("MongoDB contact API", () => {
     ).toBe(1);
   });
 
+  it("replays idempotent submissions and rejects conflicting reuse", async () => {
+    const app = createTestApp();
+    const first = await request(app)
+      .post("/api/contact")
+      .set("Idempotency-Key", "mongo-retry-key")
+      .send(contactValues)
+      .expect(201);
+    const replay = await request(app)
+      .post("/api/contact")
+      .set("Idempotency-Key", "mongo-retry-key")
+      .send(contactValues)
+      .expect(200);
+
+    expect(replay.body).toEqual(first.body);
+
+    await request(app)
+      .post("/api/contact")
+      .set("Idempotency-Key", "mongo-retry-key")
+      .send({
+        ...contactValues,
+        message: "A different enquiry message.",
+      })
+      .expect(409);
+
+    const collection = getContactCollection(db);
+    expect(await collection.countDocuments({})).toBe(1);
+    expect(
+      await collection.findOne({
+        idempotencyKey: "mongo-retry-key",
+      }),
+    ).toMatchObject({
+      id: first.body.submissionId,
+      ...contactValues,
+      idempotencyKey: "mongo-retry-key",
+    });
+  });
+
   it("does not persist invalid contact requests", async () => {
     const response = await request(createTestApp())
       .post("/api/contact")

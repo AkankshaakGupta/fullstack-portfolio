@@ -392,8 +392,6 @@ Generate ordinary coverage reports:
 
 - Local development database without authentication.
 - Windows-specific database startup scripts.
-- Contact request idempotency is not implemented.
-- Project pagination is not implemented.
 - Existing JSON contact data is not migrated automatically.
 - Production database deployment and security are pending.
 

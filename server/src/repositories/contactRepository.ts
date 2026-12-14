@@ -1,88 +1,99 @@
-
+import { createHash } from "node:crypto";
 import {
+  link,
   mkdir,
   mkdtemp,
-  writeFile,
+  readFile,
   rename,
   rm,
+  writeFile,
 } from "node:fs/promises";
-
 import { join } from "node:path";
 
-import type {
-  ContactSubmission,
-} from "../models/contact.js";
+import { ContactIdempotencyConflictError } from "../errors/contactIdempotencyConflict.js";
+import type { ContactSubmission } from "../models/contact.js";
+import { hasSameContactValues } from "../utils/contactIdempotency.js";
 
-// Repository contract
+export type ContactRepositorySaveResult = {
+  submissionId: string;
+  replayed: boolean;
+};
 
 export interface ContactRepository {
-  save(submission: ContactSubmission): Promise<void>;
+  save(
+    submission: ContactSubmission,
+    idempotencyKey?: string,
+  ): Promise<ContactRepositorySaveResult>;
 }
 
-// File-based repository implementation
-
 export function createFileContactRepository(
-  storageDir: string
+  storageDir: string,
 ): ContactRepository {
   return {
     async save(
-      submission: ContactSubmission
-    ): Promise<void> {
-
-      // Ensure storage directory exists
-
+      submission: ContactSubmission,
+      idempotencyKey?: string,
+    ): Promise<ContactRepositorySaveResult> {
       await mkdir(storageDir, {
         recursive: true,
         mode: 0o700,
       });
 
-      // Create a unique temporary directory
-
       const temporaryDir = await mkdtemp(
-        join(storageDir, ".pending-")
+        join(storageDir, ".pending-"),
       );
-
-      const temporaryPath = join(
-        temporaryDir,
-        "submission.json"
-      );
-
-      const finalPath = join(
-        storageDir,
-        `${submission.id}.json`
-      );
+      const temporaryPath = join(temporaryDir, "submission.json");
+      const finalPath =
+        idempotencyKey === undefined
+          ? join(storageDir, `${submission.id}.json`)
+          : join(
+              storageDir,
+              `idempotency-${createHash("sha256")
+                .update(idempotencyKey)
+                .digest("hex")}.json`,
+            );
+      const storedSubmission =
+        idempotencyKey === undefined
+          ? submission
+          : { ...submission, idempotencyKey };
 
       try {
-        // Serialize the submission
-
-        const content = JSON.stringify(
-          submission,
-          null,
-          2
-        );
-
-        // Write to temporary storage
-
         await writeFile(
           temporaryPath,
-          content,
+          JSON.stringify(storedSubmission, null, 2),
           {
             encoding: "utf8",
             flag: "wx",
             mode: 0o600,
+          },
+        );
+
+        if (idempotencyKey === undefined) {
+          await rename(temporaryPath, finalPath);
+          return { submissionId: submission.id, replayed: false };
+        }
+
+        try {
+          await link(temporaryPath, finalPath);
+          return { submissionId: submission.id, replayed: false };
+        } catch (error) {
+          if (!hasErrorCode(error, "EEXIST")) {
+            throw error;
           }
-        );
 
-        // Move completed file to its final location
+          const existingSubmission =
+            await readStoredSubmission(finalPath);
 
-        await rename(
-          temporaryPath,
-          finalPath
-        );
+          if (!hasSameContactValues(existingSubmission, submission)) {
+            throw new ContactIdempotencyConflictError();
+          }
 
+          return {
+            submissionId: existingSubmission.id,
+            replayed: true,
+          };
+        }
       } finally {
-        // Clean up temporary resources
-
         try {
           await rm(temporaryDir, {
             recursive: true,
@@ -90,10 +101,50 @@ export function createFileContactRepository(
           });
         } catch {
           console.error(
-            "Unable to clean up temporary submission directory."
+            "Unable to clean up temporary submission directory.",
           );
         }
       }
     },
+  };
+}
+
+function hasErrorCode(error: unknown, code: string): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    error.code === code
+  );
+}
+
+async function readStoredSubmission(
+  path: string,
+): Promise<ContactSubmission> {
+  const parsed: unknown = JSON.parse(await readFile(path, "utf8"));
+
+  if (
+    typeof parsed !== "object" ||
+    parsed === null ||
+    !("id" in parsed) ||
+    typeof parsed.id !== "string" ||
+    !("name" in parsed) ||
+    typeof parsed.name !== "string" ||
+    !("email" in parsed) ||
+    typeof parsed.email !== "string" ||
+    !("message" in parsed) ||
+    typeof parsed.message !== "string" ||
+    !("createdAt" in parsed) ||
+    typeof parsed.createdAt !== "string"
+  ) {
+    throw new Error("Stored contact idempotency record is invalid.");
+  }
+
+  return {
+    id: parsed.id,
+    name: parsed.name,
+    email: parsed.email,
+    message: parsed.message,
+    createdAt: parsed.createdAt,
   };
 }

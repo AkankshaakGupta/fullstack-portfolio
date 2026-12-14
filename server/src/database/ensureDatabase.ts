@@ -144,4 +144,15 @@ export async function ensureDatabase(
       name: "uniq_contact_id",
     }
   );
+
+  await getContactCollection(db).createIndex(
+    { idempotencyKey: 1 },
+    {
+      unique: true,
+      name: "uniq_contact_idempotency_key",
+      partialFilterExpression: {
+        idempotencyKey: { $type: "string" },
+      },
+    },
+  );
 }

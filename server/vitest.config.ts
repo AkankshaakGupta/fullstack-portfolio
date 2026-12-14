@@ -22,6 +22,13 @@ export default defineConfig({
 
       reportsDirectory: "./coverage",
 
+      thresholds: {
+        statements: 75,
+        branches: 80,
+        functions: 70,
+        lines: 75,
+      },
+
       include: [
         "src/**/*.ts",
       ],

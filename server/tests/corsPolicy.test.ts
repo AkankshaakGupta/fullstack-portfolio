@@ -80,7 +80,7 @@ describe("CORS middleware", () => {
       .set("Access-Control-Request-Method", "POST")
       .set(
         "Access-Control-Request-Headers",
-        "content-type"
+        "content-type, idempotency-key"
       );
 
     expect(response.status).toBe(204);
@@ -97,6 +97,10 @@ describe("CORS middleware", () => {
       response.headers["access-control-allow-headers"]
         .toLowerCase()
     ).toContain("content-type");
+    expect(
+      response.headers["access-control-allow-headers"]
+        .toLowerCase()
+    ).toContain("idempotency-key");
   });
 
   it("does not grant credentialed CORS access", async () => {

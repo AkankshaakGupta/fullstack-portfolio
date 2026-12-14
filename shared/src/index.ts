@@ -107,11 +107,25 @@ export type ContactRateLimitFailure = {
   message: string;
 };
 
+export type ContactIdempotencyConflict = {
+  success: false;
+  code: "IDEMPOTENCY_CONFLICT";
+  message: string;
+};
+
+export type InvalidContactIdempotencyKey = {
+  success: false;
+  code: "INVALID_IDEMPOTENCY_KEY";
+  message: string;
+};
+
 export type ContactSubmissionResponse =
   | ContactSubmissionSuccess
   | ContactValidationFailure
   | ContactServerFailure
-  | ContactRateLimitFailure;
+  | ContactRateLimitFailure
+  | ContactIdempotencyConflict
+  | InvalidContactIdempotencyKey;
 
 // ============================
 // Shared validation constraints

@@ -5,7 +5,7 @@ import type {
 
 export type ContactDocument = Pick<
   ContactSubmission,
-  "id" | "name" | "email" | "message"
+  "id" | "name" | "email" | "message" | "idempotencyKey"
 > & {
   createdAt: Date;
 };

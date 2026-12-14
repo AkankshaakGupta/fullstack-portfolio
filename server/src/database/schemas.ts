@@ -79,6 +79,12 @@ export const contactValidator: Document = {
       createdAt: {
         bsonType: "date",
       },
+
+      idempotencyKey: {
+        bsonType: "string",
+        minLength: 1,
+        maxLength: 128,
+      },
     },
   },
 };

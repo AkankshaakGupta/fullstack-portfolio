@@ -41,7 +41,10 @@ const validValues: ContactValues = {
 function createTestApp() {
   const save = vi
     .fn<ContactRepository["save"]>()
-    .mockResolvedValue(undefined);
+    .mockImplementation(async (submission) => ({
+      submissionId: submission.id,
+      replayed: false,
+    }));
 
   const contactRepository: ContactRepository = {
     save,
@@ -183,9 +186,89 @@ describe("POST /api/contact — success", () => {
       /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
     );
   });
+
+  it("replays a keyed submission and rejects a different payload", async () => {
+    const testRoot = await mkdtemp(
+      join(tmpdir(), "portfolio-contact-idempotency-"),
+    );
+    const storageDir = join(testRoot, "contact-submissions");
+
+    try {
+      const app = createApp({
+        contactRepository:
+          createFileContactRepository(storageDir),
+      });
+
+      const first = await request(app)
+        .post("/api/contact")
+        .set("Idempotency-Key", "retry-key")
+        .send(validValues)
+        .expect(201);
+      const replay = await request(app)
+        .post("/api/contact")
+        .set("Idempotency-Key", "retry-key")
+        .send({
+          name: `  ${validValues.name}  `,
+          email: `  ${validValues.email}  `,
+          message: `  ${validValues.message}  `,
+        })
+        .expect(200);
+
+      expect(replay.body).toEqual(first.body);
+
+      const conflict = await request(app)
+        .post("/api/contact")
+        .set("Idempotency-Key", "retry-key")
+        .send({
+          ...validValues,
+          message: "A different enquiry message.",
+        })
+        .expect(409);
+
+      expect(conflict.body).toEqual({
+        success: false,
+        code: "IDEMPOTENCY_CONFLICT",
+        message:
+          "This idempotency key was already used for different contact values.",
+      });
+      expect((await readdir(storageDir))).toHaveLength(1);
+    } finally {
+      await rm(testRoot, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("POST /api/contact — validation errors", () => {
+  it("rejects malformed idempotency keys", async () => {
+    const { app, save } = createTestApp();
+
+    const response = await request(app)
+      .post("/api/contact")
+      .set("Idempotency-Key", "key with spaces")
+      .send(validValues)
+      .expect(400);
+
+    expect(response.body).toEqual({
+      success: false,
+      code: "INVALID_IDEMPOTENCY_KEY",
+      message:
+        "Idempotency-Key must contain 1 to 128 URL-safe characters.",
+    });
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("rejects keys longer than 128 characters", async () => {
+    const { app, save } = createTestApp();
+
+    await request(app)
+      .post("/api/contact")
+      .set("Idempotency-Key", "a".repeat(129))
+      .send(validValues)
+      .expect(400);
+
+    expect(save).not.toHaveBeenCalled();
+  });
+
   it("rejects invalid field values", async () => {
     const { app, save } = createTestApp();
 

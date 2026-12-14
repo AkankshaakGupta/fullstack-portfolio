@@ -6,5 +6,7 @@ export type {
   ContactSubmissionSuccess,
   ContactValidationFailure,
   ContactServerFailure,
+  ContactIdempotencyConflict,
+  InvalidContactIdempotencyKey,
   ContactSubmissionResponse,
 } from "@portfolio/contracts";

@@ -16,7 +16,7 @@ export function createCorsPolicy(
 
     methods: ["GET", "HEAD", "POST"],
 
-    allowedHeaders: ["Content-Type"],
+    allowedHeaders: ["Content-Type", "Idempotency-Key"],
     exposedHeaders: [
       "Retry-After",
       "RateLimit",

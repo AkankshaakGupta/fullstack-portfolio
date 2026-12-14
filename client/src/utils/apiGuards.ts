@@ -77,6 +77,8 @@ export function isContactSubmissionResponse(
 
     case "SERVER_ERROR":
     case "RATE_LIMITED":
+    case "IDEMPOTENCY_CONFLICT":
+    case "INVALID_IDEMPOTENCY_KEY":
       return true;
 
     default:

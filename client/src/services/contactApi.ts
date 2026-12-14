@@ -11,7 +11,8 @@ import {
 // Submit a contact enquiry
 export async function submitContact(
   values: ContactSubmissionRequest,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  idempotencyKey?: string,
 ): Promise<ContactSubmissionResponse> {
   const response = await fetch("/api/contact", {
     method: "POST",
@@ -19,6 +20,9 @@ export async function submitContact(
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",
+      ...(idempotencyKey
+        ? { "Idempotency-Key": idempotencyKey }
+        : {}),
     },
 
     body: JSON.stringify(values),
@@ -48,7 +52,7 @@ export async function submitContact(
   }
 
   if (
-    response.status === 201 &&
+    (response.status === 200 || response.status === 201) &&
     data.success === true
   ) {
     return data;

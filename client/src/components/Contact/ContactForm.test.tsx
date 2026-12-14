@@ -273,6 +273,7 @@ describe("ContactForm — successful submission", () => {
     expect(mockSubmitContact).toHaveBeenCalledWith(
       validValues,
       expect.any(AbortSignal),
+      expect.any(String),
     );
 
     expect(
@@ -517,8 +518,38 @@ describe("ContactForm — error recovery", () => {
     ).toBeInTheDocument();
 
     expect(mockSubmitContact).toHaveBeenCalledTimes(2);
+    expect(mockSubmitContact.mock.calls[0]?.[2]).toBe(
+      mockSubmitContact.mock.calls[1]?.[2],
+    );
 
     expect(getFields().name).toHaveValue("");
+  });
+
+  it("rotates the idempotency key when values change after a failure", async () => {
+    const user = userEvent.setup();
+
+    mockSubmitContact
+      .mockResolvedValueOnce({
+        success: false,
+        code: "SERVER_ERROR",
+        message: "Unable to submit your enquiry.",
+      })
+      .mockResolvedValueOnce(successResponse);
+
+    render(<ContactForm />);
+
+    await fillForm(user);
+    await user.click(getSubmitButton());
+    await screen.findByText("Unable to submit your enquiry.");
+
+    await user.clear(getFields().name);
+    await user.type(getFields().name, "Updated Name");
+    await user.click(getSubmitButton());
+    await screen.findByText(successResponse.message);
+
+    expect(mockSubmitContact.mock.calls[0]?.[2]).not.toBe(
+      mockSubmitContact.mock.calls[1]?.[2],
+    );
   });
 
   it("recovers from a rejected network request", async () => {

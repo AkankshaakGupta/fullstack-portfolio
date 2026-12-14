@@ -54,7 +54,10 @@ function createFixture() {
 
   const save = vi
     .fn<ContactRepository["save"]>()
-    .mockResolvedValue(undefined);
+    .mockImplementation(async (submission) => ({
+      submissionId: submission.id,
+      replayed: false,
+    }));
 
   const config = loadAppConfig({
     NODE_ENV: "test",

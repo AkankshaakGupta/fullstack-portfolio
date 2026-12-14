@@ -21,5 +21,8 @@ export function toContactDocument(
     email: submission.email,
     message: submission.message,
     createdAt,
+    ...(submission.idempotencyKey
+      ? { idempotencyKey: submission.idempotencyKey }
+      : {}),
   };
 }
