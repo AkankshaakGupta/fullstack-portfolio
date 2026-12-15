@@ -1,5 +1,4 @@
-
-import styles from './Hero.module.css'
+import styles from "./Hero.module.css";
 
 type HeroProps = {
   name: string;
@@ -17,29 +16,24 @@ export function Hero({
   technologies,
 }: HeroProps) {
   return (
-    <section id = "home" className={styles.hero} aria-labelledby="hero-title">
+    <section id="home" className={styles.hero} aria-labelledby="hero-title">
       <p className={styles.greeting}>{greeting}</p>
 
       <h1 id="hero-title">{name}</h1>
 
       <h2>{role}</h2>
 
-      <p className={styles.description}>
-        {description}
-      </p>
+      <p className={styles.description}>{description}</p>
 
-      <div className={styles.skills}>
+      <ul className={styles.skills} aria-label="Core technologies">
         {technologies.map((technology) => (
-          <span key={technology}>
-            {technology}
-          </span>
+          <li key={technology}>{technology}</li>
         ))}
-      </div>
+      </ul>
 
-<a href="#work" className={styles.cta}>
-  View My Work
-</a>
-
+      <a href="#work" className={styles.cta}>
+        View My Work
+      </a>
     </section>
   );
 }

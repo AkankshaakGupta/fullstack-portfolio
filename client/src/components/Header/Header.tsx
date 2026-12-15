@@ -37,7 +37,12 @@ export function Header() {
       }}
     >
       <nav className="site-nav" aria-label="Main navigation">
-        <a href="#home" className="site-brand" onClick={closeMenu}>
+        <a
+          href="#home"
+          className="site-brand"
+          onClick={closeMenu}
+          aria-label="AG. — Portfolio home"
+        >
           AG.
         </a>
         <div className="header-controls">

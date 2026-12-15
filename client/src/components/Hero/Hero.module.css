@@ -1,4 +1,3 @@
-
 /* =========================
    Hero section
    ========================= */
@@ -59,9 +58,11 @@
   gap: var(--space-3);
 
   margin-top: var(--space-8);
+  list-style: none;
+  padding: 0;
 }
 
-.skills span {
+.skills li {
   padding: 10px var(--space-4);
 
   background: var(--color-primary-light);
@@ -102,9 +103,7 @@
 
 .cta:focus-visible {
   outline:
-    var(--focus-width)
-    solid
-    var(--color-focus-light);
+    var(--focus-width) solid var(--color-focus-light);
 
   outline-offset: var(--focus-offset);
 }

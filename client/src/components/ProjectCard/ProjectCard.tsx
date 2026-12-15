@@ -11,6 +11,7 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
   const [showDetails, setShowDetails] = useState(false);
 
   const detailsId = useId();
+  const titleId = useId();
 
   const location = useLocation();
 
@@ -19,16 +20,16 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
   }
 
   return (
-    <article className="work-card">
-      <h3>{project.title}</h3>
+    <article className="work-card" aria-labelledby={titleId}>
+      <h3 id={titleId}>{project.title}</h3>
 
       <p>{project.description}</p>
 
-      <div className="work-technologies">
+      <ul className="work-technologies" aria-label="Project technologies">
         {project.technologies.map((technology) => (
-          <span key={technology}>{technology}</span>
+          <li key={technology}>{technology}</li>
         ))}
-      </div>
+      </ul>
 
       <div className="work-card-actions">
         <button

@@ -1,45 +1,23 @@
+import { describe, it, expect } from "vitest";
 
-import {
-  describe,
-  it,
-  expect,
-} from "vitest";
+import { screen, within } from "@testing-library/react";
 
-import {
-  screen,
-  within,
-} from "@testing-library/react";
+import { useLocation, Routes, Route } from "react-router";
 
-import {
-  useLocation,
-  Routes,
-  Route,
-} from "react-router";
+import { ProjectCard } from "./ProjectCard";
 
-import {
-  ProjectCard,
-} from "./ProjectCard";
-
-import {
-  renderWithProviders,
-} from "../../test/renderWithProviders";
+import { renderWithProviders } from "../../test/renderWithProviders";
 
 import {
   createAngularProject,
   createReactProject,
 } from "../../test/fixtures/projects";
 
-function renderProjectCard(
-  project = createReactProject(),
-  route = "/",
-) {
+function renderProjectCard(project = createReactProject(), route = "/") {
   return {
     project,
 
-    ...renderWithProviders(
-      <ProjectCard project={project} />,
-      { route },
-    ),
+    ...renderWithProviders(<ProjectCard project={project} />, { route }),
   };
 }
 
@@ -48,9 +26,7 @@ function NavigationProbe() {
 
   return (
     <>
-      <output data-testid="current-path">
-        {location.pathname}
-      </output>
+      <output data-testid="current-path">{location.pathname}</output>
 
       <output data-testid="portfolio-search">
         {location.state?.portfolioSearch ?? ""}
@@ -59,11 +35,9 @@ function NavigationProbe() {
   );
 }
 
-
 describe("ProjectCard — rendering", () => {
   it("renders the project title", () => {
-    const { project } =
-      renderProjectCard();
+    const { project } = renderProjectCard();
 
     expect(
       screen.getByRole("heading", {
@@ -74,82 +48,49 @@ describe("ProjectCard — rendering", () => {
   });
 
   it("renders the project description", () => {
-    const { project } =
-      renderProjectCard();
+    const { project } = renderProjectCard();
 
-    expect(
-      screen.getByText(
-        project.description,
-      ),
-    ).toBeVisible();
+    expect(screen.getByText(project.description)).toBeVisible();
   });
 
   it("renders all project technologies", () => {
-    const { project } =
-      renderProjectCard();
+    const { project } = renderProjectCard();
 
-    for (
-      const technology of
-      project.technologies
-    ) {
-      expect(
-        screen.getByText(
-          technology,
-          { exact: true },
-        ),
-      ).toBeVisible();
+    for (const technology of project.technologies) {
+      expect(screen.getByText(technology, { exact: true })).toBeVisible();
     }
   });
 
   it("renders the project inside an article", () => {
-    const { project } =
-      renderProjectCard();
+    const { project } = renderProjectCard();
 
-    const article =
-      screen.getByRole("article");
+    const article = screen.getByRole("article");
 
     expect(
-      within(article).getByRole(
-        "heading",
-        {
-          name: project.title,
-        },
-      ),
+      within(article).getByRole("heading", {
+        name: project.title,
+      }),
     ).toBeInTheDocument();
   });
 
   it("renders the correct project details link", () => {
-    const { project } =
-      renderProjectCard();
+    const { project } = renderProjectCard();
 
-    const link = screen.getByRole(
-      "link",
-      {
-        name: `Open Project: ${project.title}`,
-      },
-    );
+    const link = screen.getByRole("link", {
+      name: `Open Project: ${project.title}`,
+    });
 
-    expect(link).toHaveAttribute(
-      "href",
-      `/projects/${project.id}`,
-    );
+    expect(link).toHaveAttribute("href", `/projects/${project.id}`);
   });
 });
-
 
 describe("ProjectCard — disclosure interactions", () => {
   it("starts in the collapsed state", () => {
     renderProjectCard();
 
-    const button = screen.getByRole(
-      "button",
-      { name: "View Details" },
-    );
+    const button = screen.getByRole("button", { name: "View Details" });
 
-    expect(button).toHaveAttribute(
-      "aria-expanded",
-      "false",
-    );
+    expect(button).toHaveAttribute("aria-expanded", "false");
 
     expect(
       screen.queryByRole("heading", {
@@ -159,8 +100,7 @@ describe("ProjectCard — disclosure interactions", () => {
   });
 
   it("expands the contributions section", async () => {
-    const { user } =
-      renderProjectCard();
+    const { user } = renderProjectCard();
 
     await user.click(
       screen.getByRole("button", {
@@ -178,15 +118,11 @@ describe("ProjectCard — disclosure interactions", () => {
       screen.getByRole("button", {
         name: "Hide Details",
       }),
-    ).toHaveAttribute(
-      "aria-expanded",
-      "true",
-    );
+    ).toHaveAttribute("aria-expanded", "true");
   });
 
   it("renders all contribution items", async () => {
-    const { user, project } =
-      renderProjectCard();
+    const { user, project } = renderProjectCard();
 
     await user.click(
       screen.getByRole("button", {
@@ -194,32 +130,19 @@ describe("ProjectCard — disclosure interactions", () => {
       }),
     );
 
-    const list =
-      screen.getByRole("list");
+    const list = screen.getByRole("list");
 
-    expect(
-      within(list).getAllByRole(
-        "listitem",
-      ),
-    ).toHaveLength(
+    expect(within(list).getAllByRole("listitem")).toHaveLength(
       project.highlights.length,
     );
 
-    for (
-      const highlight of
-      project.highlights
-    ) {
-      expect(
-        within(list).getByText(
-          highlight,
-        ),
-      ).toBeVisible();
+    for (const highlight of project.highlights) {
+      expect(within(list).getByText(highlight)).toBeVisible();
     }
   });
 
   it("collapses the expanded section", async () => {
-    const { user } =
-      renderProjectCard();
+    const { user } = renderProjectCard();
 
     await user.click(
       screen.getByRole("button", {
@@ -243,15 +166,11 @@ describe("ProjectCard — disclosure interactions", () => {
       screen.getByRole("button", {
         name: "View Details",
       }),
-    ).toHaveAttribute(
-      "aria-expanded",
-      "false",
-    );
+    ).toHaveAttribute("aria-expanded", "false");
   });
 
   it("supports repeated expansion and collapse", async () => {
-    const { user } =
-      renderProjectCard();
+    const { user } = renderProjectCard();
 
     for (let index = 0; index < 3; index++) {
       await user.click(
@@ -264,10 +183,7 @@ describe("ProjectCard — disclosure interactions", () => {
         screen.getByRole("button", {
           name: "Hide Details",
         }),
-      ).toHaveAttribute(
-        "aria-expanded",
-        "true",
-      );
+      ).toHaveAttribute("aria-expanded", "true");
 
       await user.click(
         screen.getByRole("button", {
@@ -279,61 +195,36 @@ describe("ProjectCard — disclosure interactions", () => {
         screen.getByRole("button", {
           name: "View Details",
         }),
-      ).toHaveAttribute(
-        "aria-expanded",
-        "false",
-      );
+      ).toHaveAttribute("aria-expanded", "false");
     }
   });
 });
-
 
 describe("ProjectCard — accessibility", () => {
   it("connects the button to its controlled content", () => {
     renderProjectCard();
 
-    const button = screen.getByRole(
-      "button",
-      { name: "View Details" },
-    );
+    const button = screen.getByRole("button", { name: "View Details" });
 
-    const detailsId =
-      button.getAttribute(
-        "aria-controls",
-      );
+    const detailsId = button.getAttribute("aria-controls");
 
     expect(detailsId).toBeTruthy();
 
-    const details =
-      document.getElementById(
-        detailsId!,
-      );
+    const details = document.getElementById(detailsId!);
 
-    expect(details)
-      .toBeInTheDocument();
+    expect(details).toBeInTheDocument();
 
-    expect(details)
-      .not.toBeVisible();
+    expect(details).not.toBeVisible();
   });
 
   it("reveals the controlled content when expanded", async () => {
-    const { user } =
-      renderProjectCard();
+    const { user } = renderProjectCard();
 
-    const button = screen.getByRole(
-      "button",
-      { name: "View Details" },
-    );
+    const button = screen.getByRole("button", { name: "View Details" });
 
-    const detailsId =
-      button.getAttribute(
-        "aria-controls",
-      );
+    const detailsId = button.getAttribute("aria-controls");
 
-    const details =
-      document.getElementById(
-        detailsId!,
-      );
+    const details = document.getElementById(detailsId!);
 
     await user.click(button);
 
@@ -341,31 +232,23 @@ describe("ProjectCard — accessibility", () => {
   });
 
   it("supports Enter keyboard activation", async () => {
-    const { user } =
-      renderProjectCard();
+    const { user } = renderProjectCard();
 
     await user.tab();
 
-    const button = screen.getByRole(
-      "button",
-      { name: "View Details" },
-    );
+    const button = screen.getByRole("button", { name: "View Details" });
 
     expect(button).toHaveFocus();
 
     await user.keyboard("{Enter}");
 
-    expect(button).toHaveAttribute(
-      "aria-expanded",
-      "true",
-    );
+    expect(button).toHaveAttribute("aria-expanded", "true");
 
     expect(button).toHaveFocus();
   });
 
   it("supports Space keyboard activation", async () => {
-    const { user } =
-      renderProjectCard();
+    const { user } = renderProjectCard();
 
     await user.tab();
 
@@ -375,15 +258,11 @@ describe("ProjectCard — accessibility", () => {
       screen.getByRole("button", {
         name: "Hide Details",
       }),
-    ).toHaveAttribute(
-      "aria-expanded",
-      "true",
-    );
+    ).toHaveAttribute("aria-expanded", "true");
   });
 
   it("provides a logical keyboard tab order", async () => {
-    const { user, project } =
-      renderProjectCard();
+    const { user, project } = renderProjectCard();
 
     await user.tab();
 
@@ -403,62 +282,37 @@ describe("ProjectCard — accessibility", () => {
   });
 });
 
-
 describe("ProjectCard — independent state", () => {
   it("expands only the selected card", async () => {
-    const angularProject =
-      createAngularProject();
+    const angularProject = createAngularProject();
 
-    const reactProject =
-      createReactProject();
+    const reactProject = createReactProject();
 
-    const { user } =
-      renderWithProviders(
-        <>
-          <ProjectCard
-            project={angularProject}
-          />
+    const { user } = renderWithProviders(
+      <>
+        <ProjectCard project={angularProject} />
 
-          <ProjectCard
-            project={reactProject}
-          />
-        </>,
-      );
+        <ProjectCard project={reactProject} />
+      </>,
+    );
 
-    const [angularCard, reactCard] =
-      screen.getAllByRole("article");
+    const [angularCard, reactCard] = screen.getAllByRole("article");
 
     await user.click(
-      within(angularCard).getByRole(
-        "button",
-        { name: "View Details" },
-      ),
+      within(angularCard).getByRole("button", { name: "View Details" }),
     );
 
     expect(
-      within(angularCard).getByRole(
-        "button",
-        { name: "Hide Details" },
-      ),
-    ).toHaveAttribute(
-      "aria-expanded",
-      "true",
-    );
+      within(angularCard).getByRole("button", { name: "Hide Details" }),
+    ).toHaveAttribute("aria-expanded", "true");
 
     expect(
-      within(reactCard).getByRole(
-        "button",
-        { name: "View Details" },
-      ),
-    ).toHaveAttribute(
-      "aria-expanded",
-      "false",
-    );
+      within(reactCard).getByRole("button", { name: "View Details" }),
+    ).toHaveAttribute("aria-expanded", "false");
   });
 
   it("generates unique controlled content IDs", () => {
-    const project =
-      createReactProject();
+    const project = createReactProject();
 
     renderWithProviders(
       <>
@@ -467,51 +321,33 @@ describe("ProjectCard — independent state", () => {
       </>,
     );
 
-    const [first, second] =
-      screen.getAllByRole(
-        "button",
-        { name: "View Details" },
-      );
+    const [first, second] = screen.getAllByRole("button", {
+      name: "View Details",
+    });
 
-    const firstId =
-      first.getAttribute("aria-controls");
+    const firstId = first.getAttribute("aria-controls");
 
-    const secondId =
-      second.getAttribute("aria-controls");
+    const secondId = second.getAttribute("aria-controls");
 
     expect(firstId).toBeTruthy();
 
     expect(secondId).toBeTruthy();
 
-    expect(firstId)
-      .not.toBe(secondId);
+    expect(firstId).not.toBe(secondId);
   });
 });
 
-
 describe("ProjectCard — navigation", () => {
   it("navigates to the selected project route", async () => {
-    const project =
-      createReactProject();
+    const project = createReactProject();
 
-    const { user } =
-      renderWithProviders(
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <ProjectCard
-                project={project}
-              />
-            }
-          />
+    const { user } = renderWithProviders(
+      <Routes>
+        <Route path="/" element={<ProjectCard project={project} />} />
 
-          <Route
-            path="/projects/:id"
-            element={<NavigationProbe />}
-          />
-        </Routes>,
-      );
+        <Route path="/projects/:id" element={<NavigationProbe />} />
+      </Routes>,
+    );
 
     await user.click(
       screen.getByRole("link", {
@@ -519,44 +355,27 @@ describe("ProjectCard — navigation", () => {
       }),
     );
 
-    expect(
-      screen.getByTestId(
-        "current-path",
-      ),
-    ).toHaveTextContent(
+    expect(screen.getByTestId("current-path")).toHaveTextContent(
       `/projects/${project.id}`,
     );
   });
 
   it("preserves search, filter and pagination parameters", async () => {
-    const project =
-      createReactProject();
+    const project = createReactProject();
 
-    const search =
-      "?technology=React&search=configuration&page=2&pageSize=5";
+    const search = "?technology=React&search=configuration&page=2&pageSize=5";
 
-    const { user } =
-      renderWithProviders(
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <ProjectCard
-                project={project}
-              />
-            }
-          />
+    const { user } = renderWithProviders(
+      <Routes>
+        <Route path="/" element={<ProjectCard project={project} />} />
 
-          <Route
-            path="/projects/:id"
-            element={<NavigationProbe />}
-          />
-        </Routes>,
+        <Route path="/projects/:id" element={<NavigationProbe />} />
+      </Routes>,
 
-        {
-          route: `/${search}`,
-        },
-      );
+      {
+        route: `/${search}`,
+      },
+    );
 
     await user.click(
       screen.getByRole("link", {
@@ -564,40 +383,23 @@ describe("ProjectCard — navigation", () => {
       }),
     );
 
-    expect(
-      screen.getByTestId(
-        "portfolio-search",
-      ),
-    ).toHaveTextContent(search);
+    expect(screen.getByTestId("portfolio-search")).toHaveTextContent(search);
   });
 
   it("preserves unrelated URL parameters", async () => {
-    const project =
-      createReactProject();
+    const project = createReactProject();
 
-    const { user } =
-      renderWithProviders(
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <ProjectCard
-                project={project}
-              />
-            }
-          />
+    const { user } = renderWithProviders(
+      <Routes>
+        <Route path="/" element={<ProjectCard project={project} />} />
 
-          <Route
-            path="/projects/:id"
-            element={<NavigationProbe />}
-          />
-        </Routes>,
+        <Route path="/projects/:id" element={<NavigationProbe />} />
+      </Routes>,
 
-        {
-          route:
-            "/?source=portfolio&page=2",
-        },
-      );
+      {
+        route: "/?source=portfolio&page=2",
+      },
+    );
 
     await user.click(
       screen.getByRole("link", {
@@ -605,23 +407,17 @@ describe("ProjectCard — navigation", () => {
       }),
     );
 
-    expect(
-      screen.getByTestId(
-        "portfolio-search",
-      ),
-    ).toHaveTextContent(
+    expect(screen.getByTestId("portfolio-search")).toHaveTextContent(
       "?source=portfolio&page=2",
     );
   });
 });
 
-
 describe("ProjectCard — edge cases", () => {
   it("supports an empty technology collection", () => {
-    const project =
-      createReactProject({
-        technologies: [],
-      });
+    const project = createReactProject({
+      technologies: [],
+    });
 
     renderProjectCard(project);
 
@@ -639,13 +435,11 @@ describe("ProjectCard — edge cases", () => {
   });
 
   it("supports an empty contributions collection", async () => {
-    const project =
-      createReactProject({
-        highlights: [],
-      });
+    const project = createReactProject({
+      highlights: [],
+    });
 
-    const { user } =
-      renderProjectCard(project);
+    const { user } = renderProjectCard(project);
 
     await user.click(
       screen.getByRole("button", {
@@ -659,30 +453,21 @@ describe("ProjectCard — edge cases", () => {
       }),
     ).toBeVisible();
 
-    expect(
-      screen.queryAllByRole("listitem"),
-    ).toHaveLength(0);
+    expect(screen.queryAllByRole("listitem")).toHaveLength(0);
   });
 
   it("renders updated project information", () => {
-    const project =
-      createReactProject();
+    const project = createReactProject();
 
-    const { rerender } =
-      renderProjectCard(project);
+    const { rerender } = renderProjectCard(project);
 
     const updatedProject = {
       ...project,
       title: "Updated Project",
-      description:
-        "Updated project description.",
+      description: "Updated project description.",
     };
 
-    rerender(
-      <ProjectCard
-        project={updatedProject}
-      />,
-    );
+    rerender(<ProjectCard project={updatedProject} />);
 
     expect(
       screen.getByRole("heading", {
@@ -690,16 +475,28 @@ describe("ProjectCard — edge cases", () => {
       }),
     ).toBeVisible();
 
-    expect(
-      screen.getByText(
-        updatedProject.description,
-      ),
-    ).toBeVisible();
+    expect(screen.getByText(updatedProject.description)).toBeVisible();
 
     expect(
       screen.queryByRole("heading", {
         name: project.title,
       }),
     ).not.toBeInTheDocument();
+
+    const article = screen.getByRole("article", {
+      name: project.title,
+    });
+
+    expect(article).toBeInTheDocument();
+
+    const technologies = within(article).getByRole("list", {
+      name: "Project technologies",
+    });
+
+    expect(
+      within(technologies)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual(project.technologies);
   });
 });
