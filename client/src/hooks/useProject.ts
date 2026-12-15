@@ -15,6 +15,7 @@ type ProjectState =
       status: 'error';
       message: string;
       canRetry: boolean;
+      statusCode?: number;
     };
 
 export function useProject(id: string) {
@@ -60,8 +61,11 @@ export function useProject(id: string) {
           'Unable to load project. Please try again later.';
 
         let canRetry = true;
+        let statusCode: number | undefined;
 
         if (error instanceof ProjectApiError) {
+          statusCode = error.status;
+
           if (error.status === 404) {
             message =
               'The requested project does not exist.';
@@ -83,6 +87,7 @@ export function useProject(id: string) {
           status: 'error',
           message,
           canRetry,
+          statusCode,
         });
       }
     }

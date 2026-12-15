@@ -73,6 +73,18 @@ export function StatusMessage(
               ? 'status'
               : undefined
         }
+        aria-live={
+          status === 'error'
+            ? 'assertive'
+            : status === 'loading'
+              ? 'polite'
+              : undefined
+        }
+        aria-atomic={
+          status === 'error' || status === 'loading'
+            ? true
+            : undefined
+        }
       >
         <p className={styles.message}>
           {message}

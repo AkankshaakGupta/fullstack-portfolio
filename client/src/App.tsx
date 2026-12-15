@@ -5,6 +5,7 @@ import { FeaturedWork } from "./components/FeaturedWork/FeaturedWork";
 import { About, type Strength } from "./components/About/About";
 import { Skills, type SkillGroup } from "./components/Skills/Skills";
 import { Contact } from "./components/Contact/Contact";
+import { RouteMetadata } from "./components/RouteMetadata/RouteMetadata";
 import "./App.css";
 
 const technologies = [
@@ -64,12 +65,20 @@ const strengths: Strength[] = [
 ];
 
 function App() {
-
-
   return (
     <>
+      <RouteMetadata
+        title="Akanksha Gupta | Frontend Engineer"
+        description="Akanksha Gupta is a frontend engineer with 3.5+ years of fintech experience, building scalable web applications with React, Angular, and TypeScript."
+      />
       <div className="app">
-        <a href="#main-content" className="skip-link">
+        <a
+          href="#main-content"
+          className="skip-link"
+          onClick={() =>
+            document.getElementById("main-content")?.focus()
+          }
+        >
           Skip to main content
         </a>
         <Header />

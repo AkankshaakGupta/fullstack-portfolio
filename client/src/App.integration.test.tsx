@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
-import { screen, act, within } from "@testing-library/react";
+import { screen, act, waitFor, within } from "@testing-library/react";
 
 import { AppRoutes } from "./AppRoutes";
 
@@ -43,6 +43,55 @@ function renderApplication(route = "/") {
 }
 
 describe("Application — homepage", () => {
+  it("sets homepage title, description, social tags, and canonical URL", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([])));
+
+    renderApplication();
+
+    await screen.findByText("No matching projects found.");
+
+    await waitFor(() => {
+      expect(document.title).toBe("Akanksha Gupta | Frontend Engineer");
+    });
+
+    expect(
+      document.head.querySelector('meta[name="description"]'),
+    ).toHaveAttribute(
+      "content",
+      "Akanksha Gupta is a frontend engineer with 3.5+ years of fintech experience, building scalable web applications with React, Angular, and TypeScript.",
+    );
+    expect(
+      document.head.querySelector('meta[property="og:title"]'),
+    ).toHaveAttribute("content", document.title);
+    expect(
+      document.head.querySelector('meta[name="twitter:card"]'),
+    ).toHaveAttribute("content", "summary");
+    expect(
+      document.head.querySelector('meta[name="robots"]'),
+    ).toHaveAttribute("content", "index, follow");
+    expect(
+      document.head.querySelector('link[rel="canonical"]'),
+    ).toHaveAttribute("href", `${window.location.origin}/`);
+  });
+
+  it("supports skipping navigation directly to focused main content", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([])));
+
+    const { user } = renderApplication();
+    const skipLink = screen.getByRole("link", {
+      name: "Skip to main content",
+    });
+
+    await user.tab();
+
+    expect(skipLink).toHaveFocus();
+
+    await user.keyboard("{Enter}");
+
+    expect(window.location.hash).toBe("#main-content");
+    expect(screen.getByRole("main")).toHaveFocus();
+  });
+
   it("displays loading followed by the project list", async () => {
     const projects = createProjectFixtures();
 
@@ -162,6 +211,29 @@ describe("Application — project details", () => {
       }),
     ).toBeInTheDocument();
 
+    await waitFor(() => {
+      expect(document.title).toBe(`${project.title} | Akanksha Gupta`);
+    });
+
+    expect(
+      document.head.querySelector('meta[name="description"]'),
+    ).toHaveAttribute("content", project.description);
+    expect(
+      document.head.querySelector('meta[property="og:type"]'),
+    ).toHaveAttribute("content", "article");
+    expect(
+      document.head.querySelector('meta[property="og:url"]'),
+    ).toHaveAttribute(
+      "content",
+      `${window.location.origin}/projects/${project.id}`,
+    );
+    expect(
+      document.head.querySelector('link[rel="canonical"]'),
+    ).toHaveAttribute(
+      "href",
+      `${window.location.origin}/projects/${project.id}`,
+    );
+
     expect(screen.getByText(project.description)).toBeInTheDocument();
 
     for (const technology of project.technologies) {
@@ -218,6 +290,18 @@ describe("Application — project detail failures", () => {
         }),
       ).toBeInTheDocument();
 
+      await waitFor(() => {
+        expect(document.title).toBe(
+          status === 404
+            ? "Project Not Found | Akanksha Gupta"
+            : "Invalid Project ID | Akanksha Gupta",
+        );
+      });
+
+      expect(
+        document.head.querySelector('meta[name="robots"]'),
+      ).toHaveAttribute("content", "noindex, nofollow");
+
       expect(screen.getByRole("alert")).toHaveTextContent(message);
 
       expect(
@@ -248,6 +332,9 @@ describe("Application — project detail failures", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Unable to load project. Please try again later.",
     );
+    expect(
+      document.head.querySelector('meta[name="robots"]'),
+    ).toHaveAttribute("content", "noindex, nofollow");
 
     await user.click(
       screen.getByRole("button", {
@@ -262,6 +349,9 @@ describe("Application — project detail failures", () => {
       }),
     ).toBeInTheDocument();
 
+    expect(
+      document.head.querySelector('meta[name="robots"]'),
+    ).toHaveAttribute("content", "index, follow");
     expect(fetchMock).toHaveBeenCalledTimes(2);
 
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
@@ -450,7 +540,9 @@ describe("Application — navigation workflow", () => {
         name: project.title,
       }),
     ).toBeInTheDocument();
-
+    await waitFor(() => {
+      expect(document.title).toBe(`${project.title} | Akanksha Gupta`);
+    });
     expect(screen.getByRole("main")).toHaveFocus();
 
     const backLink = screen.getByRole("link", {
@@ -469,6 +561,15 @@ describe("Application — navigation workflow", () => {
         name: `Open Project: ${project.title}`,
       }),
     ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(document.title).toBe("Akanksha Gupta | Frontend Engineer");
+    });
+    expect(
+      document.head.querySelector('link[rel="canonical"]'),
+    ).toHaveAttribute("href", `${window.location.origin}/`);
+    expect(
+      document.head.querySelector('meta[name="robots"]'),
+    ).toHaveAttribute("content", "index, follow");
 
     expect(
       screen.getByRole("button", {
@@ -512,6 +613,14 @@ describe("Application — unknown routes", () => {
     expect(
       screen.getByText("The requested page does not exist."),
     ).toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(document.title).toBe("Page Not Found | Akanksha Gupta");
+    });
+
+    expect(
+      document.head.querySelector('meta[name="robots"]'),
+    ).toHaveAttribute("content", "noindex, nofollow");
 
     expect(fetchMock).not.toHaveBeenCalled();
 

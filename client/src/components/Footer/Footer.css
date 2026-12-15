@@ -57,7 +57,7 @@
 }
 
 .footer-bottom p {
-  color: var(--color-border-strong);
+  color: var(--color-nav-muted);
   font-size: 14px;
   margin: 0;
 }

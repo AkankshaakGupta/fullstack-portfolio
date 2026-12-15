@@ -20,7 +20,7 @@
 }
 
 .back-link:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--color-focus-light);
   outline-offset: 4px;
 }
 

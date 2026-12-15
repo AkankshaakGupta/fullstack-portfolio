@@ -168,8 +168,18 @@ describe("ContactForm — client validation", () => {
     expect(screen.getByText("Email is required.")).toBeInTheDocument();
 
     expect(screen.getByText("Message is required.")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveAttribute(
+      "aria-live",
+      "assertive",
+    );
+    expect(screen.getByRole("alert")).toHaveAttribute("aria-atomic", "true");
 
     expect(getFields().name).toHaveFocus();
+    expect(getFields().name).toHaveAccessibleDescription("Name is required.");
+    expect(getFields().email).toHaveAccessibleDescription("Email is required.");
+    expect(getFields().message).toHaveAccessibleDescription(
+      /Message is required\./,
+    );
 
     expect(mockSubmitContact).not.toHaveBeenCalled();
   });
@@ -638,6 +648,11 @@ describe("ContactForm — request cancellation", () => {
     expect(
       screen.getByRole("status"),
     ).toHaveTextContent("Submitting your enquiry...");
+    expect(screen.getByRole("status")).toHaveAttribute(
+      "aria-live",
+      "polite",
+    );
+    expect(screen.getByRole("status")).toHaveAttribute("aria-atomic", "true");
 
     await act(async () => {
       pending.resolve(successResponse);

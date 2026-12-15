@@ -3,7 +3,7 @@
   border: 1px solid var(--color-primary);
   border-radius: 6px;
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
   cursor: pointer;
 }
 
@@ -12,7 +12,7 @@
 }
 
 .learning-card button:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--color-focus-light);
   outline-offset: 2px;
 }
 

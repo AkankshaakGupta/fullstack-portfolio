@@ -26,6 +26,18 @@ export function Header() {
     setIsMenuOpen(false);
   }
 
+  function navigateToSection(href: string) {
+    closeMenu();
+
+    const target = document.getElementById(href.slice(1));
+
+    if (target) {
+      target.focus();
+    } else {
+      menuButtonRef.current?.focus();
+    }
+  }
+
   return (
     <header
       className="site-header"
@@ -40,7 +52,7 @@ export function Header() {
         <a
           href="#home"
           className="site-brand"
-          onClick={closeMenu}
+          onClick={() => navigateToSection("#home")}
           aria-label="AG. — Portfolio home"
         >
           AG.
@@ -88,7 +100,11 @@ export function Header() {
           className={isMenuOpen ? "nav-links is-open" : "nav-links"}
         >
           {navigationLinks.map((link) => (
-            <a key={link.href} href={link.href} onClick={closeMenu}>
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => navigateToSection(link.href)}
+            >
               {link.label}
             </a>
           ))}

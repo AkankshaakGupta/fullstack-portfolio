@@ -17,6 +17,7 @@ function SkillsComponent({ groups }: SkillsProps) {
       id="skills"
       className="skills-section"
       aria-labelledby="skills-heading"
+      tabIndex={-1}
     >
       <p className="skills-label">TECHNICAL EXPERTISE</p>
 

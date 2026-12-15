@@ -319,7 +319,11 @@ async function handleSubmit(
         </p>
       </div>
 
-      <div role="alert">
+      <div
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
         {submitAttempts > 0 && !isValid && (
           <p className={styles.formError}>
             Please correct the highlighted fields.
@@ -354,7 +358,11 @@ async function handleSubmit(
       </div>
 
      
-<div role="status">
+<div
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+>
   {submission.status === "submitting" && (
     <p className={styles.feedback}>
       Submitting your enquiry...

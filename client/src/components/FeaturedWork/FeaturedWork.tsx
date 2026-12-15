@@ -193,6 +193,7 @@ export function FeaturedWork() {
       id="work"
       className="featured-work"
       aria-labelledby="work-heading"
+      tabIndex={-1}
     >
       <h2 id="work-heading">
         Featured Work
@@ -275,6 +276,8 @@ export function FeaturedWork() {
           <p
             className="work-count"
             role="status"
+            aria-live="polite"
+            aria-atomic="true"
           >
             Showing {state.data.items.length}
             {" of "}

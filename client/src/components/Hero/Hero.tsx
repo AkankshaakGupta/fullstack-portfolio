@@ -16,7 +16,12 @@ export function Hero({
   technologies,
 }: HeroProps) {
   return (
-    <section id="home" className={styles.hero} aria-labelledby="hero-title">
+    <section
+      id="home"
+      className={styles.hero}
+      aria-labelledby="hero-title"
+      tabIndex={-1}
+    >
       <p className={styles.greeting}>{greeting}</p>
 
       <h1 id="hero-title">{name}</h1>

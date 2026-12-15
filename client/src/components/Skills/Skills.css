@@ -41,7 +41,7 @@
 }
 
 .skill-group {
-  background: var(--color-white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--page-gutter);
@@ -65,7 +65,7 @@
 .skill-list li {
   padding: 9px 14px;
   border-radius: 20px;
-  background: #eff6ff;
+  background: var(--color-primary-subtle);
   color: var(--color-primary-hover);
   font-size: 14px;
   font-weight: 500;

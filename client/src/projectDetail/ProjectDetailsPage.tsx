@@ -2,6 +2,7 @@
 import { lazy, Suspense } from "react";
 
 import { StatusMessage } from "../components/ui/StatusMessage/StatusMessage";
+import { RouteMetadata } from "../components/RouteMetadata/RouteMetadata";
 
 import {
   LazyModuleLoadError,
@@ -24,26 +25,32 @@ const LazyProjectDetailsContent = lazy(
 
 export function ProjectDetailsPage() {
   return (
-    <main
-      id="main-content"
-      tabIndex={-1}
-      className="project-details-page"
-    >
-      <Suspense
-        fallback={
-          <section>
-            <h1>Project Details</h1>
-
-            <StatusMessage
-              status="loading"
-              message="Loading project page..."
-              description="Preparing project details."
-            />
-          </section>
-        }
+    <>
+      <RouteMetadata
+        title="Project Details | Akanksha Gupta"
+        description="Explore featured frontend engineering projects by Akanksha Gupta."
+      />
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="project-details-page"
       >
-        <LazyProjectDetailsContent />
-      </Suspense>
-    </main>
+        <Suspense
+          fallback={
+            <section>
+              <h1>Project Details</h1>
+
+              <StatusMessage
+                status="loading"
+                message="Loading project page..."
+                description="Preparing project details."
+              />
+            </section>
+          }
+        >
+          <LazyProjectDetailsContent />
+        </Suspense>
+      </main>
+    </>
   );
 }

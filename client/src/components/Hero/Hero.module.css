@@ -85,7 +85,7 @@
   padding: 14px var(--space-6);
 
   background-color: var(--color-primary);
-  color: var(--color-white);
+  color: var(--color-on-primary);
 
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);

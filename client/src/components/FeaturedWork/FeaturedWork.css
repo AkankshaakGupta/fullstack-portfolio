@@ -35,7 +35,7 @@
 
 
 .work-card {
-  background: var(--color-white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--page-gutter);
@@ -88,11 +88,11 @@
 }
 
 .work-details-toggle:hover {
-  background-color: #eff6ff;
+  background-color: var(--color-primary-subtle);
 }
 
 .work-details-toggle:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--color-focus-light);
   outline-offset: 3px;
 }
 
@@ -131,8 +131,8 @@
   padding: 10px 20px;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  background-color: var(--color-white);
-  color: #334155;
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -140,17 +140,17 @@
 }
 
 .filter-button:hover {
-  background-color: #eff6ff;
+  background-color: var(--color-primary-subtle);
 }
 
 .filter-button.active {
   background-color: var(--color-primary);
-  color: var(--color-white);
+  color: var(--color-on-primary);
   border-color: var(--color-primary);
 }
 
 .filter-button:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--color-focus-light);
   outline-offset: 3px;
 }
 
@@ -168,7 +168,7 @@
 .work-search label {
   display: block;
   margin-bottom: 10px;
-  color: #334155;
+  color: var(--color-text-secondary);
   font-weight: 600;
 }
 
@@ -190,7 +190,7 @@
 }
 
 .search-controls input:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--color-focus-light);
   outline-offset: 2px;
 }
 
@@ -198,23 +198,28 @@
   padding: 10px 16px;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  background: white;
-  color: #334155;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
   cursor: pointer;
 }
 
 .search-controls button:hover {
-  background: #eff6ff;
+  background: var(--color-primary-subtle);
 }
 
 .search-controls button:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--color-focus-light);
   outline-offset: 2px;
 }
 
 @media (max-width: 480px) {
   .search-controls {
     flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-controls > * {
+    width: 100%;
   }
 }
 
@@ -237,7 +242,7 @@
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-md);
   background-color: var(--color-primary);
-  color: var(--color-white);
+  color: var(--color-on-primary);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -248,7 +253,7 @@
 }
 
 .project-page-link:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--color-focus-light);
   outline-offset: 3px;
 }
 
@@ -284,19 +289,20 @@
 
 .work-page-size select {
   padding: 8px 12px;
+  min-height: 44px;
 
   border: 1px solid var(--color-border-strong);
 
   border-radius: var(--radius-md);
 
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   color: var(--color-text);
 
   font: inherit;
 }
 
 .work-page-size select:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--color-focus-light);
   outline-offset: 2px;
 }
 

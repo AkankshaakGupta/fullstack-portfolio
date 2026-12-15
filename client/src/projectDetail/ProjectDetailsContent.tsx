@@ -2,6 +2,7 @@ import { Link, useParams, useLocation } from "react-router";
 
 import { useProject } from "../hooks/useProject";
 import { StatusMessage } from "../components/ui/StatusMessage/StatusMessage";
+import { RouteMetadata } from "../components/RouteMetadata/RouteMetadata";
 
 type ProjectDetailsProps = {
   id: string;
@@ -24,9 +25,33 @@ function getPortfolioSearch(state: unknown): string {
 
 function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
   const { state, retry } = useProject(id);
+  const metadata =
+    state.status === "success"
+      ? {
+          title: `${state.project.title} | Akanksha Gupta`,
+          description: state.project.description,
+          type: "article" as const,
+        }
+      : state.status === "error"
+        ? {
+            title:
+              state.statusCode === 404
+                ? "Project Not Found | Akanksha Gupta"
+                : state.statusCode === 400
+                  ? "Invalid Project ID | Akanksha Gupta"
+                  : "Unable to Load Project | Akanksha Gupta",
+            description: state.message,
+            robots: "noindex, nofollow",
+          }
+        : {
+            title: "Project Details | Akanksha Gupta",
+            description:
+              "Explore featured frontend engineering projects by Akanksha Gupta.",
+          };
 
   return (
     <>
+      <RouteMetadata {...metadata} />
       <Link
         to={{
           pathname: "/",
@@ -104,6 +129,11 @@ export function ProjectDetailsContent() {
   if (!id) {
     return (
       <>
+        <RouteMetadata
+          title="Invalid Project | Akanksha Gupta"
+          description="The requested project ID is invalid."
+          robots="noindex, nofollow"
+        />
         <h1>Invalid project ID</h1>
 
         <Link

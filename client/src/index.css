@@ -14,7 +14,6 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
 
   font-family: var(--font-family-base);
   font-size: var(--font-size-base);
@@ -91,8 +90,15 @@ a {
 /* Respect reduced-motion preferences */
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
   html {
-    scroll-behavior: auto;
+    scroll-behavior: auto !important;
   }
 }
 

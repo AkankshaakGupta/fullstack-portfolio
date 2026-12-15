@@ -23,9 +23,12 @@ describe("StatusMessage", () => {
         message="Loading projects..."
       />
     );
-expect(
-  screen.getByRole("status")
-).toHaveTextContent("Loading projects...");
+    expect(screen.getByRole("status"))
+      .toHaveTextContent("Loading projects...");
+    expect(screen.getByRole("status"))
+      .toHaveAttribute("aria-live", "polite");
+    expect(screen.getByRole("status"))
+      .toHaveAttribute("aria-atomic", "true");
   });
 
   it("renders an empty state", () => {
@@ -48,9 +51,12 @@ expect(
         message="Unable to load projects"
       />
     );
-expect(
-  screen.getByRole("alert")
-).toHaveTextContent("Unable to load projects");
+    expect(screen.getByRole("alert"))
+      .toHaveTextContent("Unable to load projects");
+    expect(screen.getByRole("alert"))
+      .toHaveAttribute("aria-live", "assertive");
+    expect(screen.getByRole("alert"))
+      .toHaveAttribute("aria-atomic", "true");
   });
 
   it("renders an optional description", () => {

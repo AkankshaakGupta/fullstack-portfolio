@@ -13,6 +13,7 @@ export function Contact({ heading, description, linkedinUrl }: ContactProps) {
       id="contact"
       className="contact-section"
       aria-labelledby="contact-heading"
+      tabIndex={-1}
     >
       <div className="contact-container">
         <p className="contact-label">LET'S CONNECT</p>

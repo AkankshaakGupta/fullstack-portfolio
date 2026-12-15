@@ -281,11 +281,20 @@ describe("FeaturedWork — filter interactions", () => {
         )
       ).toBeInTheDocument();
 
-      expect(
-        screen.getByText(
-          "Showing 0 of 0 matching projects"
-        )
-      ).toBeInTheDocument();
+      const resultCount = screen.getByText(
+        "Showing 0 of 0 matching projects",
+      );
+
+      expect(resultCount).toHaveAttribute("role", "status");
+
+      expect(resultCount).toHaveAttribute(
+        "aria-live",
+        "polite",
+      );
+      expect(resultCount).toHaveAttribute(
+        "aria-atomic",
+        "true",
+      );
 
       expect(
         getSearchParams().get("search")

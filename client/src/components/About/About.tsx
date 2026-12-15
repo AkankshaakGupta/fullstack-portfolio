@@ -21,6 +21,7 @@ export function About({
       id="about"
       className="about-section"
       aria-labelledby="about-heading"
+      tabIndex={-1}
     >
       <p className="about-label">ABOUT ME</p>
 

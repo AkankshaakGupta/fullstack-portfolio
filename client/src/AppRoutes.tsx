@@ -7,6 +7,7 @@ import { ProjectDetailsPage } from "./projectDetail/ProjectDetailsPage";
 import { RouteFocus } from "./components/RouteFocus/RouteFocus";
 
 import { RouteErrorBoundary } from "./components/ui/RouteErrorBoundary/RouteErrorBoundary";
+import { RouteMetadata } from "./components/RouteMetadata/RouteMetadata";
 
 export function AppRoutes() {
   return (
@@ -21,19 +22,26 @@ export function AppRoutes() {
           <Route
             path="*"
             element={
-              <main
-                id="main-content"
-                tabIndex={-1}
-                className="project-details-page"
-              >
-                <h1>Page Not Found</h1>
+              <>
+                <RouteMetadata
+                  title="Page Not Found | Akanksha Gupta"
+                  description="The requested page does not exist."
+                  robots="noindex, nofollow"
+                />
+                <main
+                  id="main-content"
+                  tabIndex={-1}
+                  className="project-details-page"
+                >
+                  <h1>Page Not Found</h1>
 
-                <p>The requested page does not exist.</p>
+                  <p>The requested page does not exist.</p>
 
-                <Link to="/" className="back-link">
-                  Back to portfolio
-                </Link>
-              </main>
+                  <Link to="/" className="back-link">
+                    Back to portfolio
+                  </Link>
+                </main>
+              </>
             }
           />
         </Routes>
