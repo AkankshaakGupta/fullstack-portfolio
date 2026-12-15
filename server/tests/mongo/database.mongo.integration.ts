@@ -373,6 +373,49 @@ describe("MongoDB contact API", () => {
     });
   });
 
+  it("persists only one submission for concurrent HTTP retries", async () => {
+    const app = createTestApp();
+    const contactCollection = getContactCollection(db);
+    const key = "concurrent-http-retry";
+    const values = {
+      name: "Alex Example",
+      email: "alex@example.com",
+      message: "This is a fictional concurrent enquiry.",
+    };
+
+    const responses = await Promise.all(
+      Array.from({ length: 2 }, () =>
+        request(app)
+          .post("/api/contact")
+          .set("Idempotency-Key", key)
+          .send(values),
+      ),
+    );
+
+    expect(
+      responses
+        .map((response) => response.status)
+        .sort((a, b) => a - b),
+    ).toEqual([200, 201]);
+
+    expect(responses[0]?.body.success).toBe(true);
+    expect(responses[1]?.body.success).toBe(true);
+    expect(responses[0]?.body.submissionId).toBe(
+      responses[1]?.body.submissionId,
+    );
+
+    const persisted = await contactCollection
+      .find({ idempotencyKey: key })
+      .toArray();
+
+    expect(persisted).toHaveLength(1);
+    expect(persisted[0]).toMatchObject({
+      ...values,
+      id: responses[0]?.body.submissionId,
+      idempotencyKey: key,
+    });
+  });
+
   it("does not persist invalid contact requests", async () => {
     const response = await request(createTestApp())
       .post("/api/contact")
