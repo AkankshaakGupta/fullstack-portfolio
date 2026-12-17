@@ -36,7 +36,7 @@ a production banking or payment-processing application.
 | Day 19 | Deployment and manual production verification reported complete |
 | Day 20 Steps 1–8 | Preparation and revision milestones reported complete |
 | Day 20 Step 9 | Mock interview deferred; preparation document remains available |
-| Day 20 Step 10 | Handover documentation prepared; local sync and owner review pending |
+| Day 20 Step 10 | Complete; owner confirmed review and synchronization of the handover |
 
 ### Day 20 reference map
 
@@ -281,10 +281,12 @@ during this closeout.
 - [x] Source and relevant test artifacts inspected.
 - [x] Recorded verification distinguished from missing current measurements.
 - [x] Deferred interview explicitly recorded without marking it passed.
-- [ ] Local repository synchronized to the handover commit.
-- [ ] Owner reviews handover and confirms Step 10 complete.
+- [x] Local repository synchronized to the handover commit (owner-confirmed).
+- [x] Owner reviewed handover and confirmed Step 10 complete.
 
-The application development roadmap can be closed independently of the
+The project owner confirmed Step 10 complete on 17 December 2026, including
+review and local synchronization of handover commit
+`a2a91b2866bb050cbd81fe4c1d57acf4930be77d`. The application development roadmap is closed independently of the
 remaining interview exercise. Resume the mock interview later from the
 candidate's saved progress using [the guide](mock-interview.md).
 
