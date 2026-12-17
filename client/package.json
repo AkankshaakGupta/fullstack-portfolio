@@ -29,7 +29,6 @@
   "name": "client",
   "private": true,
   "scripts": {
-    "build": "tsc -b && vite build && node scripts/generate-indexing-assets.mjs",
     "build:analyze": "npm run build -- --manifest && node scripts/analyze-build.mjs",
     "check": "npm run lint && npm run test && npm run build",
     "check:performance": "npm run test:performance && npm run build -- --manifest && node scripts/analyze-build.mjs --check",
@@ -37,7 +36,6 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:seo-indexing": "node --test scripts/generate-indexing-assets.test.mjs",
     "test:coverage": "vitest run --coverage",
     "test:performance": "node --test scripts/bundle-budgets.test.mjs",
     "test:watch": "vitest"

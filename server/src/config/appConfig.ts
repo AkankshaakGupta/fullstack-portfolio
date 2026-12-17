@@ -10,6 +10,7 @@ export type AppConfig = Readonly<{
   contactStorageDir: string;
   corsAllowedOrigins: readonly string[];
   rateLimits: RateLimitConfig;
+  trustProxyHops: number;
 }>;
 
 export function loadAppConfig(env: NodeJS.ProcessEnv): AppConfig {
@@ -31,10 +32,19 @@ export function loadAppConfig(env: NodeJS.ProcessEnv): AppConfig {
     throw new Error("PORT must be between 1 and 65535.");
   }
 
+  const rawTrustProxyHops = env.TRUST_PROXY_HOPS ?? "0";
+
+  if (!/^[0-5]$/.test(rawTrustProxyHops)) {
+    throw new Error("TRUST_PROXY_HOPS must be an integer between 0 and 5.");
+  }
+
+  const trustProxyHops = Number(rawTrustProxyHops);
+
   return {
     mode,
     port,
-    host: "127.0.0.1",
+    host: mode === "production" ? "0.0.0.0" : "127.0.0.1",
+    trustProxyHops,
     jsonBodyLimit: "16kb",
     contactStorageDir: resolve(process.cwd(), "data", "contact-submissions"),
     corsAllowedOrigins: parseAllowedOrigins(env.CORS_ALLOWED_ORIGINS, mode),

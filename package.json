@@ -8,6 +8,7 @@
     "db:seed": "npm --prefix server run db:seed",
     "db:start": ".\\tools\\mongodb\\bin\\mongod.exe --dbpath .\\.local\\mongodb\\data --bind_ip 127.0.0.1 --port 27018",
     "db:shell": ".\\tools\\mongosh\\bin\\mongosh.exe mongodb://127.0.0.1:27018",
+    "db:init:production": "npm run build:shared && npm --prefix server run db:init:production",
     "dev": "npm run dev --prefix client",
     "check:all": "npm run check --prefix client && npm run check --prefix server",
     "coverage:all": "npm run test:coverage --prefix client && npm run test:coverage --prefix server",

@@ -203,3 +203,27 @@ describe("API rate limiting", () => {
     ).toBe(allowedOrigin);
   });
 });
+
+
+describe("Reverse proxy configuration", () => {
+  it("disables proxy trust by default", () => {
+    const app = createApp({
+      config: loadAppConfig({
+        NODE_ENV: "test",
+      }),
+    });
+
+    expect(app.get("trust proxy")).toBe(false);
+  });
+
+  it("applies an explicit proxy configuration", () => {
+    const app = createApp({
+      config: loadAppConfig({
+        NODE_ENV: "test",
+        TRUST_PROXY_HOPS: "1",
+      }),
+    });
+
+    expect(app.get("trust proxy")).toBe(1);
+  });
+});

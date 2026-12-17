@@ -43,6 +43,12 @@ export function createApp(options: CreateAppOptions = {}): Express {
 
   // 1. Create application instance
   const config = options.config ?? loadAppConfig({});
+  app.set(
+  "trust proxy",
+  config.trustProxyHops === 0
+    ? false
+    : config.trustProxyHops
+);
 
   app.disable("x-powered-by");
   app.use(createSecurityHeaders(config.mode));
