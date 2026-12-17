@@ -457,40 +457,101 @@ The performance quality gate returns a nonzero exit code when a configured budge
 Detailed implementation decisions, benchmark results and limitations are documented in [docs/performance.md](docs/performance.md).
 
 
-## Current Limitations & Future Improvements
+## Current Limitations and Future Improvements
 
-The portfolio currently provides a full-stack development application with modular React components, an Express REST API, MongoDB persistence, shared TypeScript contracts, automated regression tests and performance verification.
-
-The following areas remain under development:
-
-### API and Data Management
-
-- Project pagination and scalable server-side filtering.
-- Contact submission idempotency.
-- Explicit cache invalidation for future mutable project workflows.
-- Application-level concurrent request deduplication where justified.
+- Free-tier backend cold-start latency.
+- Free-tier hosting and database resource limits.
+- Automated real-browser end-to-end testing.
+- Production load and stress testing.
+- Production monitoring and alerting.
+- Real-user Core Web Vitals monitoring.
+- Distributed rate limiting for multi-instance
+  deployments.
+- Cross-platform local MongoDB setup.
 - Optional migration of legacy JSON contact data.
 
-### Database and Environment
+The application is deployed as a full-stack
+professional portfolio with verified production
+functionality.
 
-- Authenticated MongoDB access and least-privilege database permissions.
-- Cross-platform local development scripts.
-- Reproducible clean-install and environment setup verification.
-- Protected production database and application configuration.
+The deployment verification does not represent
+a comprehensive security audit or high-traffic
+production capacity assessment.
 
-### Testing and Performance
 
-- Automated real-browser end-to-end testing.
-- Reproducible before-and-after performance benchmarks.
-- Real-user Core Web Vitals monitoring.
-- Production load testing and comprehensive security assessment.
 
-### Deployment and Operations
+## Live Application
 
-- Automated CI/CD quality gates.
-- Production HTTPS and frontend document security headers.
-- Deployment-specific asset caching and compression.
-- Production logging, monitoring and alerting.
-- Distributed rate limiting where required.
+**Production Portfolio:**
 
-The application is intended for development and portfolio demonstration. Production readiness requires additional infrastructure, security and operational verification.
+[View Live Portfolio](https://akanksha-gupta-portfolio-1.onrender.com/)
+
+The application is deployed using Render for
+frontend and backend hosting, with MongoDB Atlas
+providing persistent database storage.
+
+The backend uses a free hosting tier and may
+require additional startup time after inactivity.
+
+
+
+## Production Architecture
+
+```mermaid
+flowchart LR
+    U[Browser] --> F[React Frontend - Render]
+    F --> B[Express API - Render]
+    B --> D[MongoDB Atlas]
+    S[Shared TypeScript Contracts] -.-> F
+    S -.-> B
+```
+
+### Deployment Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Backend | Node.js, Express, TypeScript |
+| Database | MongoDB Atlas |
+| Frontend hosting | Render Static Site |
+| Backend hosting | Render Web Service |
+| API contracts | Shared TypeScript package |
+| Version control | Git and GitHub |
+
+
+
+## Quality Assurance
+
+The application includes frontend unit and
+integration tests, backend unit and integration
+tests, MongoDB integration tests and security
+regression tests.
+
+### Run Quality Checks
+
+From the repository root:
+
+```bash
+npm run check:all
+npm run check:release
+npm run coverage:all
+npm run test:security
+npm run test:mongo
+npm --prefix client run check:performance
+```
+
+MongoDB must be running locally for the database
+integration tests.
+
+### Production Verification
+
+- Production API integration: 9 checks passed.
+- Security, HTTPS and SEO: 12 checks passed.
+- End-to-end production verification: 12 checks passed.
+
+Detailed deployment information is available in
+[Deployment Documentation](docs/deployment.md).
+
+Performance implementation and benchmarks are
+available in
+[Performance Documentation](docs/performance.md).
