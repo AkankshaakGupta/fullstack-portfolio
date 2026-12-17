@@ -33,6 +33,7 @@
     "check": "npm run lint && npm run test && npm run build",
     "check:performance": "npm run test:performance && npm run build -- --manifest && node scripts/analyze-build.mjs --check",
     "dev": "vite",
+    "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
