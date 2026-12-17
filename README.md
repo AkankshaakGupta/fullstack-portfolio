@@ -8,6 +8,22 @@ architecture, asynchronous resource management,
 accessible user interactions, REST API integration,
 database persistence and automated testing.
 
+## Release and project documentation
+
+- **Live portfolio:** [View application](https://akanksha-gupta-portfolio-1.onrender.com/)
+- **Final handover:** [Day 20 closeout, setup and maintenance](docs/final-handover.md)
+- **Architecture:** [Full-stack walkthrough](docs/architecture.md)
+- **API:** [Project REST API](docs/project-api.md)
+- **Deployment:** [Render and MongoDB Atlas](docs/deployment.md)
+- **Verification:** [Project summary](docs/project-summary.md), [quality guide](docs/quality-interview-guide.md)
+- **Interview preparation:** [Demo](docs/project-demo.md), [resume positioning](docs/resume-positioning.md), [mock interview](docs/mock-interview.md)
+
+The application was deployed and 33 manual production verification checks
+were reported passed on Day 19. Historical test counts and coverage are
+not final release measurements. Automated real-browser E2E testing,
+comprehensive load testing and independent security assessment remain
+future improvements.
+
 ## Core Features
 
 - Responsive portfolio interface.
@@ -37,10 +53,6 @@ Architecture:
 Shared API contracts, service and repository
 layers, reusable components and custom hooks.
 
-# React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
 ## Development Environment
 
 - Node.js: v26.14.0
@@ -50,76 +62,6 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
 Node.js and npm are installed globally.
 No portable Node.js activation is required.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
-
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
 
 ## Testing & Quality Assurance
 
@@ -153,7 +95,7 @@ HTML and JSON summary reports are generated inside each application's `coverage/
 
 ### Test Isolation
 
-External API behavior is simulated through controlled mocks. Backend persistence tests use isolated temporary directories, ensuring automated tests do not modify normal application storage.
+Ordinary tests simulate external API behavior through controlled mocks and use isolated persistence fixtures. Separate real MongoDB integration tests use uniquely named local test databases with guarded cleanup.
 
 The application factory supports dependency injection, allowing backend integration tests to exercise successful and failed persistence scenarios without modifying production business logic.
 
@@ -185,11 +127,11 @@ Manual memoization and concurrent rendering techniques are applied only where ap
 ### Known Limitations and Future Improvements
 
 - Expand application-level integration testing for project discovery, navigation and theme persistence.
-- Add automated Suspense and Error Boundary tests.
+- Extend existing route Error Boundary and loading-state regression tests where gaps remain.
 - Improve frontend statement, branch, function and line coverage.
 - Introduce browser-based end-to-end testing.
 - Record reproducible performance benchmarks.
-- Complete production security and deployment-readiness assessments.
+- Extend production security assessment and repeat deployment-readiness checks when making changes.
 
 ## Advanced TypeScript & Application Architecture
 
@@ -261,12 +203,12 @@ The project uses TypeScript, ESLint, Vitest, React Testing Library and Supertest
 
 ### Known Limitations and Future Improvements
 
-- Complete deferred application integration and Error Boundary tests.
+- Expand existing application integration and Error Boundary test coverage.
 - Expand browser-based end-to-end testing.
-- Replace development-oriented JSON persistence with a production-appropriate database.
-- Implement production security controls and request rate limiting.
+- Assess optional migration of legacy JSON contact records; production uses MongoDB Atlas.
+- Extend existing production security controls and evaluate distributed rate limiting if hosting scales beyond one instance.
 - Establish reproducible performance benchmarks.
-- Verify clean-install and deployment workflows.
+- Repeat clean-install and deployment verification for future releases.
 - Introduce automated CI/CD quality gates.
 
 ## Backend & Database Architecture
@@ -393,7 +335,7 @@ Generate ordinary coverage reports:
 - Local development database without authentication.
 - Windows-specific database startup scripts.
 - Existing JSON contact data is not migrated automatically.
-- Production database deployment and security are pending.
+- Production uses MongoDB Atlas; comprehensive security assessment remains separate from recorded manual checks.
 
 Use fictional contact data during local development.
 
@@ -424,7 +366,7 @@ The application follows a measurement-driven approach to performance optimizatio
 - Private cache freshness period of 60 seconds.
 - ETag-based conditional requests and HTTP 304 responses.
 - Non-cacheable project error responses.
-- Client-side filtering without additional project-list requests.
+- Server-side filtering and pagination with 300 ms debounced search; obsolete requests are cancelled.
 
 ### Production Bundle Analysis
 
