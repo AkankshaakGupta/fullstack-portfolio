@@ -257,8 +257,7 @@ async function handleSubmit(
       </p>
 
       <p className={styles.instructions}>
-        All fields are required. This is a local development demo. Use fictional
-        information for testing.
+        All fields are required.
       </p>
 
       <Input
