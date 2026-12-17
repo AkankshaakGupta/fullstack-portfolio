@@ -959,3 +959,33 @@ database schema, index, persistence, and idempotency behavior separately.
 ### Git
 
 Consolidated backend commit: `1369167` (`test: complete backend reliability coverage`).
+
+## Day 19 — Deployment closeout
+
+The project owner reported completing Steps 1–10 and committing the
+deployment documentation. Render frontend/backend hosting and MongoDB
+Atlas persistence are recorded in [Deployment](deployment.md). The
+[project summary](project-summary.md) records 33/33 reported manual
+production checks (9 API, 12 security/HTTPS/SEO, 12 end-to-end).
+
+## Day 20 — Final project handover
+
+Date: 17 December 2026
+
+Source audited before the final documentation updates:
+`f7b14a38235dfd8a4c936a1c325affb0421b6ac1` on master.
+
+- Steps 1–8: reported complete by the project owner.
+- Step 9: mock technical interview deferred at the owner's request;
+  the [interview guide](mock-interview.md) is available for later practice.
+- Step 10: [final project handover](final-handover.md) prepared;
+  local synchronization and owner confirmation remain pending.
+
+Final release evidence is summarized in the handover. Historical quality
+runs are not presented as current release measurements. No new tests,
+live production verification, source-code changes, or database updates
+were performed during this documentation closeout.
+
+The deployed portfolio development scope is complete as reported by the
+owner. The independent mock interview remains unfinished; it has not
+been marked complete.
