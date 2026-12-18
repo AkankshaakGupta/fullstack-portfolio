@@ -139,7 +139,7 @@
 
   /* Responsive grid */
   --grid-gap: var(--space-6);
-  --project-card-min-width: 280px;
+  --project-card-min-width: 420px;
   --skill-card-min-width: 240px;
 
   /* Fluid typography */

@@ -27,23 +27,6 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
 
       <p>{project.description}</p>
 
-      {(project.problem || project.role) && (
-        <dl className="work-story">
-          {project.problem && (
-            <div>
-              <dt>Problem</dt>
-              <dd>{project.problem}</dd>
-            </div>
-          )}
-          {project.role && (
-            <div>
-              <dt>My role</dt>
-              <dd>{project.role}</dd>
-            </div>
-          )}
-        </dl>
-      )}
-
       <ProjectMetrics metrics={project.metrics} className="work-metrics" />
 
       <ul className="work-technologies" aria-label="Project technologies">
@@ -88,6 +71,23 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
       </div>
 
       <div id={detailsId} className="work-details" hidden={!showDetails}>
+        {(project.problem || project.role) && (
+          <dl className="work-story">
+            {project.problem && (
+              <div>
+                <dt>Problem</dt>
+                <dd>{project.problem}</dd>
+              </div>
+            )}
+            {project.role && (
+              <div>
+                <dt>My role</dt>
+                <dd>{project.role}</dd>
+              </div>
+            )}
+          </dl>
+        )}
+
         <h4 id={contributionsId}>Key Contributions</h4>
 
         <ul aria-labelledby={contributionsId}>
