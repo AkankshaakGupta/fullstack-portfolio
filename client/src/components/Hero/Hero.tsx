@@ -1,20 +1,44 @@
+import { useState } from "react";
 import styles from "./Hero.module.css";
 
 type HeroProps = {
   name: string;
   role: string;
-  greeting: string;
-  description: string;
-  technologies: string[];
+  headline: string;
+  summary: string;
+  lookingFor?: string;
+  resumeUrl?: string;
+  email?: string;
+  githubUrl: string;
+  linkedinUrl: string;
 };
 
 export function Hero({
   name,
   role,
-  greeting,
-  description,
-  technologies,
+  headline,
+  summary,
+  lookingFor,
+  resumeUrl,
+  email,
+  githubUrl,
+  linkedinUrl,
 }: HeroProps) {
+  const [copied, setCopied] = useState(false);
+
+  async function copyEmail() {
+    if (!email) {
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  }
+
   return (
     <section
       id="home"
@@ -22,23 +46,69 @@ export function Hero({
       aria-labelledby="hero-title"
       tabIndex={-1}
     >
-      <p className={styles.greeting}>{greeting}</p>
+      <div className={styles.inner}>
+        <p className={styles.greeting}>
+          {name} · {role}
+        </p>
 
-      <h1 id="hero-title">{name}</h1>
+        <h1 id="hero-title">{headline}</h1>
 
-      <h2>{role}</h2>
+        <p className={styles.description}>{summary}</p>
 
-      <p className={styles.description}>{description}</p>
+        {lookingFor && (
+          <div className={styles.lookingFor}>
+            <p className={styles.lookingForLabel}>Looking for</p>
+            <p>{lookingFor}</p>
+          </div>
+        )}
 
-      <ul className={styles.skills} aria-label="Core technologies">
-        {technologies.map((technology) => (
-          <li key={technology}>{technology}</li>
-        ))}
-      </ul>
+        <div className={styles.actions}>
+          <a href="#work" className={styles.cta}>
+            See my work
+          </a>
 
-      <a href="#work" className={styles.cta}>
-        View My Work
-      </a>
+          {resumeUrl && (
+            <a
+              href={resumeUrl}
+              className={styles.secondary}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download résumé (PDF)
+            </a>
+          )}
+
+          {email && (
+            <button
+              type="button"
+              className={styles.secondary}
+              onClick={copyEmail}
+            >
+              <span aria-live="polite">
+                {copied ? "Email copied" : "Copy email"}
+              </span>
+            </button>
+          )}
+
+          <a
+            href={githubUrl}
+            className={styles.textLink}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            href={linkedinUrl}
+            className={styles.textLink}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

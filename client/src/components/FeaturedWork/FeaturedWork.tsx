@@ -195,13 +195,12 @@ export function FeaturedWork() {
       aria-labelledby="work-heading"
       tabIndex={-1}
     >
-      <h2 id="work-heading">
-        Featured Work
-      </h2>
+      <p className="work-eyebrow">Case studies</p>
+
+      <h2 id="work-heading">Problems solved, with results</h2>
 
       <p className="work-intro">
-        Selected engineering projects
-        and contributions.
+        What was broken, what I built and what changed.
       </p>
 
       {/* Technology filters */}

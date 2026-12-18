@@ -14,6 +14,8 @@ export function toProject(
     description: document.description,
     technologies: [...document.technologies],
     highlights: [...document.highlights],
+    ...(document.problem && { problem: document.problem }),
+    ...(document.role && { role: document.role }),
     ...(document.metrics && {
       metrics: document.metrics.map((metric) => ({ ...metric })),
     }),

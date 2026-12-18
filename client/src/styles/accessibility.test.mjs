@@ -55,7 +55,7 @@ const componentStyles = [
     "color-on-primary",
   ],
   [
-    source("src/components/About/About.css"),
+    source("src/components/Experience/Experience.css"),
     ".strength-card",
     "background",
     "color-surface",

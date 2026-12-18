@@ -3,115 +3,150 @@
    ========================= */
 
 .hero {
-  max-width: var(--container-width);
-  margin: clamp(32px, 5vw, 70px) auto;
+  margin: 0 calc(-1 * var(--page-gutter));
+  padding: clamp(40px, 6vw, 72px) var(--page-gutter) clamp(32px, 5vw, 56px);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
   overflow-wrap: anywhere;
 }
 
-/* Hero greeting */
+.hero:focus {
+  outline: none;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: var(--navigation-width);
+  margin: 0 auto;
+}
 
 .greeting {
+  margin: 0;
   color: var(--color-primary);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
 }
 
-/* Main heading */
-
 .hero h1 {
-  font-size: var(--font-size-hero);
-  line-height: var(--line-height-tight);
-  font-weight: var(--font-weight-bold);
-
-  margin: var(--space-4) 0;
-
+  max-width: 20ch;
+  margin: 0;
   color: var(--color-heading);
+  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
-
-/* Secondary heading */
-
-.hero h2 {
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  line-height: var(--line-height-tight);
-  font-weight: var(--font-weight-semibold);
-
-  color: var(--color-text-secondary);
-}
-
-/* Hero description */
 
 .description {
-  max-width: 65ch;
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  line-height: var(--line-height-relaxed);
-
+  max-width: 62ch;
+  margin: 0;
   color: var(--color-text);
+  font-size: var(--font-size-md);
+  line-height: 1.7;
 }
 
-/* =========================
-   Technology labels
-   ========================= */
+.lookingFor {
+  max-width: 62ch;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-subtle);
+}
 
-.skills {
+.lookingFor p {
+  margin: 0;
+  color: var(--color-heading);
+  font-weight: var(--font-weight-medium);
+}
+
+.lookingFor .lookingForLabel {
+  margin-bottom: var(--space-1);
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-3);
-
-  margin-top: var(--space-8);
-  list-style: none;
-  padding: 0;
+  margin-top: var(--space-1);
 }
 
-.skills li {
-  padding: 10px var(--space-4);
-
-  background: var(--color-primary-light);
-  color: var(--color-primary-hover);
-
-  border-radius: var(--radius-full);
-
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-}
-
-/* =========================
-   Call to action
-   ========================= */
-
-.cta {
+.cta,
+.secondary {
   display: inline-block;
-
-  margin-top: var(--space-8);
-  padding: 14px var(--space-6);
-
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-
+  padding: 13px var(--space-6);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  font: inherit;
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
 
-  border-radius: var(--radius-md);
-
-  transition:
-    background-color var(--transition-fast);
+.cta {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .cta:hover {
   background-color: var(--color-primary-hover);
 }
 
-.cta:focus-visible {
-  outline:
-    var(--focus-width) solid var(--color-focus-light);
+.secondary {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+}
 
+.secondary:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-hover);
+}
+
+.textLink {
+  padding: 13px var(--space-2);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.textLink:hover {
+  color: var(--color-primary);
+}
+
+.cta:focus-visible,
+.secondary:focus-visible,
+.textLink:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus-light);
   outline-offset: var(--focus-offset);
+}
+
+:global(:root[data-theme="dark"]) .cta:focus-visible,
+:global(:root[data-theme="dark"]) .secondary:focus-visible,
+:global(:root[data-theme="dark"]) .textLink:focus-visible {
+  outline-color: var(--color-focus-dark);
+}
+
+@media (max-width: 600px) {
+  .hero {
+    margin: 0 calc(-1 * var(--page-gutter-mobile));
+    padding-inline: var(--page-gutter-mobile);
+  }
 }
 
 /* Reduced-motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-  .cta {
+  .cta,
+  .secondary {
     transition: none;
   }
 }

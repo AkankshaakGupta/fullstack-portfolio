@@ -11,6 +11,8 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     title: "Multiple Partial Capture",
     description:
       "Built payment capture workflows with frontend validation and REST API integration while preserving existing payment flows.",
+    problem: "Merchants could only capture a payment once, in full.",
+    role: "Built the capture UI, validation and API integration, rolled out behind feature flags.",
     technologies: [
       "Angular",
       "TypeScript",
@@ -28,6 +30,8 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     title: "Runtime Configuration Manager",
     description:
       "Developed configuration management UI and runtime configuration loading features for enterprise applications.",
+    problem: "Each environment needed its own configuration, loaded at runtime.",
+    role: "Built the configuration UI and runtime loading with retry and fallback handling.",
     technologies: [
       "React",
       "TypeScript",
@@ -44,6 +48,8 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     title: "Transaction List Optimization",
     description:
       "Improved transaction browsing through search, date-based filtering, and pagination.",
+    problem: "Large transaction lists were hard to search and browse.",
+    role: "Added search, date filters, pagination and clear loading, empty and error states.",
     technologies: [
       "Angular",
       "TypeScript",

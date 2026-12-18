@@ -43,6 +43,14 @@ export const projectValidator: Document = {
         },
       },
 
+      problem: {
+        bsonType: "string",
+      },
+
+      role: {
+        bsonType: "string",
+      },
+
       metrics: {
         bsonType: "array",
         items: {

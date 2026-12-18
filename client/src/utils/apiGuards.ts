@@ -33,6 +33,8 @@ export function isProject(value: unknown): value is Project {
     typeof value.description === "string" &&
     isStringArray(value.technologies) &&
     isStringArray(value.highlights) &&
+    (value.problem === undefined || typeof value.problem === "string") &&
+    (value.role === undefined || typeof value.role === "string") &&
     (value.metrics === undefined ||
       (Array.isArray(value.metrics) &&
         value.metrics.every(

@@ -3,47 +3,47 @@
      Brand colors
      ========================= */
 
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-light: #dbeafe;
-  --color-primary-subtle: #eff6ff;
-  --color-accent: #93c5fd;
+  --color-primary: #3e6a8a;
+  --color-primary-hover: #2e5370;
+  --color-primary-light: #e2eaf0;
+  --color-primary-subtle: #e9eef1;
+  --color-accent: #8fb3cf;
 
   /* =========================
      Navigation colors
      ========================= */
 
-  --color-navy: #14243d;
-  --color-navy-hover: #253b56;
-  --color-nav-text: #e2e8f0;
-  --color-nav-muted: #cbd5e1;
-  --color-nav-border: #334155;
+  --color-navy: #2b3440;
+  --color-navy-hover: #36414f;
+  --color-nav-text: #e3e6ea;
+  --color-nav-muted: #c2c8d0;
+  --color-nav-border: #46505d;
 
   /* =========================
      Neutral colors
      ========================= */
 
-  --color-heading: #0f172a;
-  --color-text: #475569;
-  --color-text-secondary: #334155;
-  --color-muted: #64748b;
+  --color-heading: #2b2f36;
+  --color-text: #3d434c;
+  --color-text-secondary: #3d434c;
+  --color-muted: #5a6170;
 
   --color-white: #ffffff;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f5f9;
-  --color-surface-subtle: #f8fafc;
+  --color-surface: #fbfaf7;
+  --color-surface-muted: #ece9e2;
+  --color-surface-subtle: #f6f4ef;
 
-  --color-border: #e2e8f0;
-  --color-border-strong: #cbd5e1;
+  --color-border: #e3dfd6;
+  --color-border-strong: #cfcac0;
 
   /* =========================
      Feedback colors
      ========================= */
 
-  --color-success: #15803d;
-  --color-error: #b91c1c;
-  --color-warning: #9a3412;
-  --color-focus: #93c5fd;
+  --color-success: #3f6b4e;
+  --color-error: #a33b32;
+  --color-warning: #8a4b1c;
+  --color-focus: #8fb3cf;
 
   /* =========================
      Typography
@@ -160,36 +160,36 @@
 
   /* Primary colors */
 
-  --color-primary: #60a5fa;
-  --color-primary-hover: #93c5fd;
-  --color-primary-light: #172e4b;
-  --color-primary-subtle: #16263b;
+  --color-primary: #8fb3cf;
+  --color-primary-hover: #afcbe0;
+  --color-primary-light: #243039;
+  --color-primary-subtle: #222b33;
 
-  --color-on-primary: #0f172a;
+  --color-on-primary: #16202a;
 
   /* Neutral colors */
 
-  --color-heading: #f1f5f9;
-  --color-text: #cbd5e1;
-  --color-text-secondary: #cbd5e1;
-  --color-muted: #94a3b8;
+  --color-heading: #e3e6ea;
+  --color-text: #c4c8cf;
+  --color-text-secondary: #c4c8cf;
+  --color-muted: #a0a7b2;
 
   /* Background surfaces */
 
-  --color-surface: #0f172a;
-  --color-surface-muted: #1e293b;
-  --color-surface-subtle: #111c30;
+  --color-surface: #22262c;
+  --color-surface-muted: #2a2f36;
+  --color-surface-subtle: #1b1e23;
 
   /* Borders */
 
-  --color-border: #334155;
-  --color-border-strong: #64748b;
+  --color-border: #343a42;
+  --color-border-strong: #5a626d;
 
   /* Feedback */
 
-  --color-error: #fca5a5;
-  --color-success: #86efac;
-  --color-warning: #fcd34d;
+  --color-error: #e8a39b;
+  --color-success: #9cc3a6;
+  --color-warning: #e3be85;
 
   /* Shadows */
 

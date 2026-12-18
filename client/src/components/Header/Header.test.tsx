@@ -36,7 +36,8 @@ function renderHeader() {
             <section id="home" tabIndex={-1} />
             <section id="skills" tabIndex={-1} />
             <section id="work" tabIndex={-1} />
-            <section id="about" tabIndex={-1} />
+            <section id="proof" tabIndex={-1} />
+            <section id="experience" tabIndex={-1} />
             <section id="contact" tabIndex={-1} />
           </main>
         </>
@@ -99,7 +100,7 @@ describe("Header — navigation accessibility", () => {
 
     expect(
       screen.getByRole("link", {
-        name: /^Home$/,
+        name: /^Case studies$/,
       }),
     ).toHaveFocus();
 
@@ -120,7 +121,7 @@ describe("Header — navigation accessibility", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "true");
 
     const workLink = screen.getByRole("link", {
-      name: /^Work$/,
+      name: /^Case studies$/,
     });
 
     expect(workLink).toHaveAttribute("href", "#work");
@@ -140,17 +141,17 @@ describe("Header — navigation accessibility", () => {
     await user.keyboard("{Enter}");
     await user.tab();
 
-    const homeLink = screen.getByRole("link", {
-      name: /^Home$/,
+    const firstLink = screen.getByRole("link", {
+      name: /^Case studies$/,
     });
 
-    expect(homeLink).toHaveFocus();
+    expect(firstLink).toHaveFocus();
 
     await user.keyboard("{Enter}");
 
-    expect(window.location.hash).toBe("#home");
+    expect(window.location.hash).toBe("#work");
     expect(toggle).toHaveAttribute("aria-expanded", "false");
-    expect(document.getElementById("home")).toHaveFocus();
+    expect(document.getElementById("work")).toHaveFocus();
   });
 
   it("moves focus to the selected section when keyboard navigation closes the menu", async () => {
@@ -163,14 +164,14 @@ describe("Header — navigation accessibility", () => {
     await user.tab();
     await user.tab();
 
-    const workLink = screen.getByRole("link", { name: /^Work$/ });
-    expect(workLink).toHaveFocus();
+    const experienceLink = screen.getByRole("link", { name: /^Experience$/ });
+    expect(experienceLink).toHaveFocus();
 
     await user.keyboard("{Enter}");
 
-    expect(window.location.hash).toBe("#work");
+    expect(window.location.hash).toBe("#experience");
     expect(toggle).toHaveAttribute("aria-expanded", "false");
-    expect(document.getElementById("work")).toHaveFocus();
+    expect(document.getElementById("experience")).toHaveFocus();
   });
 
   describe("Header — theme preference", () => {

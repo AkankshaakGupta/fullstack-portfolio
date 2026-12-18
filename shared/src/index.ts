@@ -13,6 +13,8 @@ export type Project = {
   description: string;
   technologies: string[];
   highlights: string[];
+  problem?: string;
+  role?: string;
   metrics?: ProjectMetric[];
   repositoryUrl?: string;
   liveUrl?: string;

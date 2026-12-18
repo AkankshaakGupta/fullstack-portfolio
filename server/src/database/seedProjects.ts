@@ -64,6 +64,8 @@ export async function seedProjects(
       description: project.description,
       technologies: [...project.technologies],
       highlights: [...project.highlights],
+      ...(project.problem && { problem: project.problem }),
+      ...(project.role && { role: project.role }),
       ...(project.metrics && {
         metrics: project.metrics.map((metric) => ({ ...metric })),
       }),

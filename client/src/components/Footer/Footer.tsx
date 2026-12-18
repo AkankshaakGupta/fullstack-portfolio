@@ -18,17 +18,17 @@ export function Footer({ name, role }: FooterProps) {
           </div>
 
           <nav aria-label="Footer navigation">
-            <a href="#home">Home</a>
+            <a href="#work">Case studies</a>
+            <a href="#proof">How I build</a>
+            <a href="#experience">Experience</a>
             <a href="#skills">Skills</a>
-            <a href="#work">Work</a>
-            <a href="#about">About</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
 
         <div className="footer-bottom">
           <p>
-            © {currentYear} {name}. Built with React & TypeScript.
+            © {currentYear} {name}. Built with React, TypeScript, Express and MongoDB.
           </p>
         </div>
       </div>

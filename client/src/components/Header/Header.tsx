@@ -4,11 +4,11 @@ import { useTheme, isThemePreference } from "../context/themeContext";
 import "./Header.css";
 
 const navigationLinks = [
-  { label: "Home", href: "#home" },
+  { label: "Case studies", href: "#work" },
+  { label: "How I build", href: "#proof" },
+  { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "#contact", isCallToAction: true },
 ];
 
 export function Header() {
@@ -103,6 +103,7 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
+              className={link.isCallToAction ? "nav-cta" : undefined}
               onClick={() => navigateToSection(link.href)}
             >
               {link.label}

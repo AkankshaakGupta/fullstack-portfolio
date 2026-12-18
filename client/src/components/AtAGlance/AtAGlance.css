@@ -1,0 +1,37 @@
+.at-a-glance {
+  max-width: var(--navigation-width);
+  margin: var(--space-10) auto 0;
+}
+
+.at-a-glance dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-border);
+}
+
+.at-a-glance dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 22px;
+  background: var(--color-surface);
+}
+
+.at-a-glance dd {
+  order: -1;
+  margin: 0;
+  color: var(--color-heading);
+  font-size: 34px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+}
+
+.at-a-glance dt {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
