@@ -504,3 +504,28 @@ describe("ProjectCard — edge cases", () => {
     ).toEqual(project.technologies);
   });
 });
+
+describe("ProjectCard — results and links", () => {
+  it("shows metrics and a source code link when provided", () => {
+    renderProjectCard({
+      ...createReactProject(),
+      metrics: [{ value: "40%", label: "faster page loads" }],
+      repositoryUrl: "https://github.com/example/repo",
+    });
+
+    expect(screen.getByText("40%").tagName).toBe("DD");
+    expect(screen.getByText("faster page loads").tagName).toBe("DT");
+    expect(
+      screen.getByRole("link", { name: /source code for .* on github/i }),
+    ).toHaveAttribute("href", "https://github.com/example/repo");
+  });
+
+  it("omits metrics and the source link when absent", () => {
+    renderProjectCard();
+
+    expect(document.querySelector("dl")).toBeNull();
+    expect(
+      screen.queryByRole("link", { name: /source code/i }),
+    ).not.toBeInTheDocument();
+  });
+});

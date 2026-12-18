@@ -64,6 +64,11 @@ export async function seedProjects(
       description: project.description,
       technologies: [...project.technologies],
       highlights: [...project.highlights],
+      ...(project.metrics && {
+        metrics: project.metrics.map((metric) => ({ ...metric })),
+      }),
+      ...(project.repositoryUrl && { repositoryUrl: project.repositoryUrl }),
+      ...(project.liveUrl && { liveUrl: project.liveUrl }),
     };
 
     const result = await collection.updateOne(

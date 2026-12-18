@@ -1,442 +1,27 @@
 # Akanksha Gupta — Developer Portfolio
 
-A full-stack developer portfolio built using React,
-TypeScript, Express and MongoDB.
+A full-stack developer portfolio built with React, TypeScript, Express and MongoDB.
 
-The application demonstrates reusable frontend
-architecture, asynchronous resource management,
-accessible user interactions, REST API integration,
-database persistence and automated testing.
+- **Live site:** [akanksha-gupta-portfolio-1.onrender.com](https://akanksha-gupta-portfolio-1.onrender.com/)
+- **Docs:** [Architecture](docs/architecture.md) · [Project API](docs/project-api.md) · [Deployment](docs/deployment.md) · [Performance](docs/performance.md) · [Security](docs/security.md) · [Handover](docs/final-handover.md)
 
-## Release and project documentation
+## Highlights
 
-- **Live portfolio:** [View application](https://akanksha-gupta-portfolio-1.onrender.com/)
-- **Final handover:** [Day 20 closeout, setup and maintenance](docs/final-handover.md)
-- **Architecture:** [Full-stack walkthrough](docs/architecture.md)
-- **API:** [Project REST API](docs/project-api.md)
-- **Deployment:** [Render and MongoDB Atlas](docs/deployment.md)
-- **Verification:** [Project summary](docs/project-summary.md)
+- 760+ automated frontend and backend tests, run in GitHub Actions on every push.
+- 33 manual production verification checks passed after deployment.
+- Initial JavaScript held under a 100 KiB gzip budget, enforced in CI.
+- Project data ships with the client, so projects render instantly while the free-tier API cold-starts.
 
-The application was deployed and 33 manual production verification checks
-were reported passed on Day 19. Historical test counts and coverage are
-not final release measurements. Automated real-browser E2E testing,
-comprehensive load testing and independent security assessment remain
-future improvements.
+## Features
 
-## Core Features
-
-- Responsive portfolio interface.
-- Searchable and filterable project collection.
-- URL-based filter state.
-- Dynamic project details.
-- Contact form with server-side validation.
-- MongoDB persistence.
-- Light, dark and system theme preferences.
-- Request cancellation and retry handling.
-- Route-level rendering error recovery.
+- Searchable, filterable and paginated project collection with URL-based filter state.
+- Project detail pages with results and source links.
+- Contact form with client and server validation, persisted to MongoDB.
+- Light, dark and system themes.
+- Request cancellation, retry handling and route-level error recovery.
 - Accessible navigation and form feedback.
 
-## Technology Stack
-
-Frontend:
-React, TypeScript, Vite, React Router and CSS.
-
-Backend:
-Node.js, Express, TypeScript and MongoDB.
-
-Testing:
-Vitest, React Testing Library, user-event,
-jest-dom and Supertest.
-
-Architecture:
-Shared API contracts, service and repository
-layers, reusable components and custom hooks.
-
-## Development Environment
-
-- Node.js: v26.14.0
-- npm: 11.21.3
-- MongoDB: Project-local Community Server
-- MongoDB Shell: Project-local mongosh
-
-Node.js and npm are installed globally.
-No portable Node.js activation is required.
-
-## Testing & Quality Assurance
-
-The portfolio includes automated frontend and backend tests using Vitest, React Testing Library, jsdom and Supertest.
-
-### Testing Strategy
-
-- Unit testing for validation utilities, reducers and backend business logic.
-- Component testing for reusable UI components and accessibility attributes.
-- Frontend integration testing for contact form workflows, API services and custom hooks.
-- Backend integration testing for REST API contracts, middleware and error handling.
-- Filesystem integration testing using isolated temporary directories.
-- Regression testing for asynchronous operations, request cancellation, retry mechanisms and concurrent persistence.
-
-### Running Tests
-
-Run the following commands independently from the `client` or `server` directory:
-
-```bash
-npm test
-npm run test:watch
-npm run test:coverage
-npm run check
-```
-
-### Code Coverage
-
-Coverage is collected using the Vitest V8 provider and includes statement, branch, function and line coverage.
-
-HTML and JSON summary reports are generated inside each application's `coverage/` directory.
-
-### Test Isolation
-
-Ordinary tests simulate external API behavior through controlled mocks and use isolated persistence fixtures. Separate real MongoDB integration tests use uniquely named local test databases with guarded cleanup.
-
-The application factory supports dependency injection, allowing backend integration tests to exercise successful and failed persistence scenarios without modifying production business logic.
-
-### Current Limitations
-
-Automated browser-based end-to-end testing, production load testing and production security assessment remain separate areas for improvement.
-
-## React Performance & Architecture
-
-The application follows a measurement-driven approach to React performance optimization, prioritizing correctness, maintainability and user experience.
-
-### Architecture and Optimization
-
-- Localized state ownership to limit unnecessary rendering.
-- Pure, reusable project filtering logic with independently testable inputs and outputs.
-- Evaluation of component memoization, derived-value caching and stable callback references.
-- Context provider performance review and CSS-variable-based theming.
-- Route-level code splitting using React.lazy and dynamic imports.
-- Scoped Suspense loading boundaries.
-- Route-level error recovery for component rendering and lazy-loading failures.
-- Independent API loading, validation and error-handling mechanisms.
-
-### Performance Evaluation
-
-React DevTools Profiler and Vite production build reports are used to evaluate rendering behavior and JavaScript bundle composition.
-
-Manual memoization and concurrent rendering techniques are applied only where appropriate for the application's requirements.
-
-### Known Limitations and Future Improvements
-
-- Expand application-level integration testing for project discovery, navigation and theme persistence.
-- Extend existing route Error Boundary and loading-state regression tests where gaps remain.
-- Improve frontend statement, branch, function and line coverage.
-- Introduce browser-based end-to-end testing.
-- Record reproducible performance benchmarks.
-- Extend production security assessment and repeat deployment-readiness checks when making changes.
-
-## Advanced TypeScript & Application Architecture
-
-The application uses a modular full-stack TypeScript architecture with clear separation between presentation, state management, API communication, business logic and persistence.
-
-### Shared API Contracts
-
-A framework-independent local package, `@portfolio/contracts`, provides shared project models, contact request and response DTOs, structured response types and validation constraints.
-
-Both the React frontend and Express backend consume these contracts while maintaining independent runtime validation.
-
-### Type Safety
-
-- Strict TypeScript compiler configuration and type-safety auditing.
-- Generic utilities and strongly typed component contracts.
-- Utility and mapped types for reusable data models.
-- Discriminated unions for asynchronous and form submission states.
-- Exhaustive reducer action handling.
-- Runtime type guards for untrusted API responses.
-- Structured API errors and feature-specific error interpretation.
-
-### Frontend Architecture
-
-- Reusable and accessible UI components.
-- Component composition and native HTML prop inheritance.
-- Controlled contact form with reducer-based state management.
-- Reusable asynchronous resource handling.
-- Request cancellation and stale-response protection.
-- Route-level lazy loading with Suspense and error recovery.
-- Separate API services, custom hooks and pure utility functions.
-
-### Backend Architecture
-
-- Modular Express application factory.
-- Independent routes, controllers, services and validators.
-- Asynchronous repository-based contact persistence.
-- Server-side request validation using shared constraints.
-- Safe public error responses that avoid exposing internal implementation details.
-
-### Development Workflow
-
-Install the root, client and server dependencies before building the shared contracts package.
-
-```bash
-npm ci
-npm --prefix client ci
-npm --prefix server ci
-npm run build:shared
-npm run dev
-```
-
-Rebuild the shared package whenever its source contracts or runtime configuration change.
-
-### Quality Assurance
-
-Run the complete configured quality checks:
-
-```bash
-npm run check:all
-```
-
-Generate frontend and backend coverage reports:
-
-```bash
-npm run coverage:all
-```
-
-The project uses TypeScript, ESLint, Vitest, React Testing Library and Supertest to support compiler validation, component testing, service testing and backend integration testing.
-
-### Known Limitations and Future Improvements
-
-- Expand existing application integration and Error Boundary test coverage.
-- Expand browser-based end-to-end testing.
-- Assess optional migration of legacy JSON contact records; production uses MongoDB Atlas.
-- Extend existing production security controls and evaluate distributed rate limiting if hosting scales beyond one instance.
-- Establish reproducible performance benchmarks.
-- Repeat clean-install and deployment verification for future releases.
-- Introduce automated CI/CD quality gates.
-
-## Backend & Database Architecture
-
-The application uses a layered Express backend with
-MongoDB persistence and shared TypeScript API contracts.
-
-### Database Collections
-
-- `projects`: Portfolio project information.
-- `contact_submissions`: Contact form submissions.
-
-Database access is abstracted through repository
-interfaces. The application injects MongoDB repositories
-at startup, while ordinary automated tests can use
-mocked, in-memory, or file-based repositories.
-
-### Prerequisites
-
-- Compatible Node.js and npm installations
-- MongoDB Community Server
-- MongoDB Shell (mongosh)
-- Windows PowerShell for the local database scripts
-
-Node.js and npm are installed globally.
-
-MongoDB binaries are configured locally under:
-
-- `tools/mongodb/`
-- `tools/mongosh/`
-
-MongoDB data is stored in `.local/mongodb/data/`.
-
-The local database listens on `127.0.0.1:27018`.
-
-### Environment Configuration
-
-Create `server/.env` using `server/.env.example`
-as a template.
-
-MONGODB_URI=mongodb://127.0.0.1:27018
-MONGODB_DATABASE=portfolio_db
-
-The actual environment file must not be committed.
-
-### Database Initialization
-
-Start MongoDB in a dedicated terminal:
-
-    npm.cmd run db:start
-
-In a second terminal, prepare the database:
-
-    npm.cmd run db:prepare
-
-Populate the project dataset:
-
-    npm.cmd run db:seed
-
-The preparation command configures schema validators
-and unique indexes.
-
-The seed command uses stable project IDs and upserts
-to avoid duplicate records during repeated execution.
-
-### Run the Application
-
-Install the required dependencies and configure the local database environment before starting the application.
-
-Compile shared contracts:
-
-```powershell
-npm.cmd run build:shared
-```
-
-Start MongoDB, Express and React in separate terminals.
-
-**Terminal 1 — MongoDB**
-
-```powershell
-npm.cmd run db:start
-```
-
-**Terminal 2 — Express**
-
-```powershell
-npm.cmd --prefix server run dev
-```
-
-**Terminal 3 — React**
-
-```powershell
-npm.cmd run dev
-```
-
-- Frontend: http://localhost:5173
-- Backend: http://127.0.0.1:4000
-- MongoDB: 127.0.0.1:27018
-
-The frontend uses the Vite development proxy to access relative API endpoints.
-
-### Quality Checks
-
-Run ordinary checks:
-
-    npm.cmd run check:all
-
-Run real MongoDB integration tests:
-
-    npm.cmd run test:mongo
-
-MongoDB must be running for the integration tests.
-
-Integration tests use uniquely named temporary
-databases and guarded cleanup. They do not use
-the development portfolio database.
-
-Generate ordinary coverage reports:
-
-    npm.cmd run coverage:all
-
-### Current Limitations
-
-- Local development database without authentication.
-- Windows-specific database startup scripts.
-- Existing JSON contact data is not migrated automatically.
-- Production uses MongoDB Atlas; comprehensive security assessment remains separate from recorded manual checks.
-
-Use fictional contact data during local development.
-
-## React Performance & Architecture
-
-The application follows a measurement-driven approach to performance optimization, prioritizing correctness, maintainability, accessibility and user experience.
-
-### Rendering Optimization
-
-- Localized component state ownership.
-- Stable references for static homepage data.
-- Targeted component memoization using React.memo.
-- Memoized theme context values.
-- Stable resource retry callbacks.
-- Pure, reusable project filtering logic.
-
-### Loading and Application Resilience
-
-- Route-level code splitting through React.lazy and dynamic imports.
-- Lightweight eager route shells that preserve accessibility during asynchronous loading.
-- Scoped Suspense boundaries with accessible loading feedback.
-- Dedicated recovery for component rendering failures and rejected lazy imports.
-- Independent API loading, validation, cancellation and retry mechanisms.
-
-### Network Efficiency
-
-- Browser-managed HTTP caching for successful project retrieval.
-- Private cache freshness period of 60 seconds.
-- ETag-based conditional requests and HTTP 304 responses.
-- Non-cacheable project error responses.
-- Server-side filtering and pagination with 300 ms debounced search; obsolete requests are cancelled.
-
-### Production Bundle Analysis
-
-A dependency-free Node.js analyzer uses the Vite build manifest to identify initial and deferred JavaScript dependencies, measure generated assets and estimate gzip-compressed sizes.
-
-Run bundle analysis:
-
-```bash
-npm --prefix client run build:analyze
-```
-
-### Performance Budgets
-
-| Measurement                         |  Budget |
-| ----------------------------------- | ------: |
-| Initial JavaScript — raw            | 320 KiB |
-| Initial JavaScript — estimated gzip | 100 KiB |
-| Initial CSS — estimated gzip        |   6 KiB |
-
-Project details must remain outside the initial static dependency graph.
-
-Run automated performance verification:
-
-```bash
-npm --prefix client run check:performance
-```
-
-The performance quality gate returns a nonzero exit code when a configured budget or deferred-loading requirement is violated.
-
-Detailed implementation decisions, benchmark results and limitations are documented in [docs/performance.md](docs/performance.md).
-
-
-## Current Limitations and Future Improvements
-
-- Free-tier backend cold-start latency.
-- Free-tier hosting and database resource limits.
-- Automated real-browser end-to-end testing.
-- Production load and stress testing.
-- Production monitoring and alerting.
-- Real-user Core Web Vitals monitoring.
-- Distributed rate limiting for multi-instance
-  deployments.
-- Cross-platform local MongoDB setup.
-- Optional migration of legacy JSON contact data.
-
-The application is deployed as a full-stack
-professional portfolio with verified production
-functionality.
-
-The deployment verification does not represent
-a comprehensive security audit or high-traffic
-production capacity assessment.
-
-
-
-## Live Application
-
-**Production Portfolio:**
-
-[View Live Portfolio](https://akanksha-gupta-portfolio-1.onrender.com/)
-
-The application is deployed using Render for
-frontend and backend hosting, with MongoDB Atlas
-providing persistent database storage.
-
-The backend uses a free hosting tier and may
-require additional startup time after inactivity.
-
-
-
-## Production Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -447,52 +32,88 @@ flowchart LR
     S -.-> B
 ```
 
-### Deployment Stack
-
 | Layer | Technology |
 |---|---|
-| Frontend | React, TypeScript, Vite |
+| Frontend | React, TypeScript, Vite, React Router, CSS |
 | Backend | Node.js, Express, TypeScript |
-| Database | MongoDB Atlas |
-| Frontend hosting | Render Static Site |
-| Backend hosting | Render Web Service |
-| API contracts | Shared TypeScript package |
-| Version control | Git and GitHub |
+| Database | MongoDB (local) and MongoDB Atlas (production) |
+| Shared | `@portfolio/contracts`: project data, DTOs and validation limits |
+| Testing | Vitest, React Testing Library, user-event, jest-dom, Supertest |
+| Hosting | Render Static Site and Render Web Service |
+| CI | GitHub Actions |
 
+The client and server both consume `@portfolio/contracts` and still validate at runtime. The backend is split into routes, controllers, services, validators and repositories. MongoDB repositories are injected at startup, and ordinary tests use in-memory or mocked repositories.
 
+Project content lives in `shared/src/projects.ts`. The client renders it immediately and replaces it with the API response, and `npm run db:seed` writes the same data to MongoDB. Edit that file and reseed rather than editing projects in the database directly.
 
-## Quality Assurance
+## Local development
 
-The application includes frontend unit and
-integration tests, backend unit and integration
-tests, MongoDB integration tests and security
-regression tests.
+Requires Node.js 26 and npm 11. The local MongoDB scripts are Windows-only and expect MongoDB Community Server under `tools/mongodb/` and mongosh under `tools/mongosh/`. Data is stored in `.local/mongodb/data/` and the server listens on `127.0.0.1:27018`.
 
-### Run Quality Checks
+Install dependencies and build the shared contracts:
+
+```powershell
+npm ci
+npm --prefix client ci
+npm --prefix server ci
+npm run build:shared
+```
+
+Create `server/.env` from `server/.env.example`:
+
+```
+MONGODB_URI=mongodb://127.0.0.1:27018
+MONGODB_DATABASE=portfolio_db
+```
+
+Then run each of these in its own terminal:
+
+```powershell
+npm run db:start
+```
+
+```powershell
+npm run db:prepare
+npm run db:seed
+npm --prefix server run dev
+```
+
+```powershell
+npm run dev
+```
+
+The frontend runs at http://localhost:5173 and proxies API calls to http://127.0.0.1:4000. Rebuild the shared package whenever `shared/src` changes. Use fictional contact data locally.
+
+## Quality checks
 
 From the repository root:
 
-```bash
-npm run check:all
-npm run check:release
-npm run coverage:all
-npm run test:security
-npm run test:mongo
-npm --prefix client run check:performance
+```powershell
+npm run check:all                           # client lint, tests and build; server typecheck and tests
+npm run coverage:all                        # V8 coverage reports in each app's coverage/ folder
+npm run test:security                       # security regression tests
+npm run test:mongo                          # real MongoDB integration tests (MongoDB must be running)
+npm run check:release                       # check:all, server build and MongoDB tests
+npm --prefix client run check:performance   # bundle budgets
 ```
 
-MongoDB must be running locally for the database
-integration tests.
+MongoDB integration tests use uniquely named temporary databases with guarded cleanup, never the development database.
 
-### Production Verification
+### Performance budgets
 
-- Production API integration: 9 checks passed.
-- Security, HTTPS and SEO: 12 checks passed.
-- End-to-end production verification: 12 checks passed.
+| Measurement | Budget |
+|---|---:|
+| Initial JavaScript, raw | 320 KiB |
+| Initial JavaScript, estimated gzip | 100 KiB |
+| Initial CSS, estimated gzip | 6 KiB |
 
-Detailed deployment information is available in
-[Deployment Documentation](docs/deployment.md).
+Project detail code must stay outside the initial bundle. `npm --prefix client run build:analyze` reports the bundle composition from the Vite manifest.
 
-Performance implementation and benchmarks are
-available in
-[Performance Documentation](docs/performance.md).
+## Known limitations
+
+- The free-tier backend sleeps when idle, so the first API response can take around 20 seconds.
+- No automated real-browser end-to-end tests, load testing, production monitoring or real-user Core Web Vitals yet.
+- Rate limiting is in-memory and would need a shared store for more than one instance.
+- Local database scripts are Windows-only and the local database has no authentication.
+- Legacy JSON contact records are not migrated automatically.
+- Deployment checks are not a full security audit or capacity assessment.

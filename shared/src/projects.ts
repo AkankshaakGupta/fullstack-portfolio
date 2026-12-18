@@ -55,6 +55,32 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Improved loading, empty, and error states.",
     ],
   },
+  {
+    id: 4,
+    title: "Full-Stack Developer Portfolio",
+    description:
+      "Designed, built and deployed this portfolio: a React and Express application with MongoDB persistence, shared TypeScript contracts and automated quality gates.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Express",
+      "MongoDB",
+    ],
+    highlights: [
+      "Shared TypeScript API contracts between the React client and Express server.",
+      "Searchable, paginated project API with ETag caching and request cancellation.",
+      "Bundled project data renders instantly while the free-tier API cold-starts.",
+      "CI runs lint, type checks, tests and performance budgets on every push.",
+    ],
+    metrics: [
+      { value: "760+", label: "automated tests" },
+      { value: "33", label: "production checks passed" },
+      { value: "100 KiB", label: "gzip JavaScript budget, enforced in CI" },
+    ],
+    repositoryUrl:
+      "https://github.com/AkankshaakGupta/akanksha-gupta-portfolio",
+    liveUrl: "https://akanksha-gupta-portfolio-1.onrender.com/",
+  },
 ];
 
 // Same filtering, ordering and pagination as the API.

@@ -102,6 +102,7 @@ function App() {
             heading="Interested in working together?"
             description="I'm open to discussing frontend engineering opportunities, technical challenges, and professional collaborations."
             linkedinUrl="https://www.linkedin.com/in/akanksha-gupta-frontend-engineer/"
+            githubUrl="https://github.com/AkankshaakGupta"
           />
         </main>
 

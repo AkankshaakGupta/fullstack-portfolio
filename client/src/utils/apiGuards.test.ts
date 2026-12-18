@@ -259,3 +259,22 @@ describe("Paginated project response guard", () => {
     ).toBe(false);
   });
 });
+
+describe("Project optional fields guard", () => {
+  it("accepts valid metrics and http links", () => {
+    expect(
+      isProject({
+        ...project,
+        metrics: [{ value: "3", label: "releases" }],
+        repositoryUrl: "https://github.com/example/repo",
+        liveUrl: "https://example.com/",
+      }),
+    ).toBe(true);
+  });
+
+  it("rejects malformed metrics and unsafe links", () => {
+    expect(isProject({ ...project, metrics: [{ value: 3, label: "x" }] })).toBe(false);
+    expect(isProject({ ...project, repositoryUrl: "javascript:alert(1)" })).toBe(false);
+    expect(isProject({ ...project, liveUrl: "not a url" })).toBe(false);
+  });
+});

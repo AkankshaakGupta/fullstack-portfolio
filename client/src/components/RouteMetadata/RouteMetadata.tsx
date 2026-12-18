@@ -46,10 +46,10 @@ export function RouteMetadata({
     setMetaContent(
       "property",
       "og:image",
-      new URL("/og-image.svg", window.location.origin).href,
+      new URL("/og-image.png", window.location.origin).href,
     );
     setMetaContent("property", "og:image:alt", "Akanksha Gupta, Frontend Engineer");
-    setMetaContent("property", "og:image:type", "image/svg+xml");
+    setMetaContent("property", "og:image:type", "image/png");
     setMetaContent("property", "og:image:width", "1200");
     setMetaContent("property", "og:image:height", "630");
     setMetaContent("name", "twitter:card", "summary_large_image");
@@ -58,7 +58,7 @@ export function RouteMetadata({
     setMetaContent(
       "name",
       "twitter:image",
-      new URL("/og-image.svg", window.location.origin).href,
+      new URL("/og-image.png", window.location.origin).href,
     );
     setMetaContent("name", "twitter:image:alt", "Akanksha Gupta, Frontend Engineer");
 

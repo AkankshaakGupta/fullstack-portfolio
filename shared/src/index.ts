@@ -2,12 +2,20 @@
 // Project contracts
 // ============================
 
+export type ProjectMetric = {
+  value: string;
+  label: string;
+};
+
 export type Project = {
   id: number;
   title: string;
   description: string;
   technologies: string[];
   highlights: string[];
+  metrics?: ProjectMetric[];
+  repositoryUrl?: string;
+  liveUrl?: string;
 };
 
 // ============================

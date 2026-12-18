@@ -32,8 +32,31 @@ export function isProject(value: unknown): value is Project {
     typeof value.title === "string" &&
     typeof value.description === "string" &&
     isStringArray(value.technologies) &&
-    isStringArray(value.highlights)
+    isStringArray(value.highlights) &&
+    (value.metrics === undefined ||
+      (Array.isArray(value.metrics) &&
+        value.metrics.every(
+          (metric: unknown) =>
+            isRecord(metric) &&
+            typeof metric.value === "string" &&
+            typeof metric.label === "string",
+        ))) &&
+    (value.repositoryUrl === undefined ||
+      isSafeHttpUrl(value.repositoryUrl)) &&
+    (value.liveUrl === undefined || isSafeHttpUrl(value.liveUrl))
   );
+}
+
+function isSafeHttpUrl(value: unknown): value is string {
+  if (typeof value !== "string") {
+    return false;
+  }
+
+  try {
+    return ["https:", "http:"].includes(new URL(value).protocol);
+  } catch {
+    return false;
+  }
 }
 
 export function isProjectList(value: unknown): value is Project[] {

@@ -5,9 +5,17 @@ type ContactProps = {
   heading: string;
   description: string;
   linkedinUrl: string;
+  githubUrl: string;
+  resumeUrl?: string;
 };
 
-export function Contact({ heading, description, linkedinUrl }: ContactProps) {
+export function Contact({
+  heading,
+  description,
+  linkedinUrl,
+  githubUrl,
+  resumeUrl,
+}: ContactProps) {
   return (
     <section
       id="contact"
@@ -22,15 +30,38 @@ export function Contact({ heading, description, linkedinUrl }: ContactProps) {
 
         <p className="contact-description">{description}</p>
 
-        <a
-          href={linkedinUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="contact-button"
-        >
-          Connect on LinkedIn
-          <span aria-hidden="true"> ↗</span>
-        </a>
+        <div className="contact-links">
+          <a
+            href={linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact-button"
+          >
+            Connect on LinkedIn
+            <span aria-hidden="true"> ↗</span>
+          </a>
+
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact-button contact-button-secondary"
+          >
+            View GitHub
+            <span aria-hidden="true"> ↗</span>
+          </a>
+
+          {resumeUrl && (
+            <a
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-button contact-button-secondary"
+            >
+              Download résumé (PDF)
+            </a>
+          )}
+        </div>
       </div>
       <ContactForm />
     </section>

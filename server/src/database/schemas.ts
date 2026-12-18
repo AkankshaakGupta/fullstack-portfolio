@@ -42,6 +42,26 @@ export const projectValidator: Document = {
           bsonType: "string",
         },
       },
+
+      metrics: {
+        bsonType: "array",
+        items: {
+          bsonType: "object",
+          required: ["value", "label"],
+          properties: {
+            value: { bsonType: "string" },
+            label: { bsonType: "string" },
+          },
+        },
+      },
+
+      repositoryUrl: {
+        bsonType: "string",
+      },
+
+      liveUrl: {
+        bsonType: "string",
+      },
     },
   },
 };

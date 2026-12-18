@@ -55,12 +55,6 @@ const componentStyles = [
     "color-on-primary",
   ],
   [
-    source("src/components/LearningCard/LearningCard.css"),
-    ".learning-card button",
-    "color",
-    "color-on-primary",
-  ],
-  [
     source("src/components/About/About.css"),
     ".strength-card",
     "background",

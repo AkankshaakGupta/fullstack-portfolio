@@ -1,6 +1,7 @@
 import { Link, useParams, useLocation } from "react-router";
 
 import { useProject } from "../hooks/useProject";
+import { ProjectMetrics } from "../components/ProjectCard/ProjectMetrics";
 import { StatusMessage } from "../components/ui/StatusMessage/StatusMessage";
 import { RouteMetadata } from "../components/RouteMetadata/RouteMetadata";
 
@@ -93,6 +94,36 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
           <h1 id="project-heading">{state.project.title}</h1>
 
           <p className="project-description">{state.project.description}</p>
+
+          <ProjectMetrics
+            metrics={state.project.metrics}
+            className="work-metrics project-page-metrics"
+          />
+
+          {(state.project.repositoryUrl || state.project.liveUrl) && (
+            <p className="project-page-external-links">
+              {state.project.repositoryUrl && (
+                <a
+                  href={state.project.repositoryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="work-external-link"
+                >
+                  Source code on GitHub ↗
+                </a>
+              )}
+              {state.project.liveUrl && (
+                <a
+                  href={state.project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="work-external-link"
+                >
+                  Live site ↗
+                </a>
+              )}
+            </p>
+          )}
 
           <section className="project-page-section">
             <h2>Technologies</h2>

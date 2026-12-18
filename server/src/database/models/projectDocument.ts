@@ -10,4 +10,7 @@ export type ProjectDocument = Pick<
   | "description"
   | "technologies"
   | "highlights"
+  | "metrics"
+  | "repositoryUrl"
+  | "liveUrl"
 >;

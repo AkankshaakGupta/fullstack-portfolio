@@ -1,6 +1,7 @@
 import type { Project } from "@portfolio/contracts";
 import { memo, useState, useId } from "react";
 import { Link, useLocation } from "react-router";
+import { ProjectMetrics } from "./ProjectMetrics";
 
 type ProjectCardProps = {
   project: Project;
@@ -25,6 +26,8 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
       <h3 id={titleId}>{project.title}</h3>
 
       <p>{project.description}</p>
+
+      <ProjectMetrics metrics={project.metrics} className="work-metrics" />
 
       <ul className="work-technologies" aria-label="Project technologies">
         {project.technologies.map((technology) => (
@@ -53,6 +56,18 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
         >
           Open Project →
         </Link>
+
+        {project.repositoryUrl && (
+          <a
+            href={project.repositoryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="work-external-link"
+            aria-label={`Source code for ${project.title} on GitHub (opens in a new tab)`}
+          >
+            Source code ↗
+          </a>
+        )}
       </div>
 
       <div id={detailsId} className="work-details" hidden={!showDetails}>
