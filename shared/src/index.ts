@@ -138,3 +138,5 @@ export const CONTACT_FIELD_LIMITS = {
 } as const satisfies Readonly<Record<ContactField, number>>;
 
 export const CONTACT_MESSAGE_MIN_LENGTH = 10;
+
+export * from "./projects.js";

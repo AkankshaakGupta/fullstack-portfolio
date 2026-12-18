@@ -2,18 +2,24 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useState,
 } from "react";
 
-import type {
-  ProjectPageQuery,
+import {
+  queryProjects,
+  type ProjectPageQuery,
+  type ProjectPageResponse,
 } from "@portfolio/contracts";
+
+import { bundledProjects } from "../data/bundledProjects";
 
 import {
   getProjectsPage,
 } from "../services/projectsApi";
 
 import {
+  type AsyncResourceState,
   useAsyncResource,
 } from "./useAsyncResource";
 
@@ -84,8 +90,42 @@ export function useProjectsPage(
     ],
   );
 
-  const { state, retry } =
+  const { state: remoteState, retry } =
     useAsyncResource(load);
+
+  // Bundled projects render instantly while
+  // the API (which can cold-start) responds.
+  const bundled = useMemo(
+    () =>
+      bundledProjects.length === 0
+        ? null
+        : queryProjects(bundledProjects, {
+            page,
+            pageSize,
+            search,
+            technology,
+          }),
+    [page, pageSize, search, technology],
+  );
+
+  const state: AsyncResourceState<ProjectPageResponse> =
+    bundled === null ||
+    (remoteState.status === "success" &&
+      !isSearchPending)
+      ? remoteState
+      : { status: "success", data: bundled };
+
+  useEffect(() => {
+    if (
+      bundled !== null &&
+      remoteState.status === "error"
+    ) {
+      console.error(
+        "Using bundled projects; API failed:",
+        remoteState.error,
+      );
+    }
+  }, [bundled, remoteState]);
 
   return {
     state,

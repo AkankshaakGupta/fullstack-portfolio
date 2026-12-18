@@ -5,6 +5,12 @@ import { cleanup } from "@testing-library/react";
 
 import { afterEach, beforeEach, vi } from "vitest";
 
+// Most tests exercise API loading and failure states,
+// so the bundled fallback is off unless a test enables it.
+vi.mock("../data/bundledProjects", () => ({
+  bundledProjects: [],
+}));
+
 const storageItems = new Map<string, string>();
 
 const testLocalStorage: Storage = {

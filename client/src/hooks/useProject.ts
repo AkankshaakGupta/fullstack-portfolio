@@ -6,7 +6,17 @@ import {
   ProjectApiError,
 } from '../services/projectsApi';
 
-import type { Project } from '@portfolio/contracts';
+import {
+  type Project,
+} from '@portfolio/contracts';
+
+import { bundledProjects } from '../data/bundledProjects';
+
+function findBundledProject(id: string) {
+  return bundledProjects.find(
+    (project) => String(project.id) === id
+  );
+}
 
 type ProjectState =
   | { status: 'loading' }
@@ -19,9 +29,29 @@ type ProjectState =
     };
 
 export function useProject(id: string) {
-  const [state, setState] = useState<ProjectState>({
-    status: 'loading',
-  });
+  // Bundled data renders instantly; the API refreshes it.
+  const [state, setState] = useState<ProjectState>(
+    () => {
+      const project = findBundledProject(id);
+
+      return project
+        ? { status: 'success', project }
+        : { status: 'loading' };
+    }
+  );
+
+  const [stateId, setStateId] = useState(id);
+
+  if (stateId !== id) {
+    const project = findBundledProject(id);
+
+    setStateId(id);
+    setState(
+      project
+        ? { status: 'success', project }
+        : { status: 'loading' }
+    );
+  }
 
   const [requestVersion, setRequestVersion] =
     useState(0);
@@ -54,6 +84,22 @@ export function useProject(id: string) {
         });
       } catch (error) {
         if (controller.signal.aborted) {
+          return;
+        }
+
+        const bundled = findBundledProject(id);
+
+        if (bundled) {
+          console.error(
+            'Using bundled project; API failed:',
+            error
+          );
+
+          setState({
+            status: 'success',
+            project: bundled,
+          });
+
           return;
         }
 
