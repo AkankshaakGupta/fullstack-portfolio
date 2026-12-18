@@ -13,15 +13,33 @@ import "./App.css";
 
 const GITHUB_URL = "https://github.com/AkankshaakGupta";
 const LINKEDIN_URL =
-  "https://www.linkedin.com/in/akanksha-gupta-frontend-engineer/";
+  "https://www.linkedin.com/in/akanksha-gupta-659998244/";
 const REPOSITORY_URL =
   "https://github.com/AkankshaakGupta/akanksha-gupta-portfolio";
 
 // Set to "/resume.pdf" once the PDF is in client/public.
 const RESUME_URL: string | undefined = undefined;
 
-// Add roles here; the Experience section stays hidden while this is empty.
-const jobs: Job[] = [];
+const jobs: Job[] = [
+  {
+    id: "verifone-sde2",
+    dates: "Nov 2024 – Feb 2026",
+    role: "Software Development Engineer II",
+    company: "Verifone",
+    impact:
+      "Owned frontend delivery of Multiple Partial Capture for merchant-facing, white-label payment apps. Lifted one module's UI automation coverage from 0% to about 90% in a month and fixed theming across 3–4 customer brands.",
+    stack: "Angular · TypeScript · RxJS · Jest · Selenium · Node.js · AWS S3",
+  },
+  {
+    id: "verifone-sde1",
+    dates: "Jun 2022 – Oct 2024",
+    role: "Software Development Engineer I",
+    company: "Verifone",
+    impact:
+      "Acted as interim technical lead, running sprints and code reviews as the team grew from 5 to 10–12 engineers. Shipped Angular i18n, production UI fixes and Jenkins releases.",
+    stack: "Angular · TypeScript · Jenkins · Crowdin i18n",
+  },
+];
 
 const skillGroups: SkillGroup[] = [
   {
@@ -105,7 +123,7 @@ function App() {
             role="Frontend Engineer"
             headline="I ship reliable fintech UIs in React, Angular and TypeScript."
             summary="3.5+ years building payment workflows, transaction management and reusable UI, with tests, accessibility and performance built in."
-            lookingFor="Frontend engineering roles in fintech and enterprise products"
+            lookingFor="Frontend engineering roles · Gurugram or Bengaluru (hybrid) · available immediately"
             resumeUrl={RESUME_URL}
             githubUrl={GITHUB_URL}
             linkedinUrl={LINKEDIN_URL}

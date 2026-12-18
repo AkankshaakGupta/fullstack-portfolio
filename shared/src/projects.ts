@@ -10,9 +10,14 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     id: 1,
     title: "Multiple Partial Capture",
     description:
-      "Built payment capture workflows with frontend validation and REST API integration while preserving existing payment flows.",
+      "Merchant-facing feature at Verifone that lets one card authorization be captured in 2–99 sequential steps, built in Angular, TypeScript and RxJS.",
     problem: "Merchants could only capture a payment once, in full.",
-    role: "Built the capture UI, validation and API integration, rolled out behind feature flags.",
+    role: "Owned the frontend: dynamic Reactive Forms with per-capture validation, capture, void, refund and reversal API flows, permission checks and a feature flag.",
+    metrics: [
+      { value: "2–99", label: "captures per authorization" },
+      { value: "4", label: "payment actions: capture, void, refund, reversal" },
+      { value: "85%", label: "unit test coverage benchmark met" },
+    ],
     technologies: [
       "Angular",
       "TypeScript",
@@ -29,13 +34,15 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     id: 2,
     title: "Runtime Configuration Manager",
     description:
-      "Developed configuration management UI and runtime configuration loading features for enterprise applications.",
+      "Extended an internal React tool to publish environment-specific configuration to AWS S3, and loaded it at runtime in the Angular payment app.",
     problem: "Each environment needed its own configuration, loaded at runtime.",
-    role: "Built the configuration UI and runtime loading with retry and fallback handling.",
+    role: "Extended the React config tool, wrote its Node.js/Express endpoints and added S3 config loading to the Angular app.",
     technologies: [
       "React",
-      "TypeScript",
-      "REST APIs",
+      "Angular",
+      "Node.js",
+      "Express",
+      "AWS S3",
     ],
     highlights: [
       "Developed configuration management UI features using React.",
