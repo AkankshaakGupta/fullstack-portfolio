@@ -9,8 +9,7 @@ milestones and reported project work. Adapt them to what you personally did and
 understood. Proposed failure scenarios are labelled as such; they are not claimed
 to be incidents that affected real customers.
 
-Related guides: [Architecture](architecture.md), [Frontend](frontend-interview-guide.md),
-[Backend](backend-interview-guide.md), [Quality](quality-interview-guide.md),
+Related guides: [Architecture](architecture.md),
 [Progress log](PROJECT_PROGRESS.md), [Performance](performance.md),
 [Deployment](deployment.md), [Project summary](project-summary.md).
 

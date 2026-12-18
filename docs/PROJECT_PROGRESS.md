@@ -977,7 +977,7 @@ Source audited before the final documentation updates:
 
 - Steps 1–8: reported complete by the project owner.
 - Step 9: mock technical interview deferred at the owner's request;
-  the [interview guide](mock-interview.md) is available for later practice.
+  the interview guide has been removed from this repository.
 - Step 10: [final project handover](final-handover.md) complete;
   the owner confirmed review and local synchronization of commit
   `a2a91b2866bb050cbd81fe4c1d57acf4930be77d`.

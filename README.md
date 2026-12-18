@@ -15,8 +15,7 @@ database persistence and automated testing.
 - **Architecture:** [Full-stack walkthrough](docs/architecture.md)
 - **API:** [Project REST API](docs/project-api.md)
 - **Deployment:** [Render and MongoDB Atlas](docs/deployment.md)
-- **Verification:** [Project summary](docs/project-summary.md), [quality guide](docs/quality-interview-guide.md)
-- **Interview preparation:** [Demo](docs/project-demo.md), [resume positioning](docs/resume-positioning.md), [mock interview](docs/mock-interview.md)
+- **Verification:** [Project summary](docs/project-summary.md)
 
 The application was deployed and 33 manual production verification checks
 were reported passed on Day 19. Historical test counts and coverage are

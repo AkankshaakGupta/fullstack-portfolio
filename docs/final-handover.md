@@ -44,13 +44,13 @@ a production banking or payment-processing application.
 |---|---|---|
 | 1 | Final audit and release evidence | [Project summary](project-summary.md), [Deployment](deployment.md) |
 | 2 | Full-stack architecture | [Architecture](architecture.md) |
-| 3 | React and advanced frontend | [Frontend guide](frontend-interview-guide.md) |
-| 4 | Node, Express, REST and MongoDB | [Backend guide](backend-interview-guide.md) |
-| 5 | Testing, security and performance | [Quality guide](quality-interview-guide.md) |
+| 3 | React and advanced frontend | Removed from repository |
+| 4 | Node, Express, REST and MongoDB | Removed from repository |
+| 5 | Testing, security and performance | Removed from repository |
 | 6 | Project decisions and STAR preparation | [Challenges](project-challenges.md) |
-| 7 | Technical demonstration | [Demo guide](project-demo.md) |
-| 8 | Resume and portfolio positioning | [Positioning](resume-positioning.md) |
-| 9 | Mock technical interview | [Mock interview guide](mock-interview.md) — deferred |
+| 7 | Technical demonstration | Removed from repository |
+| 8 | Resume and portfolio positioning | Removed from repository |
+| 9 | Mock technical interview | Deferred; guide removed from repository |
 | 10 | Final handover | This document |
 
 Deferring the interview does not invalidate the deployed application.
@@ -122,8 +122,8 @@ Final numerical coverage, final automated gate results and production
 Lighthouse measurements are not recorded in the current summary/report.
 Do not infer them from manual checks or older benchmark values.
 
-See [Project summary](project-summary.md), [Performance](performance.md)
-and [Quality guide](quality-interview-guide.md) for the evidence boundaries.
+See [Project summary](project-summary.md) and [Performance](performance.md)
+for the evidence boundaries.
 The bundle limits are configured budgets, not proof of measured speed
 improvements.
 
@@ -254,8 +254,7 @@ not established by this project.
 
 ## 8. Portfolio usage and maintenance
 
-Use [Demo guide](project-demo.md) and [Resume positioning](resume-positioning.md)
-when demonstrating the portfolio. Keep professional employment claims
+When demonstrating the portfolio, keep professional employment claims
 separate from self-directed project experience. Verify public links before
 sharing them with recruiters.
 
@@ -288,6 +287,6 @@ The project owner confirmed Step 10 complete on 17 December 2026, including
 review and local synchronization of handover commit
 `a2a91b2866bb050cbd81fe4c1d57acf4930be77d`. The application development roadmap is closed independently of the
 remaining interview exercise. Resume the mock interview later from the
-candidate's saved progress using [the guide](mock-interview.md).
+candidate's saved progress.
 
 End of the planned 20-day application development roadmap.
