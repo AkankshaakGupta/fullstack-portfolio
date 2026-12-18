@@ -12,6 +12,7 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
 
   const detailsId = useId();
   const titleId = useId();
+  const contributionsId = useId();
 
   const location = useLocation();
 
@@ -55,9 +56,9 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
       </div>
 
       <div id={detailsId} className="work-details" hidden={!showDetails}>
-        <h4>Key Contributions</h4>
+        <h4 id={contributionsId}>Key Contributions</h4>
 
-        <ul>
+        <ul aria-labelledby={contributionsId}>
           {project.highlights.map((highlight) => (
             <li key={highlight}>{highlight}</li>
           ))}

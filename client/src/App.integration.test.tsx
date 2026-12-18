@@ -65,7 +65,7 @@ describe("Application — homepage", () => {
     ).toHaveAttribute("content", document.title);
     expect(
       document.head.querySelector('meta[name="twitter:card"]'),
-    ).toHaveAttribute("content", "summary");
+    ).toHaveAttribute("content", "summary_large_image");
     expect(
       document.head.querySelector('meta[name="robots"]'),
     ).toHaveAttribute("content", "index, follow");

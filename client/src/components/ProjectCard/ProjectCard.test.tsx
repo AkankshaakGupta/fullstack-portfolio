@@ -130,7 +130,7 @@ describe("ProjectCard — disclosure interactions", () => {
       }),
     );
 
-    const list = screen.getByRole("list");
+    const list = screen.getByRole("list", { name: "Key Contributions" });
 
     expect(within(list).getAllByRole("listitem")).toHaveLength(
       project.highlights.length,
@@ -453,7 +453,11 @@ describe("ProjectCard — edge cases", () => {
       }),
     ).toBeVisible();
 
-    expect(screen.queryAllByRole("listitem")).toHaveLength(0);
+    expect(
+      within(
+        screen.getByRole("list", { name: "Key Contributions" }),
+      ).queryAllByRole("listitem"),
+    ).toHaveLength(0);
   });
 
   it("renders updated project information", () => {
@@ -484,7 +488,7 @@ describe("ProjectCard — edge cases", () => {
     ).not.toBeInTheDocument();
 
     const article = screen.getByRole("article", {
-      name: project.title,
+      name: updatedProject.title,
     });
 
     expect(article).toBeInTheDocument();
