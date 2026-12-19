@@ -7,6 +7,13 @@ export type ProjectMetric = {
   label: string;
 };
 
+// Short at-a-glance facts for a project page.
+export type ProjectFacts = {
+  company: string;
+  role: string;
+  status: string;
+};
+
 export type Project = {
   id: number;
   title: string;
@@ -21,6 +28,7 @@ export type Project = {
   decisions?: string[];
   nextSteps?: string[];
   flow?: string[];
+  facts?: ProjectFacts;
   repositoryUrl?: string;
   liveUrl?: string;
 };

@@ -61,6 +61,16 @@ export const projectValidator: Document = {
         },
       },
 
+      facts: {
+        bsonType: "object",
+        required: ["company", "role", "status"],
+        properties: {
+          company: { bsonType: "string" },
+          role: { bsonType: "string" },
+          status: { bsonType: "string" },
+        },
+      },
+
       problem: {
         bsonType: "string",
       },

@@ -68,6 +68,27 @@ describe("ProjectDetailsContent — case study", () => {
     expect(screen.getByText("Enforce ordering on the server.")).toBeVisible();
   });
 
+  it("shows the facts panel with the first three technologies", () => {
+    renderProjectPage(
+      createReactProject({
+        context: "Acme · Live",
+        technologies: ["React", "TypeScript", "Vite", "Vitest"],
+        facts: { company: "Acme", role: "Sole developer", status: "Live" },
+      }),
+    );
+
+    const facts = screen.getByText("Company").closest("dl") as HTMLElement;
+    const value = (term: string) =>
+      within(facts).getByText(term).nextElementSibling?.textContent;
+
+    expect(screen.getByText("Case study")).toBeVisible();
+    expect(screen.queryByText("Acme · Live")).not.toBeInTheDocument();
+    expect(value("Company")).toBe("Acme");
+    expect(value("Role")).toBe("Sole developer");
+    expect(value("Status")).toBe("Live");
+    expect(value("Stack")).toBe("React, TypeScript, Vite");
+  });
+
   it("shows the flow as an ordered list of steps", () => {
     renderProjectPage(
       createReactProject({ flow: ["Authorize", "Capture", "Settle"] }),

@@ -9,6 +9,11 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     id: 1,
     title: "Multiple Partial Capture",
     context: "Verifone · Production",
+    facts: {
+      company: "Verifone",
+      role: "Frontend owner",
+      status: "In production",
+    },
     description:
       "Merchant-facing feature at Verifone that lets one card authorization be captured in 2–99 sequential steps, built in Angular, TypeScript and RxJS.",
     problem: "Merchants could only capture a payment once, in full.",
@@ -53,6 +58,11 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     id: 2,
     title: "Runtime Configuration Manager",
     context: "Verifone · Staged",
+    facts: {
+      company: "Verifone",
+      role: "Full-stack engineer",
+      status: "Staged, not yet released",
+    },
     description:
       "Extended an internal React tool to publish environment-specific configuration to AWS S3, and built runtime config loading for the Angular payment app (staged for release).",
     problem:
@@ -84,6 +94,11 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     id: 3,
     title: "Transaction List Optimization",
     context: "Verifone · Production",
+    facts: {
+      company: "Verifone",
+      role: "Frontend engineer",
+      status: "In production",
+    },
     description:
       "Improved transaction browsing through search, date-based filtering, and pagination.",
     problem: "Large transaction lists were hard to search and browse.",
@@ -104,6 +119,11 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     id: 4,
     title: "Full-Stack Developer Portfolio",
     context: "Personal project · Live",
+    facts: {
+      company: "Personal project",
+      role: "Sole developer",
+      status: "Live",
+    },
     description:
       "Designed, built and deployed this portfolio: a React and Express application with MongoDB persistence, shared TypeScript contracts and automated quality gates.",
     technologies: ["React", "TypeScript", "Express", "MongoDB"],
@@ -132,6 +152,11 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     id: 5,
     title: "Multi-language, Multi-brand Portal",
     context: "Verifone · Production",
+    facts: {
+      company: "Verifone",
+      role: "Frontend engineer",
+      status: "In production",
+    },
     description:
       "Delivered the US English version of Verifone Central, the Angular merchant and payments portal, added a new language to its i18n setup, and fixed theming across its white-labeled customer brands.",
     problem:
@@ -160,6 +185,11 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     id: 6,
     title: "UI Test Automation",
     context: "Verifone · QA automation",
+    facts: {
+      company: "Verifone",
+      role: "Developer, with the QA automation team",
+      status: "Delivered",
+    },
     description:
       "Raised one portal module's UI automation coverage from 0% to ~90% with Java Selenium tests, and wrote Jest and Spectator unit tests to the team's ~85% coverage target.",
     problem: "One portal module had no automated UI tests.",
@@ -190,6 +220,11 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     id: 7,
     title: "Bug-Reduction Sprint",
     context: "Verifone · Team effort",
+    facts: {
+      company: "Verifone",
+      role: "Developer on the team",
+      status: "Completed",
+    },
     description:
       "Helped my team cut the open bug count from about 500 to 10, deploying twice a day while holding to code-quality and testing standards.",
     problem:

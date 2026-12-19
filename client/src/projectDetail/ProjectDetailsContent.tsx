@@ -141,12 +141,35 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
       {state.status === "success" && (
         <article aria-labelledby="project-heading">
           <p className="project-page-label">
-            {state.project.context ?? "FEATURED PROJECT"}
+            {state.project.facts
+              ? "Case study"
+              : (state.project.context ?? "FEATURED PROJECT")}
           </p>
 
           <h1 id="project-heading">{state.project.title}</h1>
 
           <p className="project-description">{state.project.description}</p>
+
+          {state.project.facts && (
+            <dl className="project-page-facts">
+              <div>
+                <dt>Company</dt>
+                <dd>{state.project.facts.company}</dd>
+              </div>
+              <div>
+                <dt>Role</dt>
+                <dd>{state.project.facts.role}</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>{state.project.facts.status}</dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd>{state.project.technologies.slice(0, 3).join(", ")}</dd>
+              </div>
+            </dl>
+          )}
 
           <ProjectMetrics
             metrics={state.project.metrics}

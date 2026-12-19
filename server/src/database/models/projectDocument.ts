@@ -14,6 +14,7 @@ export type ProjectDocument = Pick<
   | "decisions"
   | "nextSteps"
   | "flow"
+  | "facts"
   | "repositoryUrl"
   | "liveUrl"
 >;

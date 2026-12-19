@@ -57,6 +57,15 @@ describe("API runtime guards", () => {
     expect(isProject({ ...project, flow: ["Authorize", 2] })).toBe(false);
   });
 
+  it("accepts complete facts and rejects incomplete ones", () => {
+    const facts = { company: "Acme", role: "Engineer", status: "Live" };
+
+    expect(isProject({ ...project, facts })).toBe(true);
+    expect(isProject({ ...project, facts: { ...facts, status: 1 } })).toBe(
+      false,
+    );
+  });
+
   it("accepts a valid contact success response", () => {
     expect(
       isContactSubmissionResponse({

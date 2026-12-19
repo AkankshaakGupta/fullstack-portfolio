@@ -20,6 +20,15 @@ export function isStringArray(value: unknown): value is string[] {
   );
 }
 
+function isProjectFacts(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    typeof value.company === "string" &&
+    typeof value.role === "string" &&
+    typeof value.status === "string"
+  );
+}
+
 export function isProject(value: unknown): value is Project {
   if (!isRecord(value)) {
     return false;
@@ -47,6 +56,7 @@ export function isProject(value: unknown): value is Project {
     (value.decisions === undefined || isStringArray(value.decisions)) &&
     (value.nextSteps === undefined || isStringArray(value.nextSteps)) &&
     (value.flow === undefined || isStringArray(value.flow)) &&
+    (value.facts === undefined || isProjectFacts(value.facts)) &&
     (value.repositoryUrl === undefined || isSafeHttpUrl(value.repositoryUrl)) &&
     (value.liveUrl === undefined || isSafeHttpUrl(value.liveUrl))
   );
