@@ -88,18 +88,14 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     facts: {
       company: "Verifone",
       role: "Full-stack engineer",
-      status: "Staged, not yet released",
+      status: "Staged",
     },
     description:
       "Extended an internal React-based Configuration Manager and integrated it with the Angular merchant payments portal, giving it centralized, environment-aware runtime configuration through Node.js, Express and AWS S3, so configuration-only changes depend less on rebuilds.",
     problem:
-      "The Angular portal took its environment configuration from TypeScript files compiled in at build time, so even a configuration-only change, such as an API endpoint, feature flag or authentication setting, could mean rebuilding and redeploying. With 16 documented environment configurations across development, testing, staging and regional production, that added operational overhead and made configuration harder to maintain. The goal was to separate configuration from application code, manage it in one place and let supported settings change independently of releases, while staying compatible with existing environments and modules.",
+      "The Angular portal took its environment configuration from TypeScript files compiled in at build time, so even a configuration-only change, such as an API endpoint, feature flag or authentication setting, could mean rebuilding and redeploying. Across development, testing, staging and regional production environments, that added operational overhead and made configuration harder to maintain. The goal was to separate configuration from application code, manage it in one place and let supported settings change independently of releases, while staying compatible with existing environments and modules.",
     role: "Extended the existing React-based Configuration Manager, built Node.js and Express endpoints that publish environment-specific JSON configuration to AWS S3, and integrated remote configuration loading into the Angular payments portal. Implemented environment detection, retry and fallback, centralized configuration access and runtime authentication settings, while keeping the existing build-time configuration working.",
     metrics: [
-      {
-        value: "16",
-        label: "documented environment configurations",
-      },
       {
         value: "3",
         label: "remote load attempts before fallback",
@@ -147,14 +143,11 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Lays the groundwork for faster configuration-only changes across QA, staging and production.",
     ],
     decisions: [
-      "Runtime over build-time configuration, so supported settings change without a rebuild. Trade-off: the app now depends on loading configuration at runtime.",
-      "Hostname-based environment detection, so builds don't need configuration chosen by hand. Trade-off: environment mappings must be accurate and controlled.",
-      "AWS S3 for JSON configuration, to store every environment's configuration centrally. Trade-off: needs access, freshness and availability controls.",
-      "Bounded retries, to ride out transient load failures. Trade-off: can lengthen startup.",
-      "Bundled fallback, to keep the app running when remote configuration is unavailable. Trade-off: bundled values can go stale.",
-      "A central ConfigService, to cut direct configuration dependencies across components. Trade-off: every module has to adopt it.",
-      "Runtime authentication configuration, to support per-environment OAuth2 settings. Trade-off: authentication values need strict validation.",
-      "Incremental integration, to stay compatible with the existing app. Trade-off: both legacy and remote configuration paths must be maintained.",
+      "Moved configuration from build time to runtime, so supported settings change without a rebuild, at the cost of a new startup dependency.",
+      "Detected the environment from the hostname instead of choosing configuration by hand at build time; this relies on accurate, controlled environment mappings.",
+      "Paired bounded retries with a bundled fallback, so a transient S3 failure doesn't stop startup. The catch: retries can slow startup and fallback values can go stale.",
+      "Routed all configuration, including OAuth2 settings, through one ConfigService to cut scattered dependencies, with authentication values still needing strict validation.",
+      "Integrated incrementally alongside the existing TypeScript environment files to stay compatible, accepting two configuration paths to maintain for now.",
     ],
     nextSteps: [
       "Release the staged integration through a controlled production rollout, validating environment isolation, startup behavior and fallback reliability.",
