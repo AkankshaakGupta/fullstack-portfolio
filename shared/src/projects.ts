@@ -180,6 +180,28 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Verified features end to end before handing them to QA.",
     ],
   },
+  {
+    id: 7,
+    title: "Bug-Reduction Sprint",
+    context: "Verifone · Team effort",
+    description:
+      "Helped my team cut the open bug count from about 500 to 10, deploying twice a day while holding to code-quality and testing standards.",
+    problem:
+      "The portal had a backlog of about 500 open bugs that the team needed to clear.",
+    role: "One of the developers on the team: fixed bugs, tested each fix locally and in the dev and QA environments, and worked with other teams to unblock fixes.",
+    metrics: [{ value: "~500 → 10", label: "open bugs, as a team" }],
+    technologies: ["Angular", "TypeScript"],
+    decisions: [
+      "Kept code-quality and coding standards on every fix instead of trading them for speed.",
+      "Deployed twice a day so fixes reached QA quickly and could be checked in short cycles.",
+    ],
+    highlights: [
+      "Fixed bugs and tested each fix locally, then in the dev and QA environments.",
+      "Deployed twice a day to fix, test and verify in short cycles.",
+      "Held every fix to the team's code-quality and coding standards.",
+      "Worked across teams and helped teammates to unblock fixes.",
+    ],
+  },
 ];
 
 // Same filtering, ordering and pagination as the API.
