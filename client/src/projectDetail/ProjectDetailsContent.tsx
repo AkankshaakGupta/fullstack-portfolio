@@ -96,7 +96,7 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
             robots: "noindex, nofollow",
           }
         : {
-            title: "Project Details | Akanksha Gupta",
+            title: "Project details | Akanksha Gupta",
             description:
               "Explore featured frontend engineering projects by Akanksha Gupta.",
           };
@@ -116,7 +116,7 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
 
       {state.status === "loading" && (
         <section>
-          <h1>Project Details</h1>
+          <h1>Project details</h1>
 
           <StatusMessage
             status="loading"
@@ -143,7 +143,7 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
           <p className="project-page-label">
             {state.project.facts
               ? "Case study"
-              : (state.project.context ?? "FEATURED PROJECT")}
+              : (state.project.context ?? "Featured project")}
           </p>
 
           <h1 id="project-heading">{state.project.title}</h1>
@@ -243,7 +243,7 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
           </section>
 
           <section className="project-page-section">
-            <h2>Key Contributions</h2>
+            <h2>Key contributions</h2>
 
             <ul className="project-page-highlights">
               {state.project.highlights.map((highlight) => (

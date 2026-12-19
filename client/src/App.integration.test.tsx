@@ -86,7 +86,7 @@ describe("Application — homepage", () => {
     renderApplication();
 
     const group = screen
-      .getByRole("heading", { level: 3, name: "Soft Skills" })
+      .getByRole("heading", { level: 3, name: "Soft skills" })
       .closest("article") as HTMLElement;
 
     expect(
@@ -599,7 +599,7 @@ describe("Application — unknown routes", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "Page Not Found",
+        name: "Page not found",
         level: 1,
       }),
     ).toBeInTheDocument();
@@ -609,7 +609,7 @@ describe("Application — unknown routes", () => {
     ).toBeInTheDocument();
 
     await waitFor(() => {
-      expect(document.title).toBe("Page Not Found | Akanksha Gupta");
+      expect(document.title).toBe("Page not found | Akanksha Gupta");
     });
 
     expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
@@ -633,7 +633,7 @@ describe("Application — unknown routes", () => {
 
     expect(
       screen.queryByRole("heading", {
-        name: "Page Not Found",
+        name: "Page not found",
       }),
     ).not.toBeInTheDocument();
 

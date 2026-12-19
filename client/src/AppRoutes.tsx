@@ -24,7 +24,7 @@ export function AppRoutes() {
             element={
               <>
                 <RouteMetadata
-                  title="Page Not Found | Akanksha Gupta"
+                  title="Page not found | Akanksha Gupta"
                   description="The requested page does not exist."
                   robots="noindex, nofollow"
                 />
@@ -33,7 +33,7 @@ export function AppRoutes() {
                   tabIndex={-1}
                   className="project-details-page"
                 >
-                  <h1>Page Not Found</h1>
+                  <h1>Page not found</h1>
 
                   <p>The requested page does not exist.</p>
 

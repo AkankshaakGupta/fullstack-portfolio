@@ -20,7 +20,7 @@ describe("OpenSource", () => {
   it("links every pull request of each contribution in a new tab", () => {
     render(<OpenSource contributions={contributions} />);
 
-    const section = screen.getByRole("region", { name: "Open Source" });
+    const section = screen.getByRole("region", { name: "Open source" });
     const links = within(section).getAllByRole("link");
 
     expect(links.map((link) => link.getAttribute("href"))).toEqual([

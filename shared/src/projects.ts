@@ -27,9 +27,9 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Angular",
       "TypeScript",
       "RxJS",
+      "Jest",
       "Reactive Forms",
       "REST APIs",
-      "Jest",
     ],
     decisions: [
       "Unlocked capture rows one at a time, so captures always run in sequence.",
@@ -70,12 +70,12 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     role: "Extended the React config tool, wrote its Node.js/Express endpoints and built S3 config loading for the Angular app, staged but not yet released.",
     technologies: [
       "React",
-      "TypeScript",
-      "SCSS Modules",
       "Node.js",
       "Express",
-      "AWS S3",
+      "TypeScript",
       "Angular",
+      "AWS S3",
+      "SCSS Modules",
     ],
     decisions: [
       "Detected the environment from the hostname, so one build can serve every environment.",
@@ -168,10 +168,10 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     technologies: [
       "Angular",
       "TypeScript",
-      "Angular i18n",
-      "Crowdin",
       "Angular Material",
+      "Angular i18n",
       "SCSS",
+      "Crowdin",
     ],
     highlights: [
       "Implemented the portal's US English version.",

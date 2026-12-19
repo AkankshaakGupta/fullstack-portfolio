@@ -110,7 +110,7 @@ describe("ProjectDetailsContent — case study", () => {
   it("omits key decisions and next steps when absent", () => {
     renderProjectPage(createReactProject());
 
-    expect(screen.getByText("FEATURED PROJECT")).toBeVisible();
+    expect(screen.getByText("Featured project")).toBeVisible();
     expect(
       screen.queryByRole("heading", { name: "Key decisions" }),
     ).not.toBeInTheDocument();
@@ -174,7 +174,7 @@ describe("ProjectDetailsContent — case study", () => {
       screen.queryByRole("heading", { name: "My role" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "Key Contributions" }),
+      screen.getByRole("heading", { level: 2, name: "Key contributions" }),
     ).toBeInTheDocument();
   });
 });

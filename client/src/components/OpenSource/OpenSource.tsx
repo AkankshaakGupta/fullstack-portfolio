@@ -25,9 +25,9 @@ function OpenSourceComponent({ contributions }: OpenSourceProps) {
       aria-labelledby="open-source-heading"
       tabIndex={-1}
     >
-      <p className="open-source-label">MERGED CONTRIBUTIONS</p>
+      <p className="open-source-label">Merged contributions</p>
 
-      <h2 id="open-source-heading">Open Source</h2>
+      <h2 id="open-source-heading">Open source</h2>
 
       <ul className="open-source-list">
         {contributions.map((contribution) => (

@@ -19,9 +19,9 @@ function SkillsComponent({ groups }: SkillsProps) {
       aria-labelledby="skills-heading"
       tabIndex={-1}
     >
-      <p className="skills-label">TECHNICAL EXPERTISE</p>
+      <p className="skills-label">Technical expertise</p>
 
-      <h2 id="skills-heading">Skills & Technologies</h2>
+      <h2 id="skills-heading">Skills & technologies</h2>
 
       <p className="skills-description">
         Technologies, engineering practices and ways of working from

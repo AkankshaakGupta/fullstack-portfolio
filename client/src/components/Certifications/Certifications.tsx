@@ -22,7 +22,7 @@ function CertificationsComponent({ certifications }: CertificationsProps) {
       aria-labelledby="certifications-heading"
       tabIndex={-1}
     >
-      <p className="certifications-label">CONTINUOUS LEARNING</p>
+      <p className="certifications-label">Continuous learning</p>
 
       <h2 id="certifications-heading">Certifications</h2>
 

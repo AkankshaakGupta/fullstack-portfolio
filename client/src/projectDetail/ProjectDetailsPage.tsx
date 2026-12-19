@@ -21,14 +21,14 @@ export function ProjectDetailsPage() {
   return (
     <>
       <RouteMetadata
-        title="Project Details | Akanksha Gupta"
+        title="Project details | Akanksha Gupta"
         description="Explore featured frontend engineering projects by Akanksha Gupta."
       />
       <main id="main-content" tabIndex={-1} className="project-details-page">
         <Suspense
           fallback={
             <section>
-              <h1>Project Details</h1>
+              <h1>Project details</h1>
 
               <StatusMessage
                 status="loading"

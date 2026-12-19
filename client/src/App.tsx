@@ -125,17 +125,17 @@ const certifications: Certification[] = [
 const skillGroups: SkillGroup[] = [
   {
     id: "core-frontend",
-    title: "Core Frontend",
+    title: "Core frontend",
     skills: ["Angular", "TypeScript", "JavaScript", "RxJS", "HTML5", "CSS3"],
   },
   {
     id: "react-ui",
-    title: "React & UI Development",
+    title: "React & UI development",
     skills: ["React", "Component Design", "Responsive Design", "CSS Modules"],
   },
   {
     id: "backend-cloud",
-    title: "Backend & Cloud",
+    title: "Backend & cloud",
     skills: [
       "Node.js",
       "Express",
@@ -147,7 +147,7 @@ const skillGroups: SkillGroup[] = [
   },
   {
     id: "testing",
-    title: "Testing & Quality",
+    title: "Testing & quality",
     skills: [
       "Jest",
       "Vitest",
@@ -158,12 +158,12 @@ const skillGroups: SkillGroup[] = [
   },
   {
     id: "engineering",
-    title: "Engineering Practices",
+    title: "Engineering practices",
     skills: ["Git", "Feature Flags", "RBAC", "Angular i18n", "Code Reviews"],
   },
   {
     id: "soft-skills",
-    title: "Soft Skills",
+    title: "Soft skills",
     skills: [
       "Ownership & Accountability",
       "Problem-Solving",
@@ -183,7 +183,7 @@ const skillGroups: SkillGroup[] = [
 const strengths: Strength[] = [
   {
     id: "ownership",
-    title: "Feature Ownership",
+    title: "Feature ownership",
     description: "Frontend development from requirements through testing.",
   },
   {
