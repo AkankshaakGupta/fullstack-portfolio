@@ -228,3 +228,10 @@
   color: var(--color-heading);
   font-weight: var(--font-weight-semibold);
 }
+
+.project-page-flow-note {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}

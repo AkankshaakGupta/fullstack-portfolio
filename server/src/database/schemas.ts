@@ -61,6 +61,24 @@ export const projectValidator: Document = {
         },
       },
 
+      flowNote: {
+        bsonType: "string",
+      },
+
+      impact: {
+        bsonType: "array",
+        items: {
+          bsonType: "string",
+        },
+      },
+
+      testing: {
+        bsonType: "array",
+        items: {
+          bsonType: "string",
+        },
+      },
+
       facts: {
         bsonType: "object",
         required: ["company", "role", "status"],

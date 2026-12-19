@@ -35,6 +35,30 @@ function getAdjacentProjects(projectId: number) {
     : { previous: ordered[index - 1], next: ordered[index + 1] };
 }
 
+type ListSectionProps = {
+  title: string;
+  items?: readonly string[];
+};
+
+// An optional bulleted section, omitted when there is nothing to list.
+function ListSection({ title, items }: ListSectionProps) {
+  if (!items || items.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="project-page-section">
+      <h2>{title}</h2>
+
+      <ul className="project-page-highlights">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 type ProjectPagerProps = {
   projectId: number;
   returnSearch: string;
@@ -88,10 +112,10 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
         ? {
             title:
               state.statusCode === 404
-                ? "Project Not Found | Akanksha Gupta"
+                ? "Project not found | Akanksha Gupta"
                 : state.statusCode === 400
-                  ? "Invalid Project ID | Akanksha Gupta"
-                  : "Unable to Load Project | Akanksha Gupta",
+                  ? "Invalid project ID | Akanksha Gupta"
+                  : "Unable to load project | Akanksha Gupta",
             description: state.message,
             robots: "noindex, nofollow",
           }
@@ -229,6 +253,12 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
                   <li key={step}>{step}</li>
                 ))}
               </ol>
+
+              {state.project.flowNote && (
+                <p className="project-page-flow-note">
+                  {state.project.flowNote}
+                </p>
+              )}
             </section>
           )}
 
@@ -252,29 +282,13 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
             </ul>
           </section>
 
-          {state.project.decisions && state.project.decisions.length > 0 && (
-            <section className="project-page-section">
-              <h2>Key decisions</h2>
-
-              <ul className="project-page-highlights">
-                {state.project.decisions.map((decision) => (
-                  <li key={decision}>{decision}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {state.project.nextSteps && state.project.nextSteps.length > 0 && (
-            <section className="project-page-section">
-              <h2>What I'd do next</h2>
-
-              <ul className="project-page-highlights">
-                {state.project.nextSteps.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ul>
-            </section>
-          )}
+          <ListSection title="Impact" items={state.project.impact} />
+          <ListSection title="Key decisions" items={state.project.decisions} />
+          <ListSection title="How I tested it" items={state.project.testing} />
+          <ListSection
+            title="What I'd do next"
+            items={state.project.nextSteps}
+          />
 
           <ProjectPager
             projectId={state.project.id}
@@ -297,7 +311,7 @@ export function ProjectDetailsContent() {
     return (
       <>
         <RouteMetadata
-          title="Invalid Project | Akanksha Gupta"
+          title="Invalid project | Akanksha Gupta"
           description="The requested project ID is invalid."
           robots="noindex, nofollow"
         />

@@ -351,8 +351,8 @@ describe("Application — project detail failures", () => {
       await waitFor(() => {
         expect(document.title).toBe(
           status === 404
-            ? "Project Not Found | Akanksha Gupta"
-            : "Invalid Project ID | Akanksha Gupta",
+            ? "Project not found | Akanksha Gupta"
+            : "Invalid project ID | Akanksha Gupta",
         );
       });
 

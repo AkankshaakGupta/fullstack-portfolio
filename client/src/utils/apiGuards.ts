@@ -56,6 +56,9 @@ export function isProject(value: unknown): value is Project {
     (value.decisions === undefined || isStringArray(value.decisions)) &&
     (value.nextSteps === undefined || isStringArray(value.nextSteps)) &&
     (value.flow === undefined || isStringArray(value.flow)) &&
+    (value.flowNote === undefined || typeof value.flowNote === "string") &&
+    (value.impact === undefined || isStringArray(value.impact)) &&
+    (value.testing === undefined || isStringArray(value.testing)) &&
     (value.facts === undefined || isProjectFacts(value.facts)) &&
     (value.repositoryUrl === undefined || isSafeHttpUrl(value.repositoryUrl)) &&
     (value.liveUrl === undefined || isSafeHttpUrl(value.liveUrl))

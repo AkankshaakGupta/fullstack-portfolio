@@ -28,6 +28,9 @@ export type Project = {
   decisions?: string[];
   nextSteps?: string[];
   flow?: string[];
+  flowNote?: string;
+  impact?: string[];
+  testing?: string[];
   facts?: ProjectFacts;
   repositoryUrl?: string;
   liveUrl?: string;

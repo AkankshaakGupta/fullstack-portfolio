@@ -29,7 +29,7 @@ function RouteErrorFallback({ onRetry, isModuleLoadError }: FallbackProps) {
   return (
     <>
       <RouteMetadata
-        title="Page Error | Akanksha Gupta"
+        title="Page error | Akanksha Gupta"
         description="This page could not be displayed."
         robots="noindex, nofollow"
       />

@@ -57,6 +57,15 @@ describe("API runtime guards", () => {
     expect(isProject({ ...project, flow: ["Authorize", 2] })).toBe(false);
   });
 
+  it("validates impact, testing and flow note types", () => {
+    expect(
+      isProject({ ...project, impact: ["a"], testing: ["b"], flowNote: "c" }),
+    ).toBe(true);
+    expect(isProject({ ...project, impact: [1] })).toBe(false);
+    expect(isProject({ ...project, testing: "b" })).toBe(false);
+    expect(isProject({ ...project, flowNote: 3 })).toBe(false);
+  });
+
   it("accepts complete facts and rejects incomplete ones", () => {
     const facts = { company: "Acme", role: "Engineer", status: "Live" };
 

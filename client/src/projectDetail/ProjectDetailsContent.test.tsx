@@ -89,6 +89,32 @@ describe("ProjectDetailsContent — case study", () => {
     expect(value("Stack")).toBe("React, TypeScript, Vite");
   });
 
+  it("shows impact, testing and a flow note when provided", () => {
+    renderProjectPage(
+      createReactProject({
+        flow: ["Authorize", "Capture"],
+        flowNote: "Illustrative amounts.",
+        impact: ["Shipped to every merchant."],
+        testing: ["Validation: negative amounts."],
+      }),
+    );
+
+    const listIn = (heading: string) =>
+      within(
+        screen
+          .getByRole("heading", { level: 2, name: heading })
+          .closest("section") as HTMLElement,
+      )
+        .getAllByRole("listitem")
+        .map((item) => item.textContent);
+
+    expect(listIn("Impact")).toEqual(["Shipped to every merchant."]);
+    expect(listIn("How I tested it")).toEqual([
+      "Validation: negative amounts.",
+    ]);
+    expect(screen.getByText("Illustrative amounts.")).toBeVisible();
+  });
+
   it("shows the flow as an ordered list of steps", () => {
     renderProjectPage(
       createReactProject({ flow: ["Authorize", "Capture", "Settle"] }),
@@ -119,6 +145,12 @@ describe("ProjectDetailsContent — case study", () => {
     ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: "How it works" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "Impact" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "How I tested it" }),
     ).not.toBeInTheDocument();
   });
 
