@@ -13,6 +13,7 @@ export type ProjectDocument = Pick<
   | "metrics"
   | "decisions"
   | "nextSteps"
+  | "flow"
   | "repositoryUrl"
   | "liveUrl"
 >;

@@ -68,6 +68,24 @@ describe("ProjectDetailsContent — case study", () => {
     expect(screen.getByText("Enforce ordering on the server.")).toBeVisible();
   });
 
+  it("shows the flow as an ordered list of steps", () => {
+    renderProjectPage(
+      createReactProject({ flow: ["Authorize", "Capture", "Settle"] }),
+    );
+
+    const section = screen
+      .getByRole("heading", { level: 2, name: "How it works" })
+      .closest("section") as HTMLElement;
+    const steps = within(section).getAllByRole("listitem");
+
+    expect(within(section).getByRole("list").tagName).toBe("OL");
+    expect(steps.map((step) => step.textContent)).toEqual([
+      "Authorize",
+      "Capture",
+      "Settle",
+    ]);
+  });
+
   it("omits key decisions and next steps when absent", () => {
     renderProjectPage(createReactProject());
 
@@ -77,6 +95,9 @@ describe("ProjectDetailsContent — case study", () => {
     ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: "What I'd do next" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "How it works" }),
     ).not.toBeInTheDocument();
   });
 

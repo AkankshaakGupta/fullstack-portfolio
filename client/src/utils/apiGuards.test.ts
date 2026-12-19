@@ -50,6 +50,13 @@ describe("API runtime guards", () => {
     ).toBe(false);
   });
 
+  it("accepts a string flow and rejects a malformed one", () => {
+    expect(isProject({ ...project, flow: ["Authorize", "Capture"] })).toBe(
+      true,
+    );
+    expect(isProject({ ...project, flow: ["Authorize", 2] })).toBe(false);
+  });
+
   it("accepts a valid contact success response", () => {
     expect(
       isContactSubmissionResponse({

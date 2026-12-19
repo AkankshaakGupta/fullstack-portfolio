@@ -64,6 +64,7 @@ export async function seedProjects(
       }),
       ...(project.decisions && { decisions: [...project.decisions] }),
       ...(project.nextSteps && { nextSteps: [...project.nextSteps] }),
+      ...(project.flow && { flow: [...project.flow] }),
       ...(project.repositoryUrl && { repositoryUrl: project.repositoryUrl }),
       ...(project.liveUrl && { liveUrl: project.liveUrl }),
     };

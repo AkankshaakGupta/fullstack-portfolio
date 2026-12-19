@@ -17,6 +17,7 @@ export function toProject(document: ProjectDocument): Project {
     }),
     ...(document.decisions && { decisions: [...document.decisions] }),
     ...(document.nextSteps && { nextSteps: [...document.nextSteps] }),
+    ...(document.flow && { flow: [...document.flow] }),
     ...(document.repositoryUrl && { repositoryUrl: document.repositoryUrl }),
     ...(document.liveUrl && { liveUrl: document.liveUrl }),
   };

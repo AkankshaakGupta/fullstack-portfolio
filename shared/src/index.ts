@@ -20,6 +20,7 @@ export type Project = {
   metrics?: ProjectMetric[];
   decisions?: string[];
   nextSteps?: string[];
+  flow?: string[];
   repositoryUrl?: string;
   liveUrl?: string;
 };

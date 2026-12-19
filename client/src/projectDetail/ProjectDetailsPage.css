@@ -139,3 +139,63 @@
   outline: 3px solid var(--color-focus-light);
   outline-offset: 4px;
 }
+
+/* Step-by-step flow diagram */
+
+.project-page-flow {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: flow-step;
+}
+
+.project-page-flow li {
+  position: relative;
+  flex: 1 1 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  counter-increment: flow-step;
+}
+
+.project-page-flow li::before {
+  content: counter(flow-step) / "";
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+}
+
+.project-page-flow li:not(:last-child)::after {
+  content: "→" / "";
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * var(--space-5));
+  width: var(--space-5);
+  color: var(--color-primary);
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 899px) {
+  .project-page-flow {
+    flex-direction: column;
+  }
+
+  .project-page-flow li:not(:last-child)::after {
+    content: "↓" / "";
+    top: auto;
+    right: auto;
+    bottom: calc(-1 * var(--space-5));
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

@@ -35,6 +35,12 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     nextSteps: [
       "Enforce capture order on the server too, not only by disabling rows in the UI.",
     ],
+    flow: [
+      "Card payment authorized",
+      "Capture 1: first row unlocks",
+      "Captures 2 to n: each row unlocks in turn",
+      "Final capture (up to 99 in total)",
+    ],
     highlights: [
       "Owned frontend delivery through production release.",
       "Built the capture workflow with dynamic Angular Reactive Forms (FormArray): each capture row unlocks only after the previous one succeeds, with remaining-amount validation and final-capture handling.",

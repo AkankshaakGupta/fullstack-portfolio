@@ -197,6 +197,18 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
             </div>
           )}
 
+          {state.project.flow && state.project.flow.length > 0 && (
+            <section className="project-page-section">
+              <h2>How it works</h2>
+
+              <ol className="project-page-flow">
+                {state.project.flow.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+            </section>
+          )}
+
           <section className="project-page-section">
             <h2>Technologies</h2>
 

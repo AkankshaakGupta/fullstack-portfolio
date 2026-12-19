@@ -54,6 +54,13 @@ export const projectValidator: Document = {
         },
       },
 
+      flow: {
+        bsonType: "array",
+        items: {
+          bsonType: "string",
+        },
+      },
+
       problem: {
         bsonType: "string",
       },
