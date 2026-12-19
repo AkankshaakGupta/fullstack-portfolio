@@ -24,7 +24,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       { value: "4", label: "payment actions: capture, void, refund, reversal" },
       {
         value: "90%+",
-        label: "module unit test coverage, above the team’s 85% minimum",
+        label: "module unit test coverage",
       },
     ],
     technologies: [
