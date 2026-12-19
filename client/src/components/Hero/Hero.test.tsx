@@ -63,6 +63,20 @@ describe("Hero", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("shows the photo with descriptive alt text when provided", () => {
+    render(<Hero {...props} photoUrl="/images/headshot.webp" />);
+
+    expect(
+      screen.getByRole("img", { name: `Photo of ${props.name}` }),
+    ).toHaveAttribute("src", "/images/headshot.webp");
+  });
+
+  it("renders no photo when none is provided", () => {
+    render(<Hero {...props} />);
+
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+
   it("shows what the candidate is looking for and the résumé link", () => {
     render(
       <Hero {...props} lookingFor="Frontend roles" resumeUrl="/resume.pdf" />,

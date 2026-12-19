@@ -22,6 +22,21 @@
   margin: 0 auto;
 }
 
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.photo {
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 3px solid var(--color-border);
+  object-fit: cover;
+}
+
 .greeting {
   margin: 0;
   color: var(--color-primary);
@@ -136,6 +151,11 @@
 }
 
 @media (max-width: 600px) {
+  .photo {
+    width: 64px;
+    height: 64px;
+  }
+
   .hero {
     margin: 0 calc(-1 * var(--page-gutter-mobile));
     padding-inline: var(--page-gutter-mobile);

@@ -7,6 +7,7 @@ type HeroProps = {
   headline: string;
   summary: string;
   lookingFor?: string;
+  photoUrl?: string;
   resumeUrl?: string;
   email?: string;
   githubUrl: string;
@@ -19,6 +20,7 @@ export function Hero({
   headline,
   summary,
   lookingFor,
+  photoUrl,
   resumeUrl,
   email,
   githubUrl,
@@ -47,9 +49,21 @@ export function Hero({
       tabIndex={-1}
     >
       <div className={styles.inner}>
-        <p className={styles.greeting}>
-          {name} · {role}
-        </p>
+        <div className={styles.identity}>
+          {photoUrl && (
+            <img
+              src={photoUrl}
+              alt={`Photo of ${name}`}
+              className={styles.photo}
+              width={88}
+              height={88}
+              decoding="async"
+            />
+          )}
+          <p className={styles.greeting}>
+            {name} · {role}
+          </p>
+        </div>
 
         <h1 id="hero-title">{headline}</h1>
 

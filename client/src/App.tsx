@@ -236,6 +236,7 @@ function App() {
             headline="I ship reliable fintech UIs in React, Angular and TypeScript."
             summary="3.5+ years building payment workflows, transaction management and reusable UI, with tests, accessibility and performance built in."
             lookingFor="Frontend engineering roles · Gurugram, Delhi NCR or remote · open to relocation · available immediately"
+            photoUrl="/images/headshot.webp"
             resumeUrl={RESUME_URL}
             githubUrl={GITHUB_URL}
             linkedinUrl={LINKEDIN_URL}
