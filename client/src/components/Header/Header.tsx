@@ -8,6 +8,7 @@ const navigationLinks = [
   { label: "How I build", href: "#proof" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
+  { label: "Certifications", href: "#certifications" },
   { label: "Contact", href: "#contact", isCallToAction: true },
 ];
 

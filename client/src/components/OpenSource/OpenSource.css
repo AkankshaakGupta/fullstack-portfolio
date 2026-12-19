@@ -1,0 +1,79 @@
+.open-source-section {
+  max-width: var(--container-width);
+  margin: var(--section-padding) auto;
+  padding: 40px 0 0;
+}
+
+.open-source-label {
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.open-source-section h2 {
+  font-size: clamp(28px, 4vw, 38px);
+  color: var(--color-heading);
+  margin: 16px 0 var(--space-6);
+}
+
+.open-source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.open-source-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.open-source-card h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-heading);
+  font-size: 17px;
+}
+
+.open-source-card p {
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.open-source-card .open-source-stack {
+  margin: var(--space-3) 0 var(--space-4);
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+.open-source-card .open-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: auto;
+}
+
+.open-source-links a {
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.open-source-links a:hover {
+  color: var(--color-primary-hover);
+}
+
+.open-source-links a:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}

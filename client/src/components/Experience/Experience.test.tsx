@@ -2,9 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Experience } from "./Experience";
 
-const strengths = [
-  { id: "a", title: "Ownership", description: "End to end." },
-];
+const strengths = [{ id: "a", title: "Ownership", description: "End to end." }];
 const jobs = [
   {
     id: "j1",
@@ -37,6 +35,21 @@ describe("Experience", () => {
         name: "Frontend Engineer · Example Co",
       }),
     ).toBeInTheDocument();
+  });
+
+  it("lists recognition under the job timeline when provided", () => {
+    render(
+      <Experience
+        jobs={jobs}
+        strengths={strengths}
+        recognition={["Rated Outstanding Contributor."]}
+      />,
+    );
+
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Recognition" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Rated Outstanding Contributor.")).toBeVisible();
   });
 
   it("renders nothing when there is no content", () => {

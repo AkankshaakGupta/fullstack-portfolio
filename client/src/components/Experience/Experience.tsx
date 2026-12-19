@@ -18,9 +18,14 @@ export type Strength = {
 type ExperienceProps = {
   jobs: readonly Job[];
   strengths: readonly Strength[];
+  recognition?: readonly string[];
 };
 
-export function Experience({ jobs, strengths }: ExperienceProps) {
+export function Experience({
+  jobs,
+  strengths,
+  recognition = [],
+}: ExperienceProps) {
   if (jobs.length === 0 && strengths.length === 0) {
     return null;
   }
@@ -34,25 +39,36 @@ export function Experience({ jobs, strengths }: ExperienceProps) {
       aria-labelledby="experience-heading"
       tabIndex={-1}
     >
-      <h2 id="experience-heading">
-        {hasJobs ? "Experience" : "What I bring"}
-      </h2>
+      <h2 id="experience-heading">{hasJobs ? "Experience" : "What I bring"}</h2>
 
       <div className="experience-layout">
-        {hasJobs && (
-          <ol className="experience-list">
-            {jobs.map((job) => (
-              <li key={job.id} className="experience-item">
-                <p className="experience-dates">{job.dates}</p>
-                <h3>
-                  {job.role} · {job.company}
-                </h3>
-                <p>{job.impact}</p>
-                {job.stack && <p className="experience-stack">{job.stack}</p>}
-              </li>
-            ))}
-          </ol>
-        )}
+        <div className="experience-main">
+          {hasJobs && (
+            <ol className="experience-list">
+              {jobs.map((job) => (
+                <li key={job.id} className="experience-item">
+                  <p className="experience-dates">{job.dates}</p>
+                  <h3>
+                    {job.role} · {job.company}
+                  </h3>
+                  <p>{job.impact}</p>
+                  {job.stack && <p className="experience-stack">{job.stack}</p>}
+                </li>
+              ))}
+            </ol>
+          )}
+
+          {recognition.length > 0 && (
+            <div className="experience-recognition">
+              <h3>Recognition</h3>
+              <ul>
+                {recognition.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
 
         {strengths.length > 0 && (
           <ul className="strength-grid" aria-label="Strengths">

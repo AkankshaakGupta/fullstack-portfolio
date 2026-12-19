@@ -12,6 +12,10 @@ import { Footer } from "./components/Footer/Footer";
 import { FeaturedWork } from "./components/FeaturedWork/FeaturedWork";
 import { Skills, type SkillGroup } from "./components/Skills/Skills";
 import {
+  OpenSource,
+  type Contribution,
+} from "./components/OpenSource/OpenSource";
+import {
   Certifications,
   type Certification,
 } from "./components/Certifications/Certifications";
@@ -25,27 +29,70 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/akanksha-gupta-659998244/";
 const REPOSITORY_URL =
   "https://github.com/AkankshaakGupta/akanksha-gupta-portfolio";
 
-// Set to "/resume.pdf" once the PDF is in client/public.
-const RESUME_URL: string | undefined = undefined;
+// Public résumé: trimmed copy, no phone number.
+const RESUME_URL = "/Akanksha_Gupta_Resume.pdf";
 
 const jobs: Job[] = [
   {
-    id: "verifone-sde2",
-    dates: "Nov 2024 – Feb 2026",
-    role: "Software Development Engineer II",
+    id: "verifone",
+    dates: "Jun 2022 – Feb 2026",
+    role: "Software Development Engineer I → II",
     company: "Verifone",
     impact:
-      "Owned frontend delivery of Multiple Partial Capture for merchant-facing, white-label payment apps. Lifted one module's UI automation coverage from 0% to about 90% in a month and fixed theming across 3–4 customer brands.",
-    stack: "Angular · TypeScript · RxJS · Jest · Selenium · Node.js · AWS S3",
+      "Owned frontend delivery of Multiple Partial Capture for merchant-facing, white-label payment apps, and fixed theming across 3–4 customer brands. Raised one module's UI automation coverage from 0% to about 90%. Coordinated sprint planning and code reviews during the technical lead's extended leave as the team grew from 5 to 10–12 engineers, and shipped Angular i18n and Jenkins releases.",
+    stack:
+      "Angular · TypeScript · RxJS · Jest · Selenium · Node.js · AWS S3 · Jenkins",
+  },
+];
+
+const recognition = [
+  "Rated Outstanding Contributor (5/5) for FY2024 and Highly Effective Contributor (4/5) for FY2023 at Verifone.",
+  "Leadership kudos (Aug 2025) for keeping critical projects on schedule during the technical lead's absence.",
+];
+
+const contributions: Contribution[] = [
+  {
+    id: "unslop-anything",
+    project: "unslop-anything",
+    summary:
+      "Fixed a static-analysis rule so it catches greetings built by string concatenation across TypeScript, Kotlin, Dart and Swift, with a regression test.",
+    stack: "TypeScript",
+    pullRequests: [
+      {
+        number: 1184,
+        url: "https://github.com/erkamyaman/unslop-anything/pull/1184",
+      },
+    ],
   },
   {
-    id: "verifone-sde1",
-    dates: "Jun 2022 – Oct 2024",
-    role: "Software Development Engineer I",
-    company: "Verifone",
-    impact:
-      "Acted as interim technical lead, running sprints and code reviews as the team grew from 5 to 10–12 engineers. Shipped Angular i18n, production UI fixes and Jenkins releases.",
-    stack: "Angular · TypeScript · Jenkins · Crowdin i18n",
+    id: "panic-support-website",
+    project: "panic-support-website",
+    summary:
+      "Built a 30-day mood and episode trend chart in React (inline SVG, filters, hover details, screen-reader summary) with 20 Vitest tests, and set up the project's test environment.",
+    stack: "React · Vitest",
+    pullRequests: [
+      {
+        number: 137,
+        url: "https://github.com/hasan2733/panic-support-website/pull/137",
+      },
+      {
+        number: 116,
+        url: "https://github.com/hasan2733/panic-support-website/pull/116",
+      },
+    ],
+  },
+  {
+    id: "podium",
+    project: "Podium",
+    summary:
+      "Added accessible labels to the gallery filter controls of an open-source hackathon platform.",
+    stack: "Next.js · React",
+    pullRequests: [
+      {
+        number: 19,
+        url: "https://github.com/ScalerOpenSourceLabsOrg/podium/pull/19",
+      },
+    ],
   },
 ];
 
@@ -64,22 +111,6 @@ const certifications: Certification[] = [
     issuer: "be10x",
     issued: "December 2026",
     url: "/certificates/ai-solutions-builder.pdf",
-    linkLabel: "View certificate",
-  },
-  {
-    id: "ai-content-creator",
-    title: "Certified AI Content Creator",
-    issuer: "be10x",
-    issued: "December 2026",
-    url: "/certificates/ai-content-creator.pdf",
-    linkLabel: "View certificate",
-  },
-  {
-    id: "voice-ai-ads-specialist",
-    title: "Certified Voice AI & Ads Specialist",
-    issuer: "be10x",
-    issued: "December 2026",
-    url: "/certificates/voice-ai-ads-specialist.pdf",
     linkLabel: "View certificate",
   },
   {
@@ -104,9 +135,32 @@ const skillGroups: SkillGroup[] = [
     skills: ["React", "Component Design", "Responsive Design", "CSS Modules"],
   },
   {
+    id: "backend-cloud",
+    title: "Backend & Cloud",
+    skills: [
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "REST APIs",
+      "AWS S3",
+      "Jenkins CI/CD",
+    ],
+  },
+  {
+    id: "testing",
+    title: "Testing & Quality",
+    skills: [
+      "Jest",
+      "Vitest",
+      "Selenium (Java)",
+      "Postman",
+      "Accessibility (ARIA)",
+    ],
+  },
+  {
     id: "engineering",
-    title: "Engineering & Integration",
-    skills: ["REST APIs", "Git", "Unit Testing", "Feature Flags"],
+    title: "Engineering Practices",
+    skills: ["Git", "Feature Flags", "RBAC", "Angular i18n", "Code Reviews"],
   },
   {
     id: "soft-skills",
@@ -114,7 +168,6 @@ const skillGroups: SkillGroup[] = [
     skills: [
       "Team Leadership",
       "Sprint Planning",
-      "Code Reviews",
       "Stakeholder Collaboration",
       "Ownership",
       "Problem Solving",
@@ -200,7 +253,13 @@ function App() {
             repositoryUrl={REPOSITORY_URL}
           />
 
-          <Experience jobs={jobs} strengths={strengths} />
+          <Experience
+            jobs={jobs}
+            strengths={strengths}
+            recognition={recognition}
+          />
+
+          <OpenSource contributions={contributions} />
 
           <Skills groups={skillGroups} />
 
