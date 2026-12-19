@@ -257,8 +257,8 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
                   <img
                     src={state.project.diagram.src}
                     alt={state.project.diagram.alt}
-                    width={1200}
-                    height={640}
+                    width={1600}
+                    height={534}
                     loading="lazy"
                     decoding="async"
                   />

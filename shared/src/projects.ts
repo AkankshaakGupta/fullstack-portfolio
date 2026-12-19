@@ -36,8 +36,8 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "REST APIs",
     ],
     diagram: {
-      src: "/images/capture-lifecycle.svg",
-      alt: "State-transition diagram of a capture. Authorized, with the feature on for the merchant, leads to Capture row ready, where the amount must be above zero and no more than the remaining balance, and the role permission is checked. Submit moves to Submitting, where the row is locked so it can't be sent twice. On success the capture is Captured: state is refreshed from the backend and the remaining balance recalculated. From there the next row unlocks, up to 99 captures, or a final capture leads to Capture complete. On failure the request is marked failed, an error is shown and later rows stay locked; retry returns to Capture row ready. Example with fictional amounts: $1,000 authorized, capture $400 leaves $600, capture $350 leaves $250, final capture $250 leaves $0.",
+      src: "/images/capture-flow.webp",
+      alt: "Multiple Partial Capture flow with fictional amounts: $1,000 authorized, capture 1 of $400 leaves $600 remaining, capture 2 of $350 leaves $250 remaining, and a final capture of $250 leaves $0 remaining.",
       caption:
         "Illustrative example with fictional amounts. Select the diagram to open it full size.",
     },
