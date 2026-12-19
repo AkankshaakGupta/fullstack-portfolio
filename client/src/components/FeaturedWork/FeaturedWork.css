@@ -45,6 +45,15 @@
   overflow-wrap: anywhere;
 }
 
+.work-card .work-context {
+  margin: 0 0 var(--space-2);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
 .work-card h3 {
   color: var(--color-heading);
   font-size: 20px;

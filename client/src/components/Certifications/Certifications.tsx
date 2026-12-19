@@ -40,7 +40,7 @@ function CertificationsComponent({ certifications }: CertificationsProps) {
               target="_blank"
               rel="noopener noreferrer"
               className="certification-link"
-              aria-label={`${certification.linkLabel}: ${certification.title}`}
+              aria-label={`${certification.linkLabel}: ${certification.title} (opens in a new tab)`}
             >
               {certification.linkLabel}
               <span aria-hidden="true"> ↗</span>

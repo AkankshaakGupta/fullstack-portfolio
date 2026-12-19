@@ -33,6 +33,7 @@ export function isProject(value: unknown): value is Project {
     typeof value.description === "string" &&
     isStringArray(value.technologies) &&
     isStringArray(value.highlights) &&
+    (value.context === undefined || typeof value.context === "string") &&
     (value.problem === undefined || typeof value.problem === "string") &&
     (value.role === undefined || typeof value.role === "string") &&
     (value.metrics === undefined ||
@@ -43,6 +44,8 @@ export function isProject(value: unknown): value is Project {
             typeof metric.value === "string" &&
             typeof metric.label === "string",
         ))) &&
+    (value.decisions === undefined || isStringArray(value.decisions)) &&
+    (value.nextSteps === undefined || isStringArray(value.nextSteps)) &&
     (value.repositoryUrl === undefined ||
       isSafeHttpUrl(value.repositoryUrl)) &&
     (value.liveUrl === undefined || isSafeHttpUrl(value.liveUrl))

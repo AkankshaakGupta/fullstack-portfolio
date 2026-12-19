@@ -1,38 +1,28 @@
-
 import {
   PROJECT_QUERY_LIMITS,
   type ProjectPageQuery,
   type ProjectTechnologyFilter,
 } from "@portfolio/contracts";
 
+// The homepage shows two cards per page; the API keeps its own default.
+export const HOME_PAGE_SIZE = 2;
+
 function parsePositiveInteger(
   value: string | null,
   fallback: number,
   maximum: number,
 ): number {
-  if (
-    value === null ||
-    !/^[1-9]\d*$/.test(value)
-  ) {
+  if (value === null || !/^[1-9]\d*$/.test(value)) {
     return fallback;
   }
 
   const parsed = Number(value);
 
-  return (
-    Number.isSafeInteger(parsed) &&
-    parsed <= maximum
-  )
-    ? parsed
-    : fallback;
+  return Number.isSafeInteger(parsed) && parsed <= maximum ? parsed : fallback;
 }
 
-function parseTechnology(
-  value: string | null,
-): ProjectTechnologyFilter {
-  switch (
-    value?.trim().toLowerCase()
-  ) {
+function parseTechnology(value: string | null): ProjectTechnologyFilter {
+  switch (value?.trim().toLowerCase()) {
     case "angular":
       return "Angular";
 
@@ -56,21 +46,14 @@ export function readProjectPageQuery(
 
     pageSize: parsePositiveInteger(
       params.get("pageSize"),
-      PROJECT_QUERY_LIMITS.defaultPageSize,
+      HOME_PAGE_SIZE,
       PROJECT_QUERY_LIMITS.maxPageSize,
     ),
 
-    search: (
-      params.get("search") ?? ""
-    )
+    search: (params.get("search") ?? "")
       .trim()
-      .slice(
-        0,
-        PROJECT_QUERY_LIMITS.maxSearchLength,
-      ),
+      .slice(0, PROJECT_QUERY_LIMITS.maxSearchLength),
 
-    technology: parseTechnology(
-      params.get("technology"),
-    ),
+    technology: parseTechnology(params.get("technology")),
   };
 }

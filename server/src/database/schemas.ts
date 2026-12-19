@@ -43,6 +43,24 @@ export const projectValidator: Document = {
         },
       },
 
+      context: {
+        bsonType: "string",
+      },
+
+      decisions: {
+        bsonType: "array",
+        items: {
+          bsonType: "string",
+        },
+      },
+
+      nextSteps: {
+        bsonType: "array",
+        items: {
+          bsonType: "string",
+        },
+      },
+
       problem: {
         bsonType: "string",
       },

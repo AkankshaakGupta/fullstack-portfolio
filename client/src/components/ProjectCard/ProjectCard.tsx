@@ -1,7 +1,6 @@
 import type { Project } from "@portfolio/contracts";
 import { memo, useId } from "react";
 import { Link, useLocation } from "react-router";
-import { ProjectMetrics } from "./ProjectMetrics";
 
 type ProjectCardProps = {
   project: Project;
@@ -14,11 +13,13 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
 
   return (
     <article className="work-card" aria-labelledby={titleId}>
+      {project.context && (
+        <p className="work-context">{project.context}</p>
+      )}
+
       <h3 id={titleId}>{project.title}</h3>
 
       <p>{project.description}</p>
-
-      <ProjectMetrics metrics={project.metrics} className="work-metrics" />
 
       <ul className="work-technologies" aria-label="Project technologies">
         {project.technologies.map((technology) => (

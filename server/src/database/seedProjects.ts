@@ -64,11 +64,14 @@ export async function seedProjects(
       description: project.description,
       technologies: [...project.technologies],
       highlights: [...project.highlights],
+      ...(project.context && { context: project.context }),
       ...(project.problem && { problem: project.problem }),
       ...(project.role && { role: project.role }),
       ...(project.metrics && {
         metrics: project.metrics.map((metric) => ({ ...metric })),
       }),
+      ...(project.decisions && { decisions: [...project.decisions] }),
+      ...(project.nextSteps && { nextSteps: [...project.nextSteps] }),
       ...(project.repositoryUrl && { repositoryUrl: project.repositoryUrl }),
       ...(project.liveUrl && { liveUrl: project.liveUrl }),
     };

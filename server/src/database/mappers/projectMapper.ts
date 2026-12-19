@@ -14,11 +14,14 @@ export function toProject(
     description: document.description,
     technologies: [...document.technologies],
     highlights: [...document.highlights],
+    ...(document.context && { context: document.context }),
     ...(document.problem && { problem: document.problem }),
     ...(document.role && { role: document.role }),
     ...(document.metrics && {
       metrics: document.metrics.map((metric) => ({ ...metric })),
     }),
+    ...(document.decisions && { decisions: [...document.decisions] }),
+    ...(document.nextSteps && { nextSteps: [...document.nextSteps] }),
     ...(document.repositoryUrl && { repositoryUrl: document.repositoryUrl }),
     ...(document.liveUrl && { liveUrl: document.liveUrl }),
   };

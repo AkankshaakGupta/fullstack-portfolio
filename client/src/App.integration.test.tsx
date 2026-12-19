@@ -20,6 +20,7 @@ import { installMatchMediaMock } from "./test/mocks/matchMediaMock";
 
 import { respondWithProjectPage } from "./test/mocks/projectPageApiMock";
 import { createProjectPage } from "./test/fixtures/projectPage";
+import { HOME_PAGE_SIZE } from "./utils/projectPageQuery";
 
 const fetchMock = setupFetchMock();
 
@@ -44,7 +45,7 @@ function renderApplication(route = "/") {
 
 describe("Application — homepage", () => {
   it("sets homepage title, description, social tags, and canonical URL", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([])));
+    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })));
 
     renderApplication();
 
@@ -75,8 +76,27 @@ describe("Application — homepage", () => {
     ).toHaveAttribute("href", `${window.location.origin}/`);
   });
 
+  it("leads At a glance with the rating and on-time delivery figures", () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })));
+
+    renderApplication();
+
+    const glance = screen.getByRole("region", { name: "At a glance" });
+    const values = within(glance)
+      .getAllByRole("definition")
+      .map((item) => item.textContent);
+
+    expect(values).toEqual(["3.5+", "5/5", ">95%", "760+"]);
+    expect(
+      within(glance).getByText("Outstanding Contributor rating, FY2024"),
+    ).toBeInTheDocument();
+    expect(
+      within(glance).queryByText(/production checks/i),
+    ).not.toBeInTheDocument();
+  });
+
   it("supports skipping navigation directly to focused main content", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([])));
+    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })));
 
     const { user } = renderApplication();
     const skipLink = screen.getByRole("link", {
@@ -111,7 +131,7 @@ describe("Application — homepage", () => {
     ).not.toBeInTheDocument();
 
     await act(async () => {
-      pending.resolve(jsonResponse(createProjectPage(projects)));
+      pending.resolve(jsonResponse(createProjectPage(projects, { pageSize: HOME_PAGE_SIZE })));
     });
 
     for (const project of projects) {
@@ -125,7 +145,7 @@ describe("Application — homepage", () => {
     expect(screen.queryByText("Loading projects...")).not.toBeInTheDocument();
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "/api/projects/page?page=1&pageSize=10&search=&technology=All",
+      "/api/projects/page?page=1&pageSize=2&search=&technology=All",
       expect.objectContaining({
         signal: expect.any(AbortSignal),
       }),
@@ -133,7 +153,7 @@ describe("Application — homepage", () => {
   });
 
   it("displays an empty state for an empty project list", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([])));
+    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })));
 
     renderApplication();
 
@@ -142,7 +162,7 @@ describe("Application — homepage", () => {
     ).toBeInTheDocument();
 
     expect(
-      screen.getByText("Showing 0 of 0 matching projects"),
+      screen.getByText("Showing 0 of 0 projects"),
     ).toBeInTheDocument();
   });
 
@@ -151,7 +171,7 @@ describe("Application — homepage", () => {
 
     fetchMock
       .mockResolvedValueOnce(jsonResponse({ message: "Server error" }, 500))
-      .mockResolvedValueOnce(jsonResponse(createProjectPage(projects)));
+      .mockResolvedValueOnce(jsonResponse(createProjectPage(projects, { pageSize: HOME_PAGE_SIZE })));
 
     const { user } = renderApplication();
     const main = screen.getByRole("main");
@@ -476,7 +496,7 @@ describe("Application — navigation workflow", () => {
     });
 
     const { user } = renderApplication(
-      "/?technology=React&search=Configuration",
+      "/?page=2&pageSize=1",
     );
 
     const openProject = await screen.findByRole("link", {
@@ -502,7 +522,7 @@ describe("Application — navigation workflow", () => {
 
     expect(backLink).toHaveAttribute(
       "href",
-      "/?technology=React&search=Configuration",
+      "/?page=2&pageSize=1",
     );
 
     await user.click(backLink);
@@ -523,17 +543,7 @@ describe("Application — navigation workflow", () => {
       "index, follow",
     );
 
-    expect(
-      screen.getByRole("button", {
-        name: /^React$/,
-      }),
-    ).toHaveAttribute("aria-pressed", "true");
-
-    expect(
-      screen.getByRole("searchbox", {
-        name: "Search Projects",
-      }),
-    ).toHaveValue("Configuration");
+    expect(screen.getByText("Page 2 of 2")).toBeInTheDocument();
 
     expect(
       screen.queryByRole("heading", {
@@ -541,9 +551,7 @@ describe("Application — navigation workflow", () => {
       }),
     ).not.toBeInTheDocument();
 
-    expect(
-      screen.getByText("Showing 1 of 1 matching projects"),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Showing 1 of 2 projects")).toBeInTheDocument();
 
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
@@ -553,7 +561,7 @@ describe("Application — unknown routes", () => {
   it("displays the fallback page and supports returning home", async () => {
     const projects = createProjectFixtures();
 
-    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage(projects)));
+    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage(projects, { pageSize: HOME_PAGE_SIZE })));
 
     const { user } = renderApplication("/unknown-page");
 
@@ -601,61 +609,35 @@ describe("Application — unknown routes", () => {
   });
 });
 
-it("requests server-filtered project results", async () => {
+it("ignores search and technology URL parameters while their controls are hidden", async () => {
   const projects = createProjectFixtures();
 
   fetchMock.mockImplementation(async (input) =>
     respondWithProjectPage(input, projects),
   );
 
-  const { user } = renderApplication();
+  renderApplication("/?technology=Angular&search=nothing");
 
-  await screen.findByText("Showing 2 of 2 matching projects");
+  expect(
+    await screen.findByText("Showing 2 of 2 projects"),
+  ).toBeInTheDocument();
 
-  const search = screen.getByRole("searchbox", {
-    name: "Search Projects",
-  });
-
-  await user.type(search, "Configuration");
-
-  expect(search).toHaveValue("Configuration");
-
-  await screen.findByText("Showing 1 of 1 matching projects");
+  expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole("group", {
+      name: "Filter projects by technology",
+    }),
+  ).not.toBeInTheDocument();
 
   const urls = fetchMock.mock.calls.map(
     ([input]) => new URL(String(input), "http://localhost"),
   );
 
   expect(
-    urls.some(
+    urls.every(
       (url) =>
-        url.pathname === "/api/projects/page" &&
-        url.searchParams.get("search") === "Configuration",
+        url.searchParams.get("search") === "" &&
+        url.searchParams.get("technology") === "All",
     ),
   ).toBe(true);
-
-  await user.click(
-    screen.getByRole("button", {
-      name: "Angular",
-    }),
-  );
-
-  expect(
-    await screen.findByText("No matching projects found."),
-  ).toBeInTheDocument();
-
-  await user.click(
-    screen.getByRole("button", {
-      name: "Reset Filters",
-    }),
-  );
-
-  expect(
-    await screen.findByText("Showing 2 of 2 matching projects"),
-  ).toBeInTheDocument();
-
-  expect(search).toHaveValue("");
-  expect(search).toHaveFocus();
-
-  expect(fetchMock.mock.calls.length).toBeGreaterThan(1);
 });

@@ -41,7 +41,8 @@ export function Contact({
             className="contact-button contact-button-secondary"
           >
             Connect on LinkedIn
-            <span aria-hidden="true"> ↗</span>
+            <span aria-hidden="true"> ↗</span>{" "}
+            <span className="visually-hidden">(opens in a new tab)</span>
           </a>
 
           {resumeUrl && (
@@ -51,7 +52,8 @@ export function Contact({
               rel="noopener noreferrer"
               className="contact-button contact-button-secondary"
             >
-              Download résumé (PDF)
+              Download résumé (PDF){" "}
+              <span className="visually-hidden">(opens in a new tab)</span>
             </a>
           )}
         </div>

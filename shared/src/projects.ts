@@ -9,6 +9,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
   {
     id: 1,
     title: "Multiple Partial Capture",
+    context: "Verifone · Production",
     description:
       "Merchant-facing feature at Verifone that lets one card authorization be captured in 2–99 sequential steps, built in Angular, TypeScript and RxJS.",
     problem: "Merchants could only capture a payment once, in full.",
@@ -21,38 +22,64 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     technologies: [
       "Angular",
       "TypeScript",
+      "RxJS",
+      "Reactive Forms",
       "REST APIs",
+      "Jest",
+    ],
+    decisions: [
+      "Unlocked capture rows one at a time, so captures always run in sequence.",
+      "Guarded each capture while its request was in flight, so it couldn't be sent twice.",
+      "Rebuilt transaction state from backend event logs rather than trusting local UI state.",
+      "Shipped behind an environment-based feature flag and the existing permission checks, so it could be enabled per environment.",
+    ],
+    nextSteps: [
+      "Enforce capture order on the server too, not only by disabling rows in the UI.",
     ],
     highlights: [
-      "Developed a dedicated UI for multiple partial captures.",
-      "Integrated API changes and frontend validations.",
-      "Preserved the existing full-capture workflow.",
-      "Supported controlled rollout using feature flags.",
+      "Owned frontend delivery through production release.",
+      "Built the capture workflow with dynamic Angular Reactive Forms (FormArray): each capture row unlocks only after the previous one succeeds, with remaining-amount validation and final-capture handling.",
+      "Integrated capture, void, refund and reversal REST APIs, agreeing request and response contracts and error handling with backend engineers.",
+      "Shared transaction state across components through RxJS services.",
+      "Gated payment actions behind an environment-based feature flag, role-based permission checks and route guards.",
     ],
   },
   {
     id: 2,
     title: "Runtime Configuration Manager",
+    context: "Verifone · Staged",
     description:
       "Extended an internal React tool to publish environment-specific configuration to AWS S3, and built runtime config loading for the Angular payment app (staged for release).",
     problem: "Each environment needed its own configuration, and every config change meant a rebuild.",
     role: "Extended the React config tool, wrote its Node.js/Express endpoints and built S3 config loading for the Angular app, staged but not yet released.",
     technologies: [
       "React",
-      "Angular",
+      "TypeScript",
+      "SCSS Modules",
       "Node.js",
       "Express",
       "AWS S3",
+      "Angular",
+    ],
+    decisions: [
+      "Detected the environment from the hostname, so one build can serve every environment.",
+      "Retried failed config loads and fell back to the bundled config, so the app still starts if S3 is unreachable.",
+      "Resolved OAuth2 sign-in settings from the same per-environment config.",
+    ],
+    nextSteps: [
+      "Release the staged runtime loader to production.",
     ],
     highlights: [
-      "Developed configuration management UI features using React.",
-      "Worked with environment-specific configuration loading.",
-      "Implemented retry and fallback handling.",
+      "Extended the internal Configuration Manager (React, TypeScript, SCSS Modules).",
+      "Wrote its Node.js/Express endpoints to publish environment-specific JSON configuration to AWS S3.",
+      "Built runtime S3 config loading for the Angular portal, with hostname-based environment detection, retries and fallback to bundled config (staged for release).",
+      "Wired the portal's ConfigService into AuthenticationService so OAuth2 sign-in settings resolve per environment.",
     ],
   },
   {
     id: 3,
     title: "Transaction List Optimization",
+    context: "Verifone · Production",
     description:
       "Improved transaction browsing through search, date-based filtering, and pagination.",
     problem: "Large transaction lists were hard to search and browse.",
@@ -62,15 +89,21 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "TypeScript",
       "REST APIs",
     ],
+    decisions: [
+      "Paginated large transaction lists instead of loading everything at once.",
+      "Gave loading, empty and error their own states, so users always know what is happening.",
+    ],
     highlights: [
-      "Implemented search and filtering functionality.",
+      "Added search and date-based filtering to the transaction list.",
       "Added pagination for large transaction datasets.",
-      "Improved loading, empty, and error states.",
+      "Designed clear loading, empty and error states.",
+      "Became the team's go-to engineer for the Transactions module.",
     ],
   },
   {
     id: 4,
     title: "Full-Stack Developer Portfolio",
+    context: "Personal project · Live",
     description:
       "Designed, built and deployed this portfolio: a React and Express application with MongoDB persistence, shared TypeScript contracts and automated quality gates.",
     technologies: [
@@ -78,6 +111,14 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "TypeScript",
       "Express",
       "MongoDB",
+    ],
+    decisions: [
+      "Bundled project data into the client, so pages render instantly while the free-tier API cold-starts.",
+      "Shared TypeScript contracts between client and server, so API changes fail at compile time.",
+      "Enforced a 100 KiB gzip JavaScript budget in CI and lazy-loaded the project pages.",
+    ],
+    nextSteps: [
+      "Add automated accessibility checks (axe) to the test suite.",
     ],
     highlights: [
       "Shared TypeScript API contracts between the React client and Express server.",
@@ -97,6 +138,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
   {
     id: 5,
     title: "Multi-language, Multi-brand Portal",
+    context: "Verifone · Production",
     description:
       "Delivered the US English version of Verifone Central, the Angular merchant and payments portal, added a new language to its i18n setup, and fixed theming across its white-labeled customer brands.",
     problem:
@@ -124,6 +166,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
   {
     id: 6,
     title: "UI Test Automation",
+    context: "Verifone · QA automation",
     description:
       "Raised one portal module's UI automation coverage from 0% to ~90% with Java Selenium tests, and wrote Jest and Spectator unit tests to the team's ~85% coverage target.",
     problem: "One portal module had no automated UI tests.",
@@ -139,6 +182,9 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Jest",
       "Spectator",
       "Angular",
+    ],
+    decisions: [
+      "Wrote the Selenium tests inside the QA team's existing Maven framework rather than starting a separate one.",
     ],
     highlights: [
       "Wrote Selenium UI tests within the existing Maven framework for the QA automation team.",

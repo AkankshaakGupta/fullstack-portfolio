@@ -4,6 +4,7 @@ import { useProject } from "../hooks/useProject";
 import { ProjectMetrics } from "../components/ProjectCard/ProjectMetrics";
 import { StatusMessage } from "../components/ui/StatusMessage/StatusMessage";
 import { RouteMetadata } from "../components/RouteMetadata/RouteMetadata";
+import { bundledProjects } from "../data/bundledProjects";
 
 type ProjectDetailsProps = {
   id: string;
@@ -22,6 +23,56 @@ function getPortfolioSearch(state: unknown): string {
   }
 
   return "";
+}
+
+// Previous and next projects, in the homepage's card order.
+function getAdjacentProjects(projectId: number) {
+  const ordered = [...bundledProjects].sort((a, b) => a.id - b.id);
+  const index = ordered.findIndex((project) => project.id === projectId);
+
+  return index === -1
+    ? { previous: undefined, next: undefined }
+    : { previous: ordered[index - 1], next: ordered[index + 1] };
+}
+
+type ProjectPagerProps = {
+  projectId: number;
+  returnSearch: string;
+};
+
+function ProjectPager({ projectId, returnSearch }: ProjectPagerProps) {
+  const { previous, next } = getAdjacentProjects(projectId);
+
+  if (!previous && !next) {
+    return null;
+  }
+
+  return (
+    <nav className="project-page-pager" aria-label="More projects">
+      {previous && (
+        <Link
+          to={`/projects/${previous.id}`}
+          state={{ portfolioSearch: returnSearch }}
+          className="project-pager-link"
+          aria-label={`Previous project: ${previous.title}`}
+        >
+          <span className="project-pager-direction">← Previous</span>
+          <span className="project-pager-title">{previous.title}</span>
+        </Link>
+      )}
+      {next && (
+        <Link
+          to={`/projects/${next.id}`}
+          state={{ portfolioSearch: returnSearch }}
+          className="project-pager-link project-pager-next"
+          aria-label={`Next project: ${next.title}`}
+        >
+          <span className="project-pager-direction">Next →</span>
+          <span className="project-pager-title">{next.title}</span>
+        </Link>
+      )}
+    </nav>
+  );
 }
 
 function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
@@ -89,7 +140,9 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
 
       {state.status === "success" && (
         <article aria-labelledby="project-heading">
-          <p className="project-page-label">FEATURED PROJECT</p>
+          <p className="project-page-label">
+            {state.project.context ?? "FEATURED PROJECT"}
+          </p>
 
           <h1 id="project-heading">{state.project.title}</h1>
 
@@ -109,7 +162,8 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
                   rel="noopener noreferrer"
                   className="work-external-link"
                 >
-                  Source code on GitHub ↗
+                  Source code on GitHub <span aria-hidden="true">↗</span>{" "}
+                  <span className="visually-hidden">(opens in a new tab)</span>
                 </a>
               )}
               {state.project.liveUrl && (
@@ -119,7 +173,8 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
                   rel="noopener noreferrer"
                   className="work-external-link"
                 >
-                  Live site ↗
+                  Live site <span aria-hidden="true">↗</span>{" "}
+                  <span className="visually-hidden">(opens in a new tab)</span>
                 </a>
               )}
             </p>
@@ -161,6 +216,35 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
               ))}
             </ul>
           </section>
+
+          {state.project.decisions && state.project.decisions.length > 0 && (
+            <section className="project-page-section">
+              <h2>Key decisions</h2>
+
+              <ul className="project-page-highlights">
+                {state.project.decisions.map((decision) => (
+                  <li key={decision}>{decision}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {state.project.nextSteps && state.project.nextSteps.length > 0 && (
+            <section className="project-page-section">
+              <h2>What I'd do next</h2>
+
+              <ul className="project-page-highlights">
+                {state.project.nextSteps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <ProjectPager
+            projectId={state.project.id}
+            returnSearch={returnSearch}
+          />
         </article>
       )}
     </>

@@ -1,4 +1,3 @@
-import { PORTFOLIO_PROJECTS } from "@portfolio/contracts";
 import { Header } from "./components/Header/Header";
 import { Hero } from "./components/Hero/Hero";
 import { AtAGlance } from "./components/AtAGlance/AtAGlance";
@@ -205,12 +204,11 @@ const engineeringPractices = [
   "Accessible: keyboard, contrast, reduced motion",
 ];
 
-const portfolioMetrics =
-  PORTFOLIO_PROJECTS.find((project) => project.repositoryUrl)?.metrics ?? [];
-
 const glanceMetrics = [
   { value: "3.5+", label: "years in fintech frontend" },
-  ...portfolioMetrics,
+  { value: "5/5", label: "Outstanding Contributor rating, FY2024" },
+  { value: ">95%", label: "on-time delivery goal met, FY2023" },
+  { value: "760+", label: "automated tests in this portfolio" },
 ];
 
 function App() {

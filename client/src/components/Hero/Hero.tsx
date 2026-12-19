@@ -74,7 +74,8 @@ export function Hero({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Download résumé (PDF)
+              Download résumé (PDF){" "}
+              <span className="visually-hidden">(opens in a new tab)</span>
             </a>
           )}
 
@@ -96,7 +97,8 @@ export function Hero({
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub <span aria-hidden="true">↗</span>
+            GitHub <span aria-hidden="true">↗</span>{" "}
+            <span className="visually-hidden">(opens in a new tab)</span>
           </a>
 
           <a
@@ -105,7 +107,8 @@ export function Hero({
             target="_blank"
             rel="noopener noreferrer"
           >
-            LinkedIn <span aria-hidden="true">↗</span>
+            LinkedIn <span aria-hidden="true">↗</span>{" "}
+            <span className="visually-hidden">(opens in a new tab)</span>
           </a>
         </div>
       </div>

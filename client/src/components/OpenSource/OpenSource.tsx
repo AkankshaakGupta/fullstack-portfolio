@@ -45,7 +45,7 @@ function OpenSourceComponent({ contributions }: OpenSourceProps) {
                   href={pullRequest.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Pull request #${pullRequest.number} on ${contribution.project}`}
+                  aria-label={`Pull request #${pullRequest.number} on ${contribution.project} (opens in a new tab)`}
                 >
                   PR #{pullRequest.number}
                   <span aria-hidden="true"> ↗</span>

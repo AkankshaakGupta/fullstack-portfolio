@@ -10,6 +10,7 @@ import {
 } from "@portfolio/contracts";
 
 import {
+  HOME_PAGE_SIZE,
   readProjectPageQuery,
 } from "./projectPageQuery";
 
@@ -22,7 +23,7 @@ describe("readProjectPageQuery", () => {
     ).toEqual({
       page: PROJECT_QUERY_LIMITS.defaultPage,
       pageSize:
-        PROJECT_QUERY_LIMITS.defaultPageSize,
+        HOME_PAGE_SIZE,
       search: "",
       technology: "All",
     });
@@ -78,7 +79,7 @@ describe("readProjectPageQuery", () => {
     expect(
       readProjectPageQuery(params).pageSize,
     ).toBe(
-      PROJECT_QUERY_LIMITS.defaultPageSize,
+      HOME_PAGE_SIZE,
     );
   });
 

@@ -30,6 +30,8 @@ import {
   createProjectPage,
 } from "../test/fixtures/projectPage";
 
+import { HOME_PAGE_SIZE } from "../utils/projectPageQuery";
+
 import {
   setupFetchMock,
   jsonResponse,
@@ -58,7 +60,7 @@ it("provides reload and navigation recovery for a rejected lazy import", async (
   );
 
   fetchMock.mockResolvedValueOnce(
-    jsonResponse(createProjectPage([]))
+    jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE }))
   );
 
   const { user } = renderWithProviders(
@@ -138,7 +140,7 @@ it("provides reload and navigation recovery for a rejected lazy import", async (
 
   expect(fetchMock)
     .toHaveBeenCalledWith(
-      "/api/projects/page?page=1&pageSize=10&search=&technology=All",
+      "/api/projects/page?page=1&pageSize=2&search=&technology=All",
       expect.objectContaining({
         signal: expect.any(AbortSignal),
       })

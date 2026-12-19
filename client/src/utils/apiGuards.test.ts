@@ -265,6 +265,7 @@ describe("Project optional fields guard", () => {
     expect(
       isProject({
         ...project,
+        context: "Verifone · Production",
         metrics: [{ value: "3", label: "releases" }],
         repositoryUrl: "https://github.com/example/repo",
         liveUrl: "https://example.com/",
@@ -276,5 +277,6 @@ describe("Project optional fields guard", () => {
     expect(isProject({ ...project, metrics: [{ value: 3, label: "x" }] })).toBe(false);
     expect(isProject({ ...project, repositoryUrl: "javascript:alert(1)" })).toBe(false);
     expect(isProject({ ...project, liveUrl: "not a url" })).toBe(false);
+    expect(isProject({ ...project, context: 42 })).toBe(false);
   });
 });

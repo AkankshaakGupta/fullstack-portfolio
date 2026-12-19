@@ -33,7 +33,7 @@ describe("Certifications", () => {
     expect(within(items[0]).getByText("Udemy · July 2023")).toBeVisible();
 
     const verify = within(items[0]).getByRole("link", {
-      name: "Verify certificate: Angular – The Complete Guide",
+      name: "Verify certificate: Angular – The Complete Guide (opens in a new tab)",
     });
     expect(verify).toHaveAttribute("href", "https://ude.my/UC-example");
     expect(verify).toHaveAttribute("target", "_blank");
@@ -41,7 +41,7 @@ describe("Certifications", () => {
 
     expect(
       within(items[1]).getByRole("link", {
-        name: "View certificate: Certified AI Solutions Builder",
+        name: "View certificate: Certified AI Solutions Builder (opens in a new tab)",
       }),
     ).toHaveAttribute("href", "/certificates/ai-solutions-builder.pdf");
   });

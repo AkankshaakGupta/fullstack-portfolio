@@ -79,7 +79,11 @@ function renderFeaturedWork(route = "/") {
     createElement(
       Fragment,
       null,
-      createElement(FeaturedWork),
+      // Exercise the hidden-by-default controls.
+      createElement(FeaturedWork, {
+        showSearch: true,
+        showTechnologyFilter: true,
+      }),
       createElement(NavigationProbe),
     ),
     { route },
@@ -153,7 +157,7 @@ describe("FeaturedWork — URL initialization", () => {
 
     expect(
       await screen.findByText(
-        "Showing 2 of 2 matching projects"
+        "Showing 2 of 2 projects"
       )
     ).toBeInTheDocument();
   });
@@ -260,7 +264,7 @@ describe("FeaturedWork — filter interactions", () => {
 
       expect(
         await screen.findByText(
-          "Showing 2 of 2 matching projects"
+          "Showing 2 of 2 projects"
         )
       ).toBeInTheDocument();
     }
@@ -347,7 +351,7 @@ describe("FeaturedWork — navigation history", () => {
 
       expect(
         screen.getByText(
-          "Showing 2 of 2 matching projects"
+          "Showing 2 of 2 projects"
         )
       ).toBeInTheDocument();
     }
@@ -434,7 +438,7 @@ describe("FeaturedWork — pagination", () => {
       screen.getByRole("combobox", {
         name: "Projects per page",
       }),
-      "2",
+      "4",
     );
 
     expect(
@@ -449,7 +453,7 @@ describe("FeaturedWork — pagination", () => {
 
     expect(
       getSearchParams().get("pageSize"),
-    ).toBe("2");
+    ).toBe("4");
   });
 
   it("supports recovery from an out-of-range page", async () => {

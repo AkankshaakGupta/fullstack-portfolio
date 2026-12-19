@@ -33,6 +33,8 @@ import {
   createProjectPage,
 } from "../test/fixtures/projectPage";
 
+import { HOME_PAGE_SIZE } from "../utils/projectPageQuery";
+
 import {
   setupFetchMock,
   jsonResponse,
@@ -67,7 +69,7 @@ it("preserves accessible page structure through module and API loading", async (
 
   fetchMock
     .mockResolvedValueOnce(
-      jsonResponse(createProjectPage(projects))
+      jsonResponse(createProjectPage(projects, { pageSize: HOME_PAGE_SIZE }))
     )
     .mockReturnValueOnce(
       apiGate.promise

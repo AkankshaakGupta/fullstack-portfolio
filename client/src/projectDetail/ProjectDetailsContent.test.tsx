@@ -1,13 +1,19 @@
 import { describe, it, expect, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { Routes, Route } from "react-router";
 
 import { ProjectDetailsContent } from "./ProjectDetailsContent";
 import { renderWithProviders } from "../test/renderWithProviders";
 import { createReactProject } from "../test/fixtures/projects";
 import { useProject } from "../hooks/useProject";
+import { bundledProjects } from "../data/bundledProjects";
 
 vi.mock("../hooks/useProject", () => ({ useProject: vi.fn() }));
+
+// The global setup empties the bundle; the pager needs the real order.
+vi.mock("../data/bundledProjects", async () => ({
+  bundledProjects: (await import("@portfolio/contracts")).PORTFOLIO_PROJECTS,
+}));
 
 function renderProjectPage(project: ReturnType<typeof createReactProject>) {
   vi.mocked(useProject).mockReturnValue({
@@ -40,6 +46,80 @@ describe("ProjectDetailsContent — case study", () => {
       screen.getByRole("heading", { level: 2, name: "My role" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Built search and filters.")).toBeVisible();
+  });
+
+  it("shows the context, key decisions and next steps when provided", () => {
+    renderProjectPage(
+      createReactProject({
+        context: "Verifone · Production",
+        decisions: ["Paginated large lists."],
+        nextSteps: ["Enforce ordering on the server."],
+      }),
+    );
+
+    expect(screen.getByText("Verifone · Production")).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Key decisions" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Paginated large lists.")).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "What I'd do next" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Enforce ordering on the server.")).toBeVisible();
+  });
+
+  it("omits key decisions and next steps when absent", () => {
+    renderProjectPage(createReactProject());
+
+    expect(screen.getByText("FEATURED PROJECT")).toBeVisible();
+    expect(
+      screen.queryByRole("heading", { name: "Key decisions" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "What I'd do next" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("links to the previous and next projects in card order", () => {
+    const ordered = [...bundledProjects].sort((a, b) => a.id - b.id);
+    const [first, second, third] = ordered;
+
+    renderProjectPage(createReactProject({ id: second.id }));
+
+    const pager = screen.getByRole("navigation", { name: "More projects" });
+
+    expect(
+      within(pager).getByRole("link", {
+        name: `Previous project: ${first.title}`,
+      }),
+    ).toHaveAttribute("href", `/projects/${first.id}`);
+    expect(
+      within(pager).getByRole("link", { name: `Next project: ${third.title}` }),
+    ).toHaveAttribute("href", `/projects/${third.id}`);
+  });
+
+  it("has no previous link on the first project", () => {
+    const first = [...bundledProjects].sort((a, b) => a.id - b.id)[0];
+
+    renderProjectPage(createReactProject({ id: first.id }));
+
+    expect(
+      screen.queryByRole("link", { name: /^Previous project/ }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /^Next project/ }),
+    ).toBeInTheDocument();
+  });
+
+  it("shows the project metrics as term and value pairs", () => {
+    renderProjectPage(
+      createReactProject({
+        metrics: [{ value: "40%", label: "faster page loads" }],
+      }),
+    );
+
+    expect(screen.getByText("40%").tagName).toBe("DD");
+    expect(screen.getByText("faster page loads").tagName).toBe("DT");
   });
 
   it("omits the case study headings when there is no problem or role", () => {

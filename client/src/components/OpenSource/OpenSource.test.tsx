@@ -29,7 +29,7 @@ describe("OpenSource", () => {
     ]);
     expect(
       within(section).getByRole("link", {
-        name: "Pull request #7 on demo-project",
+        name: "Pull request #7 on demo-project (opens in a new tab)",
       }),
     ).toHaveAttribute("rel", "noopener noreferrer");
   });

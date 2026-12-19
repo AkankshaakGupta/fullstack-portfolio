@@ -224,27 +224,50 @@ describe("ProjectCard — edge cases", () => {
 });
 
 describe("ProjectCard — results and links", () => {
-  it("shows metrics and a source code link when provided", () => {
+  it("keeps metrics for the project page and shows the source link", () => {
     renderProjectCard({
       ...createReactProject(),
       metrics: [{ value: "40%", label: "faster page loads" }],
       repositoryUrl: "https://github.com/example/repo",
     });
 
-    expect(screen.getByText("40%").tagName).toBe("DD");
-    expect(screen.getByText("faster page loads").tagName).toBe("DT");
+    expect(screen.queryByText("40%")).not.toBeInTheDocument();
+    expect(screen.queryByText("faster page loads")).not.toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /source code for .* on github/i }),
     ).toHaveAttribute("href", "https://github.com/example/repo");
   });
 
-  it("omits metrics and the source link when absent", () => {
+  it("omits the source link when absent", () => {
     renderProjectCard();
 
     expect(document.querySelector("dl")).toBeNull();
     expect(
       screen.queryByRole("link", { name: /source code/i }),
     ).not.toBeInTheDocument();
+  });
+});
+
+describe("ProjectCard — context line", () => {
+  it("shows where the work was done and its status above the title", () => {
+    renderProjectCard({
+      ...createReactProject(),
+      context: "Verifone · Production",
+    });
+
+    const context = screen.getByText("Verifone · Production");
+    const heading = screen.getByRole("heading", { level: 3 });
+
+    expect(
+      context.compareDocumentPosition(heading) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("omits the context line when absent", () => {
+    renderProjectCard();
+
+    expect(document.querySelector(".work-context")).toBeNull();
   });
 });
 

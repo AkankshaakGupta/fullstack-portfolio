@@ -42,7 +42,9 @@ describe("Hero", () => {
       ["GitHub", props.githubUrl],
       ["LinkedIn", props.linkedinUrl],
     ]) {
-      const link = screen.getByRole("link", { name });
+      const link = screen.getByRole("link", {
+        name: `${name} (opens in a new tab)`,
+      });
       expect(link).toHaveAttribute("href", href);
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
@@ -73,7 +75,9 @@ describe("Hero", () => {
     expect(screen.getByText("Looking for")).toBeInTheDocument();
     expect(screen.getByText("Frontend roles")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Download résumé (PDF)" }),
+      screen.getByRole("link", {
+        name: "Download résumé (PDF) (opens in a new tab)",
+      }),
     ).toHaveAttribute("href", "/resume.pdf");
   });
 

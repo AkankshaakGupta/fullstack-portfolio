@@ -13,9 +13,13 @@ export type Project = {
   description: string;
   technologies: string[];
   highlights: string[];
+  // Where and in what state, e.g. "Verifone · Production".
+  context?: string;
   problem?: string;
   role?: string;
   metrics?: ProjectMetric[];
+  decisions?: string[];
+  nextSteps?: string[];
   repositoryUrl?: string;
   liveUrl?: string;
 };
