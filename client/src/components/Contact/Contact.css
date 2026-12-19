@@ -63,12 +63,13 @@
 
 .contact-button-secondary {
   background-color: transparent;
-  border: 1px solid var(--color-primary);
-  color: var(--color-primary-hover);
+  border: 1px solid var(--color-focus);
+  color: var(--color-focus);
 }
 
+/* The panel is navy in both themes, so use light-on-navy colours. */
 .contact-button-secondary:hover {
-  background-color: var(--color-primary-light);
+  background-color: rgb(143 179 207 / 15%);
 }
 
 .contact-button:focus-visible {
