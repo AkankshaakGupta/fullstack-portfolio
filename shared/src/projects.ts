@@ -34,9 +34,9 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     id: 2,
     title: "Runtime Configuration Manager",
     description:
-      "Extended an internal React tool to publish environment-specific configuration to AWS S3, and loaded it at runtime in the Angular payment app.",
-    problem: "Each environment needed its own configuration, loaded at runtime.",
-    role: "Extended the React config tool, wrote its Node.js/Express endpoints and added S3 config loading to the Angular app.",
+      "Extended an internal React tool to publish environment-specific configuration to AWS S3, and built runtime config loading for the Angular payment app (staged for release).",
+    problem: "Each environment needed its own configuration, and every config change meant a rebuild.",
+    role: "Extended the React config tool, wrote its Node.js/Express endpoints and built S3 config loading for the Angular app, staged but not yet released.",
     technologies: [
       "React",
       "Angular",
