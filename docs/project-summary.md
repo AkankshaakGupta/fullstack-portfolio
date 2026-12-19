@@ -1,4 +1,3 @@
-
 # Final Project Summary
 
 ## Project Overview
@@ -46,35 +45,35 @@ https://akanksha-gupta-portfolio-1.onrender.com/
 
 ## Production Verification
 
-| Verification Area | Result |
-|---|---|
-| API integration | 9/9 passed |
-| Security, HTTPS and SEO | 12/12 passed |
+| Verification Area                  | Result       |
+| ---------------------------------- | ------------ |
+| API integration                    | 9/9 passed   |
+| Security, HTTPS and SEO            | 12/12 passed |
 | End-to-end production verification | 12/12 passed |
-| Total checks | 33/33 passed |
+| Total checks                       | 33/33 passed |
 
 These results reflect recorded manual production
 verification.
 
 ## Final Quality Gates
 
-| Quality Gate | Actual Result |
-|---|---|
-| Frontend tests | Not recorded |
-| Backend tests | Not recorded |
-| MongoDB integration tests | Not recorded |
-| Security tests | Not recorded |
-| Release quality gate | Not recorded |
-| Performance quality gate | Not recorded |
+| Quality Gate              | Actual Result |
+| ------------------------- | ------------- |
+| Frontend tests            | Not recorded  |
+| Backend tests             | Not recorded  |
+| MongoDB integration tests | Not recorded  |
+| Security tests            | Not recorded  |
+| Release quality gate      | Not recorded  |
+| Performance quality gate  | Not recorded  |
 
 ## Final Code Coverage
 
-| Metric | Frontend | Backend |
-|---|---|---|
+| Metric     | Frontend     | Backend      |
+| ---------- | ------------ | ------------ |
 | Statements | Not recorded | Not recorded |
-| Branches | Not recorded | Not recorded |
-| Functions | Not recorded | Not recorded |
-| Lines | Not recorded | Not recorded |
+| Branches   | Not recorded | Not recorded |
+| Functions  | Not recorded | Not recorded |
+| Lines      | Not recorded | Not recorded |
 
 ## Engineering Limitations
 

@@ -89,7 +89,6 @@ affected components and rendering reasons.
 No optimization benefit is claimed before
 comparative measurement.
 
-
 ## Route-Level Code Splitting
 
 ### Day 14 Step 4
@@ -465,7 +464,6 @@ The current portfolio dataset is small.
 Server-side pagination demonstrates an
 architecture suitable for larger collections.
 
-
 ## Day 19 — Production Performance Verification
 
 Date: 17 December 2026
@@ -475,17 +473,17 @@ Environment: Render production deployment
 URL:
 https://akanksha-gupta-portfolio-1.onrender.com/
 
-| Metric | Desktop | Mobile |
-|---|---|---|
-| Performance | Not recorded | Not recorded |
-| Accessibility | Not recorded | Not recorded |
+| Metric         | Desktop      | Mobile       |
+| -------------- | ------------ | ------------ |
+| Performance    | Not recorded | Not recorded |
+| Accessibility  | Not recorded | Not recorded |
 | Best Practices | Not recorded | Not recorded |
-| SEO | Not recorded | Not recorded |
-| FCP | Not recorded | Not recorded |
-| LCP | Not recorded | Not recorded |
-| TBT | Not recorded | Not recorded |
-| CLS | Not recorded | Not recorded |
-| Speed Index | Not recorded | Not recorded |
+| SEO            | Not recorded | Not recorded |
+| FCP            | Not recorded | Not recorded |
+| LCP            | Not recorded | Not recorded |
+| TBT            | Not recorded | Not recorded |
+| CLS            | Not recorded | Not recorded |
+| Speed Index    | Not recorded | Not recorded |
 
 ### Observations
 

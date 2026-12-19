@@ -2,9 +2,9 @@ import { ContactFieldErrors, ContactValues } from "@portfolio/contracts";
 
 export type {
   ContactField,
-  ContactFieldErrors, ContactValues
+  ContactFieldErrors,
+  ContactValues,
 } from "@portfolio/contracts";
-
 
 // Complete stored submission
 

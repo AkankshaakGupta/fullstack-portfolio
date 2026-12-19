@@ -30,28 +30,28 @@ a production banking or payment-processing application.
 
 ## 2. Roadmap closeout
 
-| Milestone | Status |
-|---|---|
-| Days 1–18 | Implementation and quality milestones reported complete |
-| Day 19 | Deployment and manual production verification reported complete |
-| Day 20 Steps 1–8 | Preparation and revision milestones reported complete |
-| Day 20 Step 9 | Mock interview deferred; preparation document remains available |
-| Day 20 Step 10 | Complete; owner confirmed review and synchronization of the handover |
+| Milestone        | Status                                                               |
+| ---------------- | -------------------------------------------------------------------- |
+| Days 1–18        | Implementation and quality milestones reported complete              |
+| Day 19           | Deployment and manual production verification reported complete      |
+| Day 20 Steps 1–8 | Preparation and revision milestones reported complete                |
+| Day 20 Step 9    | Mock interview deferred; preparation document remains available      |
+| Day 20 Step 10   | Complete; owner confirmed review and synchronization of the handover |
 
 ### Day 20 reference map
 
-| Step | Activity | Reference |
-|---|---|---|
-| 1 | Final audit and release evidence | [Project summary](project-summary.md), [Deployment](deployment.md) |
-| 2 | Full-stack architecture | [Architecture](architecture.md) |
-| 3 | React and advanced frontend | Removed from repository |
-| 4 | Node, Express, REST and MongoDB | Removed from repository |
-| 5 | Testing, security and performance | Removed from repository |
-| 6 | Project decisions and STAR preparation | [Challenges](project-challenges.md) |
-| 7 | Technical demonstration | Removed from repository |
-| 8 | Resume and portfolio positioning | Removed from repository |
-| 9 | Mock technical interview | Deferred; guide removed from repository |
-| 10 | Final handover | This document |
+| Step | Activity                               | Reference                                                          |
+| ---- | -------------------------------------- | ------------------------------------------------------------------ |
+| 1    | Final audit and release evidence       | [Project summary](project-summary.md), [Deployment](deployment.md) |
+| 2    | Full-stack architecture                | [Architecture](architecture.md)                                    |
+| 3    | React and advanced frontend            | Removed from repository                                            |
+| 4    | Node, Express, REST and MongoDB        | Removed from repository                                            |
+| 5    | Testing, security and performance      | Removed from repository                                            |
+| 6    | Project decisions and STAR preparation | [Challenges](project-challenges.md)                                |
+| 7    | Technical demonstration                | Removed from repository                                            |
+| 8    | Resume and portfolio positioning       | Removed from repository                                            |
+| 9    | Mock technical interview               | Deferred; guide removed from repository                            |
+| 10   | Final handover                         | This document                                                      |
 
 Deferring the interview does not invalidate the deployed application.
 It does mean that the interview-readiness exercise is not yet complete.
@@ -60,20 +60,20 @@ published in the repository.
 
 ## 3. Final implementation audit
 
-| Area | Implementation evidence |
-|---|---|
-| Homepage, project details and fallback routes | [AppRoutes](../client/src/AppRoutes.tsx) |
-| Responsive UI, URL state, accessible controls | [Architecture](architecture.md) |
-| Debounced search and outdated request cancellation | [useProjectsPage](../client/src/hooks/useProjectsPage.ts), [useAsyncResource](../client/src/hooks/useAsyncResource.ts) |
-| API contracts and runtime response validation | [Shared contracts](../shared/src/index.ts), [Projects API](../client/src/services/projectsApi.ts) |
-| Express startup, middleware and dependency injection | [Server entry](../server/src/index.ts), [App factory](../server/src/app.ts) |
-| Filtering, sorting and database pagination | [Mongo project repository](../server/src/repositories/mongoProjectRepository.ts), [API document](project-api.md) |
+| Area                                                         | Implementation evidence                                                                                                                            |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Homepage, project details and fallback routes                | [AppRoutes](../client/src/AppRoutes.tsx)                                                                                                           |
+| Responsive UI, URL state, accessible controls                | [Architecture](architecture.md)                                                                                                                    |
+| Debounced search and outdated request cancellation           | [useProjectsPage](../client/src/hooks/useProjectsPage.ts), [useAsyncResource](../client/src/hooks/useAsyncResource.ts)                             |
+| API contracts and runtime response validation                | [Shared contracts](../shared/src/index.ts), [Projects API](../client/src/services/projectsApi.ts)                                                  |
+| Express startup, middleware and dependency injection         | [Server entry](../server/src/index.ts), [App factory](../server/src/app.ts)                                                                        |
+| Filtering, sorting and database pagination                   | [Mongo project repository](../server/src/repositories/mongoProjectRepository.ts), [API document](project-api.md)                                   |
 | Validated contact persistence and keyed duplicate prevention | [Mongo contact repository](../server/src/repositories/mongoContactRepository.ts), [Database constraints](../server/src/database/ensureDatabase.ts) |
-| Frontend application regression tests | [App integration tests](../client/src/App.integration.test.tsx) |
-| Real database integration and concurrent retries | [Mongo integration tests](../server/tests/mongo/database.mongo.integration.ts) |
-| Security regression coverage | [Security integration tests](../server/tests/security.integration.test.ts) |
-| Performance budget enforcement | [Bundle budget tests](../client/scripts/bundle-budgets.test.mjs), [Performance](performance.md) |
-| SEO discovery files | [Sitemap](../client/public/sitemap.xml), [Robots](../client/public/robots.txt) |
+| Frontend application regression tests                        | [App integration tests](../client/src/App.integration.test.tsx)                                                                                    |
+| Real database integration and concurrent retries             | [Mongo integration tests](../server/tests/mongo/database.mongo.integration.ts)                                                                     |
+| Security regression coverage                                 | [Security integration tests](../server/tests/security.integration.test.ts)                                                                         |
+| Performance budget enforcement                               | [Bundle budget tests](../client/scripts/bundle-budgets.test.mjs), [Performance](performance.md)                                                    |
+| SEO discovery files                                          | [Sitemap](../client/public/sitemap.xml), [Robots](../client/public/robots.txt)                                                                     |
 
 The application uses React, TypeScript and Vite for its frontend,
 Node.js and Express for its API, shared TypeScript contracts, and the
@@ -81,13 +81,13 @@ MongoDB native driver for persistence.
 
 ## 4. Deployment and evidence register
 
-| Layer | Documented deployment |
-|---|---|
-| Frontend | Render Static Site |
-| Backend | Render Web Service |
-| Database | MongoDB Atlas |
-| Runtime configuration | Server-side environment variables |
-| API communication | Relative /api routes with local Vite proxy and production routing |
+| Layer                 | Documented deployment                                             |
+| --------------------- | ----------------------------------------------------------------- |
+| Frontend              | Render Static Site                                                |
+| Backend               | Render Web Service                                                |
+| Database              | MongoDB Atlas                                                     |
+| Runtime configuration | Server-side environment variables                                 |
+| API communication     | Relative /api routes with local Vite proxy and production routing |
 
 See [Deployment](deployment.md) for the setup record. Do not change working
 host settings just to complete the learning roadmap. Actual active service
@@ -95,24 +95,24 @@ status, credentials and database records were not checked in this step.
 
 ### Recorded Day 19 manual verification
 
-| Category | Recorded result |
-|---|---:|
-| Production API integration | 9/9 |
-| Security, HTTPS and SEO | 12/12 |
-| End-to-end production verification | 12/12 |
-| Total | 33/33 |
+| Category                           | Recorded result |
+| ---------------------------------- | --------------: |
+| Production API integration         |             9/9 |
+| Security, HTTPS and SEO            |           12/12 |
+| End-to-end production verification |           12/12 |
+| Total                              |           33/33 |
 
 ### Historical quality milestones (not newly run)
 
-| Evidence | Recorded milestone |
-|---|---|
-| Frontend ordinary tests | 335 passing across 30 files |
-| Backend ordinary tests | 345 passing across 25 files |
-| Focused backend security suite | 98 passing (subset of backend tests) |
-| Real MongoDB integration tests | 38 passing at that milestone |
-| Frontend statement coverage | 86.13% |
-| Backend statement coverage | 79.89% |
-| Day 15 release and performance gates | Reported passed |
+| Evidence                             | Recorded milestone                   |
+| ------------------------------------ | ------------------------------------ |
+| Frontend ordinary tests              | 335 passing across 30 files          |
+| Backend ordinary tests               | 345 passing across 25 files          |
+| Focused backend security suite       | 98 passing (subset of backend tests) |
+| Real MongoDB integration tests       | 38 passing at that milestone         |
+| Frontend statement coverage          | 86.13%                               |
+| Backend statement coverage           | 79.89%                               |
+| Day 15 release and performance gates | Reported passed                      |
 
 Source: [Progress log](PROJECT_PROGRESS.md). These counts and coverage
 figures refer to recorded historical runs, not to the final inspected
@@ -238,15 +238,15 @@ results separately if measured.
 
 ## 7. Known limitations and future improvements
 
-| Priority | Improvement | Why |
-|---|---|---|
-| High | Verify deployed links and capture missing current quality evidence before a new release | Avoid claiming stale results |
-| High | Automate real-browser user journeys | Existing UI/API/database tests do not replace browser E2E |
-| Medium | Add CI enforcement and reproducible quality reports | Reduce manual release verification |
-| Medium | Add production monitoring, availability and error alerts | Detect outages and regressions |
-| Medium | Measure real-user performance and investigate layout shift | Validate UX rather than relying on bundle size |
-| Conditional | Improve database search/indexes, pagination and distributed rate limiting | Only if real requirements and measurements justify them |
-| Conditional | Cross-platform local MongoDB setup | Reduce Windows-specific setup friction |
+| Priority    | Improvement                                                                             | Why                                                       |
+| ----------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| High        | Verify deployed links and capture missing current quality evidence before a new release | Avoid claiming stale results                              |
+| High        | Automate real-browser user journeys                                                     | Existing UI/API/database tests do not replace browser E2E |
+| Medium      | Add CI enforcement and reproducible quality reports                                     | Reduce manual release verification                        |
+| Medium      | Add production monitoring, availability and error alerts                                | Detect outages and regressions                            |
+| Medium      | Measure real-user performance and investigate layout shift                              | Validate UX rather than relying on bundle size            |
+| Conditional | Improve database search/indexes, pagination and distributed rate limiting               | Only if real requirements and measurements justify them   |
+| Conditional | Cross-platform local MongoDB setup                                                      | Reduce Windows-specific setup friction                    |
 
 Free-tier hosting can produce cold starts and resource limits. Current
 production dataset size, capacity and independent security assurance are

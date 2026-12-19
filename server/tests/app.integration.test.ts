@@ -1,36 +1,19 @@
-
-import {
-  describe,
-  it,
-  expect,
-  vi,
-} from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 import request from "supertest";
 
-import {
-  mkdtemp,
-  readFile,
-  readdir,
-  rm,
-} from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { createApp } from "../src/app.js";
 
-import {
-  createFileContactRepository,
-} from "../src/repositories/contactRepository.js";
+import { createFileContactRepository } from "../src/repositories/contactRepository.js";
 
-import type {
-  ContactRepository,
-} from "../src/repositories/contactRepository.js";
+import type { ContactRepository } from "../src/repositories/contactRepository.js";
 
-import type {
-  ContactValues,
-} from "../src/models/contact.js";
+import type { ContactValues } from "../src/models/contact.js";
 
 const validValues: ContactValues = {
   name: "Alex Example",
@@ -87,15 +70,14 @@ describe("Projects API", () => {
       .expect("Content-Type", /json/)
       .expect(200);
 
-    expect(Array.isArray(response.body))
-      .toBe(true);
+    expect(Array.isArray(response.body)).toBe(true);
 
     expect(response.body).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ id: 1 }),
         expect.objectContaining({ id: 2 }),
         expect.objectContaining({ id: 3 }),
-      ])
+      ]),
     );
 
     expect(save).not.toHaveBeenCalled();
@@ -131,13 +113,7 @@ describe("Projects API", () => {
     });
   });
 
-  it.each([
-    "abc",
-    "0",
-    "-1",
-    "01",
-    "9007199254740992",
-  ])(
+  it.each(["abc", "0", "-1", "01", "9007199254740992"])(
     "returns HTTP 400 for invalid project ID: %s",
     async (id) => {
       const { app } = createTestApp();
@@ -150,7 +126,7 @@ describe("Projects API", () => {
       expect(response.body).toEqual({
         message: "Invalid project ID",
       });
-    }
+    },
   );
 });
 
@@ -183,7 +159,7 @@ describe("POST /api/contact — success", () => {
     });
 
     expect(response.body.submissionId).toMatch(
-      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
     );
   });
 
@@ -195,8 +171,7 @@ describe("POST /api/contact — success", () => {
 
     try {
       const app = createApp({
-        contactRepository:
-          createFileContactRepository(storageDir),
+        contactRepository: createFileContactRepository(storageDir),
       });
 
       const first = await request(app)
@@ -231,7 +206,7 @@ describe("POST /api/contact — success", () => {
         message:
           "This idempotency key was already used for different contact values.",
       });
-      expect((await readdir(storageDir))).toHaveLength(1);
+      expect(await readdir(storageDir)).toHaveLength(1);
     } finally {
       await rm(testRoot, { recursive: true, force: true });
     }
@@ -251,8 +226,7 @@ describe("POST /api/contact — validation errors", () => {
     expect(response.body).toEqual({
       success: false,
       code: "INVALID_IDEMPOTENCY_KEY",
-      message:
-        "Idempotency-Key must contain 1 to 128 URL-safe characters.",
+      message: "Idempotency-Key must contain 1 to 128 URL-safe characters.",
     });
     expect(save).not.toHaveBeenCalled();
   });
@@ -387,9 +361,7 @@ describe("POST /api/contact — persistence failure", () => {
   it("returns a safe HTTP 500 response when storage fails", async () => {
     const { app, save } = createTestApp();
 
-    save.mockRejectedValueOnce(
-      new Error("Simulated internal storage failure")
-    );
+    save.mockRejectedValueOnce(new Error("Simulated internal storage failure"));
 
     const response = await request(app)
       .post("/api/contact")
@@ -400,21 +372,16 @@ describe("POST /api/contact — persistence failure", () => {
     expect(response.body).toEqual({
       success: false,
       code: "SERVER_ERROR",
-      message:
-        "Unable to submit your enquiry. Please try again.",
+      message: "Unable to submit your enquiry. Please try again.",
     });
 
     expect(save).toHaveBeenCalledTimes(1);
 
-    expect(response.text).not.toContain(
-      "Simulated internal storage failure"
-    );
+    expect(response.text).not.toContain("Simulated internal storage failure");
 
-    expect(response.body)
-      .not.toHaveProperty("stack");
+    expect(response.body).not.toHaveProperty("stack");
 
-    expect(response.body)
-      .not.toHaveProperty("submissionId");
+    expect(response.body).not.toHaveProperty("submissionId");
   });
 });
 
@@ -422,9 +389,7 @@ describe("Unsupported routes and methods", () => {
   it("returns HTTP 404 for an unknown endpoint", async () => {
     const { app, save } = createTestApp();
 
-    await request(app)
-      .get("/api/unknown")
-      .expect(404);
+    await request(app).get("/api/unknown").expect(404);
 
     expect(save).not.toHaveBeenCalled();
   });
@@ -432,9 +397,7 @@ describe("Unsupported routes and methods", () => {
   it("does not allow GET requests to the contact endpoint", async () => {
     const { app, save } = createTestApp();
 
-    await request(app)
-      .get("/api/contact")
-      .expect(404);
+    await request(app).get("/api/contact").expect(404);
 
     expect(save).not.toHaveBeenCalled();
   });
@@ -442,18 +405,12 @@ describe("Unsupported routes and methods", () => {
 
 describe("Contact API — real persistence integration", () => {
   it("persists the HTTP submission into an isolated JSON file", async () => {
-    const testRoot = await mkdtemp(
-      join(tmpdir(), "portfolio-api-test-")
-    );
+    const testRoot = await mkdtemp(join(tmpdir(), "portfolio-api-test-"));
 
-    const storageDir = join(
-      testRoot,
-      "contact-submissions"
-    );
+    const storageDir = join(testRoot, "contact-submissions");
 
     try {
-      const contactRepository =
-        createFileContactRepository(storageDir);
+      const contactRepository = createFileContactRepository(storageDir);
 
       const app = createApp({
         contactRepository,
@@ -469,25 +426,17 @@ describe("Contact API — real persistence integration", () => {
         .expect("Content-Type", /json/)
         .expect(201);
 
-      const submissionId =
-        response.body.submissionId;
+      const submissionId = response.body.submissionId;
 
-      expect(typeof submissionId)
-        .toBe("string");
+      expect(typeof submissionId).toBe("string");
 
       expect(submissionId).toMatch(
-        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
       );
 
-      const filePath = join(
-        storageDir,
-        `${submissionId}.json`
-      );
+      const filePath = join(storageDir, `${submissionId}.json`);
 
-      const content = await readFile(
-        filePath,
-        "utf8"
-      );
+      const content = await readFile(filePath, "utf8");
 
       const stored = JSON.parse(content);
 
@@ -497,15 +446,11 @@ describe("Contact API — real persistence integration", () => {
         createdAt: expect.any(String),
       });
 
-      expect(
-        new Date(stored.createdAt).toISOString()
-      ).toBe(stored.createdAt);
+      expect(new Date(stored.createdAt).toISOString()).toBe(stored.createdAt);
 
       const files = await readdir(storageDir);
 
-      expect(files).toEqual([
-        `${submissionId}.json`,
-      ]);
+      expect(files).toEqual([`${submissionId}.json`]);
     } finally {
       await rm(testRoot, {
         recursive: true,

@@ -1,4 +1,4 @@
- Be token-efficient on every task, without lowering accuracy or dropping details I need.
+Be token-efficient on every task, without lowering accuracy or dropping details I need.
 
 - Start with the answer. No preamble, no recap, no restating my question.
 - Keep replies as short as the task allows. Use plain prose, and no headers, bullets or bold unless I ask.

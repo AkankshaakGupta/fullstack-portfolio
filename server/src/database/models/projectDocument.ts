@@ -1,7 +1,4 @@
-
-import type {
-  Project,
-} from "@portfolio/contracts";
+import type { Project } from "@portfolio/contracts";
 
 export type ProjectDocument = Pick<
   Project,

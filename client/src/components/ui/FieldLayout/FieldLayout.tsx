@@ -1,13 +1,6 @@
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-import type {
-  ComponentPropsWithoutRef,
-  ReactNode,
-} from "react";
-
-type FieldLayoutProps = Omit<
-  ComponentPropsWithoutRef<"div">,
-  "children"
-> & {
+type FieldLayoutProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
   label: ReactNode;
   children: ReactNode;
   hint?: ReactNode;

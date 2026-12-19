@@ -1,15 +1,6 @@
+import { describe, it, expect } from "vitest";
 
-import {
-  describe,
-  it,
-  expect,
-} from "vitest";
-
-import {
-  renderHook,
-  waitFor,
-  act,
-} from "@testing-library/react";
+import { renderHook, waitFor, act } from "@testing-library/react";
 
 import { useProjects } from "./useProjects";
 
@@ -24,60 +15,40 @@ const fetchMock = setupFetchMock();
 
 describe("useProjects", () => {
   it("transitions from loading to success", async () => {
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse([sampleProject])
-    );
+    fetchMock.mockResolvedValueOnce(jsonResponse([sampleProject]));
 
-    const { result } = renderHook(
-      () => useProjects()
-    );
+    const { result } = renderHook(() => useProjects());
 
-    expect(result.current.status)
-      .toBe("loading");
+    expect(result.current.status).toBe("loading");
 
     await waitFor(() => {
-      expect(result.current.status)
-        .toBe("success");
+      expect(result.current.status).toBe("success");
     });
 
-    expect(result.current.projects)
-      .toEqual([sampleProject]);
+    expect(result.current.projects).toEqual([sampleProject]);
   });
 
   it("handles an empty project list successfully", async () => {
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse([])
-    );
+    fetchMock.mockResolvedValueOnce(jsonResponse([]));
 
-    const { result } = renderHook(
-      () => useProjects()
-    );
+    const { result } = renderHook(() => useProjects());
 
     await waitFor(() => {
-      expect(result.current.status)
-        .toBe("success");
+      expect(result.current.status).toBe("success");
     });
 
-    expect(result.current.projects)
-      .toEqual([]);
+    expect(result.current.projects).toEqual([]);
   });
 
   it("recovers from a request failure after retry", async () => {
     fetchMock
-      .mockRejectedValueOnce(
-        new Error("Network failure")
-      )
-      .mockResolvedValueOnce(
-        jsonResponse([sampleProject])
-      );
+      .mockRejectedValueOnce(new Error("Network failure"))
+      .mockResolvedValueOnce(jsonResponse([sampleProject]));
 
-    const { result } = renderHook(
-      () => useProjects()
-    );
+    const { result } = renderHook(() => useProjects());
 
     await waitFor(() => {
-      expect(result.current.status)
-        .toBe("error");
+      expect(result.current.status).toBe("error");
     });
 
     act(() => {
@@ -85,31 +56,22 @@ describe("useProjects", () => {
     });
 
     await waitFor(() => {
-      expect(result.current.status)
-        .toBe("success");
+      expect(result.current.status).toBe("success");
     });
 
-    expect(result.current.projects)
-      .toEqual([sampleProject]);
+    expect(result.current.projects).toEqual([sampleProject]);
 
-    expect(fetchMock)
-      .toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it("aborts an active request on unmount", async () => {
-    fetchMock.mockImplementationOnce(
-      pendingUntilAborted
-    );
+    fetchMock.mockImplementationOnce(pendingUntilAborted);
 
-    const { unmount } = renderHook(
-      () => useProjects()
-    );
+    const { unmount } = renderHook(() => useProjects());
 
-    expect(fetchMock)
-      .toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
 
-    const signal =
-      fetchMock.mock.calls[0]?.[1]?.signal;
+    const signal = fetchMock.mock.calls[0]?.[1]?.signal;
 
     expect(signal?.aborted).toBe(false);
 

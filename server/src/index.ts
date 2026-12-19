@@ -85,7 +85,6 @@ async function startServer(): Promise<void> {
     process.once("SIGTERM", () => {
       shutdown("SIGTERM");
     });
-
   } catch (error: unknown) {
     try {
       await database.client.close();

@@ -1,28 +1,20 @@
+import { useEffect, useState } from "react";
 
-import { useEffect, useState } from 'react';
+import { getProjectById, ProjectApiError } from "../services/projectsApi";
 
-import {
-  getProjectById,
-  ProjectApiError,
-} from '../services/projectsApi';
+import { type Project } from "@portfolio/contracts";
 
-import {
-  type Project,
-} from '@portfolio/contracts';
-
-import { bundledProjects } from '../data/bundledProjects';
+import { bundledProjects } from "../data/bundledProjects";
 
 function findBundledProject(id: string) {
-  return bundledProjects.find(
-    (project) => String(project.id) === id
-  );
+  return bundledProjects.find((project) => String(project.id) === id);
 }
 
 type ProjectState =
-  | { status: 'loading' }
-  | { status: 'success'; project: Project }
+  | { status: "loading" }
+  | { status: "success"; project: Project }
   | {
-      status: 'error';
+      status: "error";
       message: string;
       canRetry: boolean;
       statusCode?: number;
@@ -30,15 +22,11 @@ type ProjectState =
 
 export function useProject(id: string) {
   // Bundled data renders instantly; the API refreshes it.
-  const [state, setState] = useState<ProjectState>(
-    () => {
-      const project = findBundledProject(id);
+  const [state, setState] = useState<ProjectState>(() => {
+    const project = findBundledProject(id);
 
-      return project
-        ? { status: 'success', project }
-        : { status: 'loading' };
-    }
-  );
+    return project ? { status: "success", project } : { status: "loading" };
+  });
 
   const [stateId, setStateId] = useState(id);
 
@@ -46,22 +34,15 @@ export function useProject(id: string) {
     const project = findBundledProject(id);
 
     setStateId(id);
-    setState(
-      project
-        ? { status: 'success', project }
-        : { status: 'loading' }
-    );
+    setState(project ? { status: "success", project } : { status: "loading" });
   }
 
-  const [requestVersion, setRequestVersion] =
-    useState(0);
+  const [requestVersion, setRequestVersion] = useState(0);
 
   function retry() {
-    setState({ status: 'loading' });
+    setState({ status: "loading" });
 
-    setRequestVersion(
-      (previousVersion) => previousVersion + 1
-    );
+    setRequestVersion((previousVersion) => previousVersion + 1);
   }
 
   useEffect(() => {
@@ -69,17 +50,14 @@ export function useProject(id: string) {
 
     async function loadProject() {
       try {
-        const project = await getProjectById(
-          id,
-          controller.signal
-        );
+        const project = await getProjectById(id, controller.signal);
 
         if (controller.signal.aborted) {
           return;
         }
 
         setState({
-          status: 'success',
+          status: "success",
           project,
         });
       } catch (error) {
@@ -90,21 +68,17 @@ export function useProject(id: string) {
         const bundled = findBundledProject(id);
 
         if (bundled) {
-          console.error(
-            'Using bundled project; API failed:',
-            error
-          );
+          console.error("Using bundled project; API failed:", error);
 
           setState({
-            status: 'success',
+            status: "success",
             project: bundled,
           });
 
           return;
         }
 
-        let message =
-          'Unable to load project. Please try again later.';
+        let message = "Unable to load project. Please try again later.";
 
         let canRetry = true;
         let statusCode: number | undefined;
@@ -113,24 +87,20 @@ export function useProject(id: string) {
           statusCode = error.status;
 
           if (error.status === 404) {
-            message =
-              'The requested project does not exist.';
+            message = "The requested project does not exist.";
 
             canRetry = false;
           } else if (error.status === 400) {
-            message = 'Invalid project ID.';
+            message = "Invalid project ID.";
 
             canRetry = false;
           }
         }
 
-        console.error(
-          'Error loading project:',
-          error
-        );
+        console.error("Error loading project:", error);
 
         setState({
-          status: 'error',
+          status: "error",
           message,
           canRetry,
           statusCode,

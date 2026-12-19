@@ -1,15 +1,10 @@
-
 import helmet from "helmet";
 
 import type { RequestHandler } from "express";
 
-import type {
-  AppConfig,
-} from "../config/appConfig.js";
+import type { AppConfig } from "../config/appConfig.js";
 
-export function createSecurityHeaders(
-  mode: AppConfig["mode"]
-): RequestHandler {
+export function createSecurityHeaders(mode: AppConfig["mode"]): RequestHandler {
   const isProduction = mode === "production";
 
   return helmet({
@@ -20,9 +15,7 @@ export function createSecurityHeaders(
         frameAncestors: ["'none'"],
         objectSrc: ["'none'"],
 
-        upgradeInsecureRequests: isProduction
-          ? []
-          : null,
+        upgradeInsecureRequests: isProduction ? [] : null,
       },
     },
 

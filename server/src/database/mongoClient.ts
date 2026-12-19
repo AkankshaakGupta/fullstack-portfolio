@@ -1,16 +1,8 @@
+import { MongoClient, type Db } from "mongodb";
 
-import {
-  MongoClient,
-  type Db,
-} from "mongodb";
+import type { DatabaseConfig } from "../config/databaseConfig.js";
 
-import type {
-  DatabaseConfig,
-} from "../config/databaseConfig.js";
-
-import {
-  RESILIENCE_CONFIG,
-} from "../config/resilienceConfig.js";
+import { RESILIENCE_CONFIG } from "../config/resilienceConfig.js";
 
 export type DatabaseConnection = Readonly<{
   client: MongoClient;
@@ -18,25 +10,19 @@ export type DatabaseConnection = Readonly<{
 }>;
 
 export async function connectDatabase(
-  config: DatabaseConfig
+  config: DatabaseConfig,
 ): Promise<DatabaseConnection> {
+  const client = new MongoClient(config.uri, {
+    serverSelectionTimeoutMS: config.serverSelectionTimeoutMS,
 
-const client = new MongoClient(config.uri, {
-  serverSelectionTimeoutMS:
-    config.serverSelectionTimeoutMS,
+    maxPoolSize: config.maxPoolSize,
 
-  maxPoolSize: config.maxPoolSize,
+    connectTimeoutMS: RESILIENCE_CONFIG.database.connectTimeoutMS,
 
-  connectTimeoutMS:
-    RESILIENCE_CONFIG.database.connectTimeoutMS,
+    waitQueueTimeoutMS: RESILIENCE_CONFIG.database.waitQueueTimeoutMS,
 
-  waitQueueTimeoutMS:
-    RESILIENCE_CONFIG.database.waitQueueTimeoutMS,
-
-  socketTimeoutMS:
-    RESILIENCE_CONFIG.database.socketTimeoutMS,
-});
-
+    socketTimeoutMS: RESILIENCE_CONFIG.database.socketTimeoutMS,
+  });
 
   try {
     await client.connect();

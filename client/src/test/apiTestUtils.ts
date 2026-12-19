@@ -1,9 +1,4 @@
-
-import {
-  vi,
-  beforeEach,
-  afterEach,
-} from "vitest";
+import { vi, beforeEach, afterEach } from "vitest";
 
 // Reusable fictional project data
 
@@ -15,9 +10,7 @@ export const sampleProject = {
   highlights: ["Runtime configuration loading"],
 };
 
-
 export { jsonResponse } from "./mocks/fetchMock";
-
 
 // Configure an isolated Fetch mock
 
@@ -42,7 +35,7 @@ export function setupFetchMock() {
 
 export function pendingUntilAborted(
   _input: Parameters<typeof fetch>[0],
-  init?: RequestInit
+  init?: RequestInit,
 ): Promise<Response> {
   return new Promise((_resolve, reject) => {
     const signal = init?.signal;
@@ -57,10 +50,8 @@ export function pendingUntilAborted(
       return;
     }
 
-    signal.addEventListener(
-      "abort",
-      () => reject(signal.reason),
-      { once: true }
-    );
+    signal.addEventListener("abort", () => reject(signal.reason), {
+      once: true,
+    });
   });
 }

@@ -6,20 +6,20 @@ The project API supports project listing, project details, server-side paginatio
 
 ## Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/projects` | Retrieve the complete project collection |
-| GET | `/api/projects/:id` | Retrieve an individual project |
-| GET | `/api/projects/page` | Retrieve a filtered and paginated collection |
+| Method | Endpoint             | Description                                  |
+| ------ | -------------------- | -------------------------------------------- |
+| GET    | `/api/projects`      | Retrieve the complete project collection     |
+| GET    | `/api/projects/:id`  | Retrieve an individual project               |
+| GET    | `/api/projects/page` | Retrieve a filtered and paginated collection |
 
 ## Pagination Parameters
 
-| Parameter | Default | Accepted values |
-|---|---|---|
-| page | 1 | Positive integer, maximum 1000 |
-| pageSize | 10 | Positive integer, maximum 25 |
-| search | Empty string | Maximum 100 characters |
-| technology | All | All, Angular, React |
+| Parameter  | Default      | Accepted values                |
+| ---------- | ------------ | ------------------------------ |
+| page       | 1            | Positive integer, maximum 1000 |
+| pageSize   | 10           | Positive integer, maximum 25   |
+| search     | Empty string | Maximum 100 characters         |
+| technology | All          | All, Angular, React            |
 
 The shared TypeScript contracts define the authoritative parameter limits.
 

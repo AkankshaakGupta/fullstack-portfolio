@@ -1,4 +1,3 @@
-
 # Production Deployment
 
 ## Day 19 Step 1 — Deployment Readiness
@@ -173,7 +172,6 @@ Credential security:
 
 Day 19 Step 5:
 Production database initialization and seeding.
-
 
 ## Day 19 Step 5 — Production Database Initialization
 

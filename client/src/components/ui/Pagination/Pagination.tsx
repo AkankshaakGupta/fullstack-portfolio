@@ -1,12 +1,9 @@
-
 import {
   PROJECT_QUERY_LIMITS,
   type ProjectPagination,
 } from "@portfolio/contracts";
 
-import {
-  Button,
-} from "../Button/Button";
+import { Button } from "../Button/Button";
 
 import styles from "./Pagination.module.css";
 
@@ -16,16 +13,8 @@ type PaginationProps = {
   onPageChange: (page: number) => void;
 };
 
-export function Pagination({
-  pagination,
-  onPageChange,
-}: PaginationProps) {
-  const {
-    page,
-    totalPages,
-    hasNextPage,
-    hasPreviousPage,
-  } = pagination;
+export function Pagination({ pagination, onPageChange }: PaginationProps) {
+  const { page, totalPages, hasNextPage, hasPreviousPage } = pagination;
 
   if (totalPages === 0) {
     return null;
@@ -33,16 +22,8 @@ export function Pagination({
 
   if (page > totalPages) {
     return (
-      <nav
-        className={styles.pagination}
-        aria-label="Project pagination"
-      >
-        <Button
-          variant="secondary"
-          onClick={() =>
-            onPageChange(1)
-          }
-        >
+      <nav className={styles.pagination} aria-label="Project pagination">
+        <Button variant="secondary" onClick={() => onPageChange(1)}>
           Go to First Page
         </Button>
       </nav>
@@ -50,37 +31,26 @@ export function Pagination({
   }
 
   return (
-    <nav
-      className={styles.pagination}
-      aria-label="Project pagination"
-    >
+    <nav className={styles.pagination} aria-label="Project pagination">
       <Button
         variant="secondary"
         disabled={!hasPreviousPage}
-        onClick={() =>
-          onPageChange(page - 1)
-        }
+        onClick={() => onPageChange(page - 1)}
       >
         Previous
       </Button>
 
-      <span
-        className={styles.pageInfo}
-        role="status"
-      >
+      <span className={styles.pageInfo} role="status">
         Page {page} of {totalPages}
       </span>
 
       <Button
-  variant="secondary"
-  disabled={
-    !hasNextPage ||
-    page >= PROJECT_QUERY_LIMITS.maxPage
-  }
-  onClick={() => onPageChange(page + 1)}
->
-  Next
-</Button>
+        variant="secondary"
+        disabled={!hasNextPage || page >= PROJECT_QUERY_LIMITS.maxPage}
+        onClick={() => onPageChange(page + 1)}
+      >
+        Next
+      </Button>
     </nav>
   );
 }

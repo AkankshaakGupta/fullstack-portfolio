@@ -1,26 +1,12 @@
+import { describe, it, expect, vi } from "vitest";
 
-import {
-  describe,
-  it,
-  expect,
-  vi,
-} from "vitest";
+import { render, screen } from "@testing-library/react";
 
-import {
-  render,
-  screen,
-} from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 
-import userEvent from
-  "@testing-library/user-event";
+import type { ProjectPagination } from "@portfolio/contracts";
 
-import type {
-  ProjectPagination,
-} from "@portfolio/contracts";
-
-import {
-  Pagination,
-} from "./Pagination";
+import { Pagination } from "./Pagination";
 
 const pagination: ProjectPagination = {
   page: 1,
@@ -33,12 +19,7 @@ const pagination: ProjectPagination = {
 
 describe("Pagination", () => {
   it("disables Previous on the first page", () => {
-    render(
-      <Pagination
-        pagination={pagination}
-        onPageChange={vi.fn()}
-      />,
-    );
+    render(<Pagination pagination={pagination} onPageChange={vi.fn()} />);
 
     expect(
       screen.getByRole("button", {
@@ -57,12 +38,7 @@ describe("Pagination", () => {
     const user = userEvent.setup();
     const onPageChange = vi.fn();
 
-    render(
-      <Pagination
-        pagination={pagination}
-        onPageChange={onPageChange}
-      />,
-    );
+    render(<Pagination pagination={pagination} onPageChange={onPageChange} />);
 
     await user.click(
       screen.getByRole("button", {
@@ -70,8 +46,7 @@ describe("Pagination", () => {
       }),
     );
 
-    expect(onPageChange)
-      .toHaveBeenCalledWith(2);
+    expect(onPageChange).toHaveBeenCalledWith(2);
   });
 
   it("requests the previous page", async () => {
@@ -95,8 +70,7 @@ describe("Pagination", () => {
       }),
     );
 
-    expect(onPageChange)
-      .toHaveBeenCalledWith(1);
+    expect(onPageChange).toHaveBeenCalledWith(1);
   });
 
   it("disables Next on the last page", () => {
@@ -132,9 +106,7 @@ describe("Pagination", () => {
       />,
     );
 
-    expect(
-      screen.queryByRole("navigation"),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
   });
 
   it("supports recovery from an out-of-range page", async () => {
@@ -159,8 +131,7 @@ describe("Pagination", () => {
       }),
     );
 
-    expect(onPageChange)
-      .toHaveBeenCalledWith(1);
+    expect(onPageChange).toHaveBeenCalledWith(1);
   });
 
   it("displays the current and last page on the middle page", () => {
@@ -176,17 +147,11 @@ describe("Pagination", () => {
       />,
     );
 
-    expect(
-      screen.getByRole("status"),
-    ).toHaveTextContent("Page 2 of 3");
+    expect(screen.getByRole("status")).toHaveTextContent("Page 2 of 3");
 
-    expect(
-      screen.getByRole("button", { name: "Previous" }),
-    ).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Previous" })).toBeEnabled();
 
-    expect(
-      screen.getByRole("button", { name: "Next" }),
-    ).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Next" })).toBeEnabled();
   });
 
   it("prevents navigation beyond the shared maximum page", () => {
@@ -203,12 +168,8 @@ describe("Pagination", () => {
       />,
     );
 
-    expect(
-      screen.getByRole("status"),
-    ).toHaveTextContent("Page 1000 of 1000");
+    expect(screen.getByRole("status")).toHaveTextContent("Page 1000 of 1000");
 
-    expect(
-      screen.getByRole("button", { name: "Next" }),
-    ).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
   });
 });

@@ -3,19 +3,17 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-const source = (path) =>
-  readFileSync(join(process.cwd(), path), "utf8");
+const source = (path) => readFileSync(join(process.cwd(), path), "utf8");
 
 const tokenSource = source("src/styles/tokens.css");
-const rootBlock =
-  tokenSource.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+const rootBlock = tokenSource.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
 const darkBlock =
-  tokenSource.match(
-    /:root\[data-theme="dark"\]\s*\{([\s\S]*?)\n\}/,
-  )?.[1] ?? "";
+  tokenSource.match(/:root\[data-theme="dark"\]\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
 const globalStyles = source("src/index.css");
 const headerStyles = source("src/components/Header/Header.css");
-const featuredWorkStyles = source("src/components/FeaturedWork/FeaturedWork.css");
+const featuredWorkStyles = source(
+  "src/components/FeaturedWork/FeaturedWork.css",
+);
 const componentStyles = [
   [globalStyles, ".skip-link", "color", "color-on-primary"],
   [
@@ -101,10 +99,7 @@ function parseColorTokens(css) {
 }
 
 const lightTokens = parseColorTokens(rootBlock);
-const darkTokens = new Map([
-  ...lightTokens,
-  ...parseColorTokens(darkBlock),
-]);
+const darkTokens = new Map([...lightTokens, ...parseColorTokens(darkBlock)]);
 
 function resolveColor(name, tokens, seen = new Set()) {
   if (seen.has(name)) {
@@ -119,9 +114,7 @@ function resolveColor(name, tokens, seen = new Set()) {
   }
 
   const reference = value.match(/^var\(--([\w-]+)\)$/);
-  return reference
-    ? resolveColor(reference[1], tokens, seen)
-    : value;
+  return reference ? resolveColor(reference[1], tokens, seen) : value;
 }
 
 function relativeLuminance(color) {
@@ -135,9 +128,7 @@ function relativeLuminance(color) {
   }
 
   const [red, green, blue] = channels.map((channel) =>
-    channel <= 0.04045
-      ? channel / 12.92
-      : ((channel + 0.055) / 1.055) ** 2.4,
+    channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4,
   );
 
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
@@ -221,17 +212,12 @@ describe("theme color contrast", () => {
   it.each(componentStyles)(
     "%s uses the matching theme-aware token for %s",
     (stylesheet, selector, property, token) => {
-      const escapedSelector = selector.replace(
-        /[.*+?^${}()|[\]\\]/g,
-        "\\$&",
-      );
+      const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const rule = stylesheet.match(
         new RegExp(`${escapedSelector}\\s*\\{([^}]*)\\}`),
       )?.[1];
 
-      expect(rule).toMatch(
-        new RegExp(`${property}:\\s*var\\(--${token}\\)`),
-      );
+      expect(rule).toMatch(new RegExp(`${property}:\\s*var\\(--${token}\\)`));
     },
   );
 });

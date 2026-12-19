@@ -1,53 +1,33 @@
+import type { Collection, Filter } from "mongodb";
 
-import type {
-  Collection,
-  Filter,
-} from "mongodb";
+import type { ProjectPageQuery } from "@portfolio/contracts";
 
-import type {
-  ProjectPageQuery,
-} from "@portfolio/contracts";
+import type { ProjectDocument } from "../database/models/projectDocument.js";
 
-import type {
-  ProjectDocument,
-} from "../database/models/projectDocument.js";
+import { toProject } from "../database/mappers/projectMapper.js";
 
-import {
-  toProject,
-} from "../database/mappers/projectMapper.js";
+import type { ProjectRepository } from "./projectRepository.js";
 
-import type {
-  ProjectRepository,
-} from "./projectRepository.js";
-
-import {
-  escapeRegex,
-} from "../utils/escapeRegex.js";
+import { escapeRegex } from "../utils/escapeRegex.js";
 
 export type ProjectCollectionReader = Pick<
   Collection<ProjectDocument>,
   "find" | "findOne" | "countDocuments"
 >;
 
-function buildProjectFilter(
-  query: ProjectPageQuery,
-): Filter<ProjectDocument> {
+function buildProjectFilter(query: ProjectPageQuery): Filter<ProjectDocument> {
   const filter: Filter<ProjectDocument> = {};
 
   // Technology filtering
 
   if (query.technology !== "All") {
-    filter.technologies =
-      query.technology;
+    filter.technologies = query.technology;
   }
 
   // Literal, case-insensitive search
 
   if (query.search !== "") {
-    const pattern = new RegExp(
-      escapeRegex(query.search),
-      "i",
-    );
+    const pattern = new RegExp(escapeRegex(query.search), "i");
 
     filter.$or = [
       {
@@ -70,46 +50,34 @@ export function createMongoProjectRepository(
 ): ProjectRepository {
   return {
     async findAll() {
-      const documents = await collection
-        .find({})
-        .sort({ id: 1 })
-        .toArray();
+      const documents = await collection.find({}).sort({ id: 1 }).toArray();
 
       return documents.map(toProject);
     },
 
     async findById(id) {
-      const document =
-        await collection.findOne({
-          id,
-        });
+      const document = await collection.findOne({
+        id,
+      });
 
-      return document === null
-        ? null
-        : toProject(document);
+      return document === null ? null : toProject(document);
     },
 
     async findPage(query) {
-      const filter =
-        buildProjectFilter(query);
+      const filter = buildProjectFilter(query);
 
-      const offset =
-        (query.page - 1) *
-        query.pageSize;
+      const offset = (query.page - 1) * query.pageSize;
 
-      const [documents, total] =
-        await Promise.all([
-          collection
-            .find(filter)
-            .sort({ id: 1 })
-            .skip(offset)
-            .limit(query.pageSize)
-            .toArray(),
+      const [documents, total] = await Promise.all([
+        collection
+          .find(filter)
+          .sort({ id: 1 })
+          .skip(offset)
+          .limit(query.pageSize)
+          .toArray(),
 
-          collection.countDocuments(
-            filter,
-          ),
-        ]);
+        collection.countDocuments(filter),
+      ]);
 
       return {
         items: documents.map(toProject),

@@ -4,9 +4,7 @@ export const MAX_CONTACT_IDEMPOTENCY_KEY_LENGTH = 128;
 
 const CONTACT_IDEMPOTENCY_KEY_PATTERN = /^[A-Za-z0-9._~-]+$/;
 
-export function isValidContactIdempotencyKey(
-  value: string,
-): boolean {
+export function isValidContactIdempotencyKey(value: string): boolean {
   return (
     value.length > 0 &&
     value.length <= MAX_CONTACT_IDEMPOTENCY_KEY_LENGTH &&

@@ -224,10 +224,7 @@ describe("Header — navigation accessibility", () => {
         media.setDark(true);
       });
 
-      expect(document.documentElement).toHaveAttribute(
-        "data-theme",
-        "dark",
-      );
+      expect(document.documentElement).toHaveAttribute("data-theme", "dark");
       expect(selector).toHaveValue("system");
 
       await user.selectOptions(selector, "light");
@@ -237,10 +234,7 @@ describe("Header — navigation accessibility", () => {
         media.setDark(true);
       });
 
-      expect(document.documentElement).toHaveAttribute(
-        "data-theme",
-        "light",
-      );
+      expect(document.documentElement).toHaveAttribute("data-theme", "light");
       expect(localStorage.getItem("portfolio-theme")).toBe("light");
     });
 
@@ -257,27 +251,18 @@ describe("Header — navigation accessibility", () => {
         media.setDark(false);
       });
 
-      expect(document.documentElement).toHaveAttribute(
-        "data-theme",
-        "dark",
-      );
+      expect(document.documentElement).toHaveAttribute("data-theme", "dark");
 
       await user.selectOptions(selector, "system");
 
-      expect(document.documentElement).toHaveAttribute(
-        "data-theme",
-        "light",
-      );
+      expect(document.documentElement).toHaveAttribute("data-theme", "light");
       expect(localStorage.getItem("portfolio-theme")).toBe("system");
 
       act(() => {
         media.setDark(true);
       });
 
-      expect(document.documentElement).toHaveAttribute(
-        "data-theme",
-        "dark",
-      );
+      expect(document.documentElement).toHaveAttribute("data-theme", "dark");
     });
   });
 });

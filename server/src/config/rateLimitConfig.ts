@@ -1,4 +1,3 @@
-
 export type RateLimitRule = Readonly<{
   windowMs: number;
   limit: number;

@@ -45,7 +45,9 @@ function renderApplication(route = "/") {
 
 describe("Application — homepage", () => {
   it("sets homepage title, description, social tags, and canonical URL", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })));
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })),
+    );
 
     renderApplication();
 
@@ -77,7 +79,9 @@ describe("Application — homepage", () => {
   });
 
   it("leads At a glance with the rating and on-time delivery figures", () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })));
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })),
+    );
 
     renderApplication();
 
@@ -96,7 +100,9 @@ describe("Application — homepage", () => {
   });
 
   it("supports skipping navigation directly to focused main content", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })));
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })),
+    );
 
     const { user } = renderApplication();
     const skipLink = screen.getByRole("link", {
@@ -131,7 +137,9 @@ describe("Application — homepage", () => {
     ).not.toBeInTheDocument();
 
     await act(async () => {
-      pending.resolve(jsonResponse(createProjectPage(projects, { pageSize: HOME_PAGE_SIZE })));
+      pending.resolve(
+        jsonResponse(createProjectPage(projects, { pageSize: HOME_PAGE_SIZE })),
+      );
     });
 
     for (const project of projects) {
@@ -153,7 +161,9 @@ describe("Application — homepage", () => {
   });
 
   it("displays an empty state for an empty project list", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })));
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })),
+    );
 
     renderApplication();
 
@@ -161,9 +171,7 @@ describe("Application — homepage", () => {
       await screen.findByText("No matching projects found."),
     ).toBeInTheDocument();
 
-    expect(
-      screen.getByText("Showing 0 of 0 projects"),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Showing 0 of 0 projects")).toBeInTheDocument();
   });
 
   it("allows recovery after a project loading failure", async () => {
@@ -171,7 +179,9 @@ describe("Application — homepage", () => {
 
     fetchMock
       .mockResolvedValueOnce(jsonResponse({ message: "Server error" }, 500))
-      .mockResolvedValueOnce(jsonResponse(createProjectPage(projects, { pageSize: HOME_PAGE_SIZE })));
+      .mockResolvedValueOnce(
+        jsonResponse(createProjectPage(projects, { pageSize: HOME_PAGE_SIZE })),
+      );
 
     const { user } = renderApplication();
     const main = screen.getByRole("main");
@@ -495,9 +505,7 @@ describe("Application — navigation workflow", () => {
       throw new Error(`Unexpected API request: ${url.pathname}`);
     });
 
-    const { user } = renderApplication(
-      "/?page=2&pageSize=1",
-    );
+    const { user } = renderApplication("/?page=2&pageSize=1");
 
     const openProject = await screen.findByRole("link", {
       name: `Open Project: ${project.title}`,
@@ -520,10 +528,7 @@ describe("Application — navigation workflow", () => {
       name: /back to portfolio/i,
     });
 
-    expect(backLink).toHaveAttribute(
-      "href",
-      "/?page=2&pageSize=1",
-    );
+    expect(backLink).toHaveAttribute("href", "/?page=2&pageSize=1");
 
     await user.click(backLink);
 
@@ -561,7 +566,9 @@ describe("Application — unknown routes", () => {
   it("displays the fallback page and supports returning home", async () => {
     const projects = createProjectFixtures();
 
-    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage(projects, { pageSize: HOME_PAGE_SIZE })));
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(createProjectPage(projects, { pageSize: HOME_PAGE_SIZE })),
+    );
 
     const { user } = renderApplication("/unknown-page");
 

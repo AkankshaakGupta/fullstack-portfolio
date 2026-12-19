@@ -1,4 +1,3 @@
-
 import type {
   Project,
   ProjectPageQuery,
@@ -50,7 +49,8 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     context: "Verifone · Staged",
     description:
       "Extended an internal React tool to publish environment-specific configuration to AWS S3, and built runtime config loading for the Angular payment app (staged for release).",
-    problem: "Each environment needed its own configuration, and every config change meant a rebuild.",
+    problem:
+      "Each environment needed its own configuration, and every config change meant a rebuild.",
     role: "Extended the React config tool, wrote its Node.js/Express endpoints and built S3 config loading for the Angular app, staged but not yet released.",
     technologies: [
       "React",
@@ -66,9 +66,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Retried failed config loads and fell back to the bundled config, so the app still starts if S3 is unreachable.",
       "Resolved OAuth2 sign-in settings from the same per-environment config.",
     ],
-    nextSteps: [
-      "Release the staged runtime loader to production.",
-    ],
+    nextSteps: ["Release the staged runtime loader to production."],
     highlights: [
       "Extended the internal Configuration Manager (React, TypeScript, SCSS Modules).",
       "Wrote its Node.js/Express endpoints to publish environment-specific JSON configuration to AWS S3.",
@@ -84,11 +82,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Improved transaction browsing through search, date-based filtering, and pagination.",
     problem: "Large transaction lists were hard to search and browse.",
     role: "Added search, date filters, pagination and clear loading, empty and error states.",
-    technologies: [
-      "Angular",
-      "TypeScript",
-      "REST APIs",
-    ],
+    technologies: ["Angular", "TypeScript", "REST APIs"],
     decisions: [
       "Paginated large transaction lists instead of loading everything at once.",
       "Gave loading, empty and error their own states, so users always know what is happening.",
@@ -106,20 +100,13 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     context: "Personal project · Live",
     description:
       "Designed, built and deployed this portfolio: a React and Express application with MongoDB persistence, shared TypeScript contracts and automated quality gates.",
-    technologies: [
-      "React",
-      "TypeScript",
-      "Express",
-      "MongoDB",
-    ],
+    technologies: ["React", "TypeScript", "Express", "MongoDB"],
     decisions: [
       "Bundled project data into the client, so pages render instantly while the free-tier API cold-starts.",
       "Shared TypeScript contracts between client and server, so API changes fail at compile time.",
       "Enforced a 100 KiB gzip JavaScript budget in CI and lazy-loaded the project pages.",
     ],
-    nextSteps: [
-      "Add automated accessibility checks (axe) to the test suite.",
-    ],
+    nextSteps: ["Add automated accessibility checks (axe) to the test suite."],
     highlights: [
       "Shared TypeScript API contracts between the React client and Express server.",
       "Searchable, paginated project API with ETag caching and request cancellation.",
@@ -206,8 +193,7 @@ export function queryProjects(
   const matches = data
     .filter(
       (project) =>
-        (technology === "All" ||
-          project.technologies.includes(technology)) &&
+        (technology === "All" || project.technologies.includes(technology)) &&
         (search === "" ||
           project.title.toLowerCase().includes(search) ||
           project.description.toLowerCase().includes(search) ||

@@ -1,23 +1,13 @@
-
-import {
-  describe,
-  it,
-  expect,
-  vi,
-} from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 import request from "supertest";
 
 import { createApp } from "../src/app.js";
 import { loadAppConfig } from "../src/config/appConfig.js";
 
-import type {
-  ContactRepository,
-} from "../src/repositories/contactRepository.js";
+import type { ContactRepository } from "../src/repositories/contactRepository.js";
 
-import type {
-  ProjectRepository,
-} from "../src/repositories/projectRepository.js";
+import type { ProjectRepository } from "../src/repositories/projectRepository.js";
 
 const validContact = {
   name: "Alex Example",
@@ -37,13 +27,11 @@ function createFixture() {
     .fn<ProjectRepository["findById"]>()
     .mockResolvedValue(null);
 
-  const findAll = vi
-    .fn<ProjectRepository["findAll"]>()
-    .mockResolvedValue([]);
+  const findAll = vi.fn<ProjectRepository["findAll"]>().mockResolvedValue([]);
 
-  const findPage =
-    vi.fn<ProjectRepository["findPage"]>()
-      .mockResolvedValue({ items: [], total: 0 });
+  const findPage = vi
+    .fn<ProjectRepository["findPage"]>()
+    .mockResolvedValue({ items: [], total: 0 });
 
   const app = createApp({
     config: loadAppConfig({
@@ -126,23 +114,17 @@ describe("Contact input security", () => {
       name: "Renée O'Connor",
     };
 
-    const response = await request(app)
-      .post("/api/contact")
-      .send(values);
+    const response = await request(app).post("/api/contact").send(values);
 
     expect(response.status).toBe(201);
 
-    expect(save).toHaveBeenCalledWith(
-      expect.objectContaining(values)
-    );
+    expect(save).toHaveBeenCalledWith(expect.objectContaining(values));
   });
 
   it("generates persistence metadata on the server", async () => {
     const { app, save } = createFixture();
 
-    const response = await request(app)
-      .post("/api/contact")
-      .send(validContact);
+    const response = await request(app).post("/api/contact").send(validContact);
 
     expect(response.status).toBe(201);
 
@@ -153,38 +135,28 @@ describe("Contact input security", () => {
         ...validContact,
         id: response.body.submissionId,
         createdAt: expect.any(String),
-      })
+      }),
     );
   });
 });
 
 describe("Project identifier security", () => {
-  it.each([
-    "abc",
-    "-1",
-    "0",
-    "2.5",
-    "1e2",
-    "0x10",
-    "9007199254740992",
-  ])(
+  it.each(["abc", "-1", "0", "2.5", "1e2", "0x10", "9007199254740992"])(
     "rejects invalid project ID %s before querying",
     async (id) => {
       const { app, findById } = createFixture();
 
-      const response = await request(app)
-        .get(`/api/projects/${id}`);
+      const response = await request(app).get(`/api/projects/${id}`);
 
       expect(response.status).toBe(400);
       expect(findById).not.toHaveBeenCalled();
-    }
+    },
   );
 
   it("passes a validated number to the repository", async () => {
     const { app, findById } = createFixture();
 
-    const response = await request(app)
-      .get("/api/projects/2");
+    const response = await request(app).get("/api/projects/2");
 
     expect(response.status).toBe(404);
     expect(findById).toHaveBeenCalledTimes(1);

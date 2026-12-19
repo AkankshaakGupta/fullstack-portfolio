@@ -35,26 +35,26 @@ not a distributed microservices architecture.
 
 ## 2. Source map and responsibilities
 
-| Source | Responsibility |
-|---|---|
-| [client/src/main.tsx](../client/src/main.tsx) | React root, StrictMode, theme provider, browser router |
-| [client/src/AppRoutes.tsx](../client/src/AppRoutes.tsx) | Homepage, project details, fallback route, focus and error boundary |
-| [FeaturedWork.tsx](../client/src/components/FeaturedWork/FeaturedWork.tsx) | Project controls and result presentation |
-| [useProjectsPage.ts](../client/src/hooks/useProjectsPage.ts) | Debounced search and loading paginated projects |
-| [useAsyncResource.ts](../client/src/hooks/useAsyncResource.ts) | Async loading state, cancellation, retry and protection from stale responses |
-| [projectsApi.ts](../client/src/services/projectsApi.ts) | Relative project API requests and runtime response validation |
-| [ContactForm.tsx](../client/src/components/Contact/ContactForm.tsx) | Form state, validation, accessible feedback and submission lifecycle |
-| [contactApi.ts](../client/src/services/contactApi.ts) | Contact POST, idempotency header, response validation |
-| [server/src/index.ts](../server/src/index.ts) | Configuration, database connection, repository injection and HTTP lifecycle |
-| [server/src/app.ts](../server/src/app.ts) | Express application factory, middleware and route registration |
-| [projectController.ts](../server/src/controllers/projectController.ts) | Project HTTP parameters, status codes and responses |
-| [contactController.ts](../server/src/controllers/contactController.ts) | Contact HTTP validation, success and conflict responses |
-| [projectService.ts](../server/src/services/projectService.ts) | Project use cases and pagination metadata |
-| [contactService.ts](../server/src/services/contactService.ts) | Contact validation, creation and persistence coordination |
-| [mongoProjectRepository.ts](../server/src/repositories/mongoProjectRepository.ts) | Project database queries and mapping |
-| [mongoContactRepository.ts](../server/src/repositories/mongoContactRepository.ts) | Contact persistence and duplicate-key reconciliation |
-| [ensureDatabase.ts](../server/src/database/ensureDatabase.ts) | Validators, unique indexes and preflight integrity checks |
-| [shared/src/index.ts](../shared/src/index.ts) | Common API models, discriminated unions and validation limits |
+| Source                                                                            | Responsibility                                                               |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [client/src/main.tsx](../client/src/main.tsx)                                     | React root, StrictMode, theme provider, browser router                       |
+| [client/src/AppRoutes.tsx](../client/src/AppRoutes.tsx)                           | Homepage, project details, fallback route, focus and error boundary          |
+| [FeaturedWork.tsx](../client/src/components/FeaturedWork/FeaturedWork.tsx)        | Project controls and result presentation                                     |
+| [useProjectsPage.ts](../client/src/hooks/useProjectsPage.ts)                      | Debounced search and loading paginated projects                              |
+| [useAsyncResource.ts](../client/src/hooks/useAsyncResource.ts)                    | Async loading state, cancellation, retry and protection from stale responses |
+| [projectsApi.ts](../client/src/services/projectsApi.ts)                           | Relative project API requests and runtime response validation                |
+| [ContactForm.tsx](../client/src/components/Contact/ContactForm.tsx)               | Form state, validation, accessible feedback and submission lifecycle         |
+| [contactApi.ts](../client/src/services/contactApi.ts)                             | Contact POST, idempotency header, response validation                        |
+| [server/src/index.ts](../server/src/index.ts)                                     | Configuration, database connection, repository injection and HTTP lifecycle  |
+| [server/src/app.ts](../server/src/app.ts)                                         | Express application factory, middleware and route registration               |
+| [projectController.ts](../server/src/controllers/projectController.ts)            | Project HTTP parameters, status codes and responses                          |
+| [contactController.ts](../server/src/controllers/contactController.ts)            | Contact HTTP validation, success and conflict responses                      |
+| [projectService.ts](../server/src/services/projectService.ts)                     | Project use cases and pagination metadata                                    |
+| [contactService.ts](../server/src/services/contactService.ts)                     | Contact validation, creation and persistence coordination                    |
+| [mongoProjectRepository.ts](../server/src/repositories/mongoProjectRepository.ts) | Project database queries and mapping                                         |
+| [mongoContactRepository.ts](../server/src/repositories/mongoContactRepository.ts) | Contact persistence and duplicate-key reconciliation                         |
+| [ensureDatabase.ts](../server/src/database/ensureDatabase.ts)                     | Validators, unique indexes and preflight integrity checks                    |
+| [shared/src/index.ts](../shared/src/index.ts)                                     | Common API models, discriminated unions and validation limits                |
 
 ## 3. Frontend architecture
 
@@ -197,14 +197,14 @@ is the source of truth for persistence. A unique partial index on the
 The repository checks the existing record's contact values before accepting a
 replay.
 
-| Result | HTTP status |
-|---|---|
-| Newly created submission | 201 |
-| Same key and same normalised values | 200, original ID |
-| Same key and different values | 409 |
-| Invalid input or invalid key | 400 |
-| Rate limit exceeded | 429 |
-| Unexpected persistence error | 500, safe public message |
+| Result                              | HTTP status              |
+| ----------------------------------- | ------------------------ |
+| Newly created submission            | 201                      |
+| Same key and same normalised values | 200, original ID         |
+| Same key and different values       | 409                      |
+| Invalid input or invalid key        | 400                      |
+| Rate limit exceeded                 | 429                      |
+| Unexpected persistence error        | 500, safe public message |
 
 The API currently permits submissions without an idempotency key; duplicate
 protection based on that key applies to keyed submissions, not every possible
@@ -244,9 +244,9 @@ flowchart TD
 
 The application uses the native MongoDB driver with two collections:
 
-| Collection | Data | Key constraints |
-|---|---|---|
-| projects | Portfolio project ID, title, description, technologies, highlights | Unique application ID |
+| Collection          | Data                                                                         | Key constraints                                                   |
+| ------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| projects            | Portfolio project ID, title, description, technologies, highlights           | Unique application ID                                             |
 | contact_submissions | Application ID, contact fields, creation timestamp, optional idempotency key | Unique application ID and unique partial index on idempotency key |
 
 Database initialization applies strict schema validation, checks existing
@@ -264,11 +264,11 @@ checks. Do not assume TypeScript alone validates untrusted JSON.
 
 ## 8. Test and deployment boundaries
 
-| Evidence | Source |
-|---|---|
-| Frontend navigation, loading, error recovery, form submission and filters | [App.integration.test.tsx](../client/src/App.integration.test.tsx) |
-| Backend paginated queries, validation, caching and resilience | [projectPagination.integration.test.ts](../server/tests/projectPagination.integration.test.ts) |
-| Real MongoDB seeding, constraints, persistence and concurrent retries | [database.mongo.integration.ts](../server/tests/mongo/database.mongo.integration.ts) |
+| Evidence                                                                  | Source                                                                                         |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Frontend navigation, loading, error recovery, form submission and filters | [App.integration.test.tsx](../client/src/App.integration.test.tsx)                             |
+| Backend paginated queries, validation, caching and resilience             | [projectPagination.integration.test.ts](../server/tests/projectPagination.integration.test.ts) |
+| Real MongoDB seeding, constraints, persistence and concurrent retries     | [database.mongo.integration.ts](../server/tests/mongo/database.mongo.integration.ts)           |
 
 These tests are implemented in the inspected source. This documentation-only
 step did not rerun them or independently reverify production. Recorded manual
@@ -278,16 +278,16 @@ actual reports, not estimates.
 
 ## 9. Design trade-offs and next improvements
 
-| Decision | Benefit | Limitation or next improvement |
-|---|---|---|
-| Client-rendered SPA | Simple deployment and reusable UI | Client-side route metadata is not server-rendered; social bots may not run JavaScript |
-| URL-based project controls | Shareable and restorable browse state | Validate and normalise query parameters |
-| Offset pagination | Simple UI and page navigation | Large offsets and broad regex searches can be expensive; profile real data before cursor pagination or search indexes |
-| Separate repository layer | Testability and isolation from HTTP concerns | Additional abstraction; keep contracts small |
-| Native driver plus database validators | Explicit data access and integrity rules | Schema evolution must be managed deliberately |
-| Shared local contracts package | Consistent API shapes and field limits | Build ordering and runtime validation remain necessary |
-| Database-backed idempotency | Safe reconciliation of ambiguous keyed retries | Does not prevent all repeated messages; retention and privacy policies may need expansion |
-| Free hosted services | Low-cost portfolio access | Cold starts and resource restrictions; not proof of high-traffic capacity |
+| Decision                               | Benefit                                        | Limitation or next improvement                                                                                        |
+| -------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Client-rendered SPA                    | Simple deployment and reusable UI              | Client-side route metadata is not server-rendered; social bots may not run JavaScript                                 |
+| URL-based project controls             | Shareable and restorable browse state          | Validate and normalise query parameters                                                                               |
+| Offset pagination                      | Simple UI and page navigation                  | Large offsets and broad regex searches can be expensive; profile real data before cursor pagination or search indexes |
+| Separate repository layer              | Testability and isolation from HTTP concerns   | Additional abstraction; keep contracts small                                                                          |
+| Native driver plus database validators | Explicit data access and integrity rules       | Schema evolution must be managed deliberately                                                                         |
+| Shared local contracts package         | Consistent API shapes and field limits         | Build ordering and runtime validation remain necessary                                                                |
+| Database-backed idempotency            | Safe reconciliation of ambiguous keyed retries | Does not prevent all repeated messages; retention and privacy policies may need expansion                             |
+| Free hosted services                   | Low-cost portfolio access                      | Cold starts and resource restrictions; not proof of high-traffic capacity                                             |
 
 Do not describe the portfolio as a microservices platform, an enterprise-scale
 load-tested system, or evidence of a measured performance gain without the

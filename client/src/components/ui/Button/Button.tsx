@@ -1,31 +1,21 @@
+import type { ComponentPropsWithoutRef } from "react";
 
-import type {
-  ComponentPropsWithoutRef,
-} from 'react';
+import styles from "./Button.module.css";
 
-import styles from './Button.module.css';
+type ButtonVariant = "primary" | "secondary" | "ghost";
 
-type ButtonVariant =
-  | 'primary'
-  | 'secondary'
-  | 'ghost';
+type ButtonSize = "small" | "medium" | "large";
 
-type ButtonSize =
-  | 'small'
-  | 'medium'
-  | 'large';
-
-type ButtonProps =
-  ComponentPropsWithoutRef<'button'> & {
-    variant?: ButtonVariant;
-    size?: ButtonSize;
-  };
+type ButtonProps = ComponentPropsWithoutRef<"button"> & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+};
 
 export function Button({
   children,
-  variant = 'primary',
-  size = 'medium',
-  type = 'button',
+  variant = "primary",
+  size = "medium",
+  type = "button",
   className,
   ...rest
 }: ButtonProps) {
@@ -36,14 +26,10 @@ export function Button({
     className,
   ]
     .filter(Boolean)
-    .join(' ');
+    .join(" ");
 
   return (
-    <button
-      {...rest}
-      type={type}
-      className={buttonClassName}
-    >
+    <button {...rest} type={type} className={buttonClassName}>
       {children}
     </button>
   );

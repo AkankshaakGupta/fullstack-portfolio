@@ -1,13 +1,8 @@
-
 import { rateLimit } from "express-rate-limit";
 
-import type {
-  RateLimitRule,
-} from "../config/rateLimitConfig.js";
+import type { RateLimitRule } from "../config/rateLimitConfig.js";
 
-export function createProjectRateLimiter(
-  config: RateLimitRule
-) {
+export function createProjectRateLimiter(config: RateLimitRule) {
   return rateLimit({
     windowMs: config.windowMs,
     limit: config.limit,
@@ -17,9 +12,7 @@ export function createProjectRateLimiter(
 
     statusCode: 429,
 
-    skip: (req) =>
-      req.method !== "GET" &&
-      req.method !== "HEAD",
+    skip: (req) => req.method !== "GET" && req.method !== "HEAD",
 
     skipSuccessfulRequests: false,
     skipFailedRequests: false,
@@ -28,16 +21,13 @@ export function createProjectRateLimiter(
       res.setHeader("Cache-Control", "no-store");
 
       res.status(429).json({
-        message:
-          "Too many project requests. Please try again later.",
+        message: "Too many project requests. Please try again later.",
       });
     },
   });
 }
 
-export function createContactRateLimiter(
-  config: RateLimitRule
-) {
+export function createContactRateLimiter(config: RateLimitRule) {
   return rateLimit({
     windowMs: config.windowMs,
     limit: config.limit,
@@ -58,8 +48,7 @@ export function createContactRateLimiter(
       res.status(429).json({
         success: false,
         code: "RATE_LIMITED",
-        message:
-          "Too many contact requests. Please try again later.",
+        message: "Too many contact requests. Please try again later.",
       });
     },
   });

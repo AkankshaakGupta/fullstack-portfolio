@@ -1,9 +1,4 @@
-
-import {
-  describe,
-  it,
-  expect,
-} from "vitest";
+import { describe, it, expect } from "vitest";
 
 import {
   isRecord,
@@ -14,9 +9,7 @@ import {
   isProjectPageResponse,
 } from "./apiGuards";
 
-import {
-  createProjectPage,
-} from "../test/fixtures/projectPage";
+import { createProjectPage } from "../test/fixtures/projectPage";
 
 const project = {
   id: 2,
@@ -28,13 +21,7 @@ const project = {
 
 describe("API runtime guards", () => {
   it("rejects non-record values", () => {
-    for (const value of [
-      null,
-      undefined,
-      [],
-      "invalid",
-      123,
-    ]) {
+    for (const value of [null, undefined, [], "invalid", 123]) {
       expect(isRecord(value)).toBe(false);
     }
   });
@@ -51,98 +38,106 @@ describe("API runtime guards", () => {
       technologies: ["React", 123],
     };
 
-    expect(isProject(invalidProject))
-      .toBe(false);
+    expect(isProject(invalidProject)).toBe(false);
 
-    expect(isProjectList([
-      project,
-      invalidProject,
-    ])).toBe(false);
+    expect(isProjectList([project, invalidProject])).toBe(false);
 
-    expect(isProject({
-      ...project,
-      id: "2",
-    })).toBe(false);
+    expect(
+      isProject({
+        ...project,
+        id: "2",
+      }),
+    ).toBe(false);
   });
 
   it("accepts a valid contact success response", () => {
-    expect(isContactSubmissionResponse({
-      success: true,
-      message: "Message received.",
-      submissionId: "demo-123",
-    })).toBe(true);
+    expect(
+      isContactSubmissionResponse({
+        success: true,
+        message: "Message received.",
+        submissionId: "demo-123",
+      }),
+    ).toBe(true);
   });
 
   it("rejects success without a valid submission ID", () => {
-    expect(isContactSubmissionResponse({
-      success: true,
-      message: "Message received.",
-    })).toBe(false);
+    expect(
+      isContactSubmissionResponse({
+        success: true,
+        message: "Message received.",
+      }),
+    ).toBe(false);
 
-    expect(isContactSubmissionResponse({
-      success: true,
-      message: "Message received.",
-      submissionId: "",
-    })).toBe(false);
+    expect(
+      isContactSubmissionResponse({
+        success: true,
+        message: "Message received.",
+        submissionId: "",
+      }),
+    ).toBe(false);
   });
 
   it("accepts a validation failure", () => {
-    expect(isContactSubmissionResponse({
-      success: false,
-      code: "VALIDATION_ERROR",
-      message: "Invalid fields.",
-      errors: {
-        email: "Invalid email address.",
-      },
-    })).toBe(true);
+    expect(
+      isContactSubmissionResponse({
+        success: false,
+        code: "VALIDATION_ERROR",
+        message: "Invalid fields.",
+        errors: {
+          email: "Invalid email address.",
+        },
+      }),
+    ).toBe(true);
 
-    expect(isContactFieldErrors({}))
-      .toBe(true);
+    expect(isContactFieldErrors({})).toBe(true);
   });
 
   it("rejects unsupported validation errors", () => {
-    expect(isContactFieldErrors({
-      phone: "Invalid phone number.",
-    })).toBe(false);
+    expect(
+      isContactFieldErrors({
+        phone: "Invalid phone number.",
+      }),
+    ).toBe(false);
 
-    expect(isContactFieldErrors({
-      email: 123,
-    })).toBe(false);
+    expect(
+      isContactFieldErrors({
+        email: 123,
+      }),
+    ).toBe(false);
 
-    expect(isContactFieldErrors({
-      constructor: "Unexpected key",
-    })).toBe(false);
+    expect(
+      isContactFieldErrors({
+        constructor: "Unexpected key",
+      }),
+    ).toBe(false);
   });
 
   it("handles server errors and unknown codes", () => {
-    expect(isContactSubmissionResponse({
-      success: false,
-      code: "SERVER_ERROR",
-      message: "Please try again.",
-    })).toBe(true);
+    expect(
+      isContactSubmissionResponse({
+        success: false,
+        code: "SERVER_ERROR",
+        message: "Please try again.",
+      }),
+    ).toBe(true);
 
-    expect(isContactSubmissionResponse({
-      success: false,
-      code: "UNKNOWN_ERROR",
-      message: "Unexpected error.",
-    })).toBe(false);
+    expect(
+      isContactSubmissionResponse({
+        success: false,
+        code: "UNKNOWN_ERROR",
+        message: "Unexpected error.",
+      }),
+    ).toBe(false);
   });
 });
 
 it("rejects invalid numeric project IDs", () => {
-  for (const id of [
-    0,
-    -1,
-    1.5,
-    NaN,
-    Infinity,
-    Number.MAX_SAFE_INTEGER + 1,
-  ]) {
+  for (const id of [0, -1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1]) {
     expect(
       isProject({
         ...project,
         id,
-      })
+      }),
     ).toBe(false);
   }
 });
@@ -153,7 +148,7 @@ it("recognizes rate-limited contact responses", () => {
       success: false,
       code: "RATE_LIMITED",
       message: "Please try again later.",
-    })
+    }),
   ).toBe(true);
 
   expect(
@@ -173,23 +168,15 @@ it("recognizes rate-limited contact responses", () => {
   ).toBe(true);
 });
 
-
 describe("Paginated project response guard", () => {
-  const validPage =
-    createProjectPage([project]);
+  const validPage = createProjectPage([project]);
 
   it("accepts a valid response", () => {
-    expect(
-      isProjectPageResponse(validPage),
-    ).toBe(true);
+    expect(isProjectPageResponse(validPage)).toBe(true);
   });
 
   it("accepts an empty successful response", () => {
-    expect(
-      isProjectPageResponse(
-        createProjectPage([]),
-      ),
-    ).toBe(true);
+    expect(isProjectPageResponse(createProjectPage([]))).toBe(true);
   });
 
   it.each([
@@ -199,14 +186,9 @@ describe("Paginated project response guard", () => {
     {},
     { items: [] },
     { items: [], pagination: null },
-  ])(
-    "rejects malformed response %j",
-    (response) => {
-      expect(
-        isProjectPageResponse(response),
-      ).toBe(false);
-    },
-  );
+  ])("rejects malformed response %j", (response) => {
+    expect(isProjectPageResponse(response)).toBe(false);
+  });
 
   it.each([
     { page: 0 },
@@ -217,21 +199,18 @@ describe("Paginated project response guard", () => {
     { total: "1" },
     { hasNextPage: true },
     { hasPreviousPage: true },
-  ])(
-    "rejects invalid metadata %j",
-    (metadata) => {
-      expect(
-        isProjectPageResponse({
-          ...validPage,
+  ])("rejects invalid metadata %j", (metadata) => {
+    expect(
+      isProjectPageResponse({
+        ...validPage,
 
-          pagination: {
-            ...validPage.pagination,
-            ...metadata,
-          },
-        }),
-      ).toBe(false);
-    },
-  );
+        pagination: {
+          ...validPage.pagination,
+          ...metadata,
+        },
+      }),
+    ).toBe(false);
+  });
 
   it("rejects malformed project objects", () => {
     expect(
@@ -243,20 +222,12 @@ describe("Paginated project response guard", () => {
   });
 
   it("rejects more items than the page size", () => {
-    const response = createProjectPage(
-      [
-        project,
-        { ...project, id: 3 },
-      ],
-      {
-        pageSize: 1,
-        total: 2,
-      },
-    );
+    const response = createProjectPage([project, { ...project, id: 3 }], {
+      pageSize: 1,
+      total: 2,
+    });
 
-    expect(
-      isProjectPageResponse(response),
-    ).toBe(false);
+    expect(isProjectPageResponse(response)).toBe(false);
   });
 });
 
@@ -274,8 +245,12 @@ describe("Project optional fields guard", () => {
   });
 
   it("rejects malformed metrics and unsafe links", () => {
-    expect(isProject({ ...project, metrics: [{ value: 3, label: "x" }] })).toBe(false);
-    expect(isProject({ ...project, repositoryUrl: "javascript:alert(1)" })).toBe(false);
+    expect(isProject({ ...project, metrics: [{ value: 3, label: "x" }] })).toBe(
+      false,
+    );
+    expect(
+      isProject({ ...project, repositoryUrl: "javascript:alert(1)" }),
+    ).toBe(false);
     expect(isProject({ ...project, liveUrl: "not a url" })).toBe(false);
     expect(isProject({ ...project, context: 42 })).toBe(false);
   });

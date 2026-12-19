@@ -1,20 +1,10 @@
+import { describe, it, expect } from "vitest";
 
-import {
-  describe,
-  it,
-  expect,
-} from "vitest";
+import { PROJECT_QUERY_LIMITS } from "@portfolio/contracts";
 
-import {
-  PROJECT_QUERY_LIMITS,
-} from "@portfolio/contracts";
-
-import {
-  validateProjectQuery,
-} from "../src/validators/projectQueryValidator.js";
+import { validateProjectQuery } from "../src/validators/projectQueryValidator.js";
 
 describe("Project query validator", () => {
-
   // ===================================
   // Default values
   // ===================================
@@ -33,9 +23,7 @@ describe("Project query validator", () => {
     });
 
     it("uses defaults for omitted parameters", () => {
-      expect(
-        validateProjectQuery({ page: "2" })
-      ).toEqual({
+      expect(validateProjectQuery({ page: "2" })).toEqual({
         valid: true,
         values: {
           page: 2,
@@ -59,7 +47,7 @@ describe("Project query validator", () => {
           pageSize: "5",
           search: "React",
           technology: "React",
-        })
+        }),
       ).toEqual({
         valid: true,
         values: {
@@ -75,7 +63,7 @@ describe("Project query validator", () => {
       expect(
         validateProjectQuery({
           search: "  React portfolio  ",
-        })
+        }),
       ).toMatchObject({
         valid: true,
         values: {
@@ -85,9 +73,7 @@ describe("Project query validator", () => {
     });
 
     it("normalizes whitespace-only search", () => {
-      expect(
-        validateProjectQuery({ search: "   " })
-      ).toMatchObject({
+      expect(validateProjectQuery({ search: "   " })).toMatchObject({
         valid: true,
         values: {
           search: "",
@@ -100,21 +86,18 @@ describe("Project query validator", () => {
       ["ANGULAR", "Angular"],
       ["react", "React"],
       ["  ReAcT  ", "React"],
-    ])(
-      "normalizes technology %s to %s",
-      (input, expected) => {
-        expect(
-          validateProjectQuery({
-            technology: input,
-          })
-        ).toMatchObject({
-          valid: true,
-          values: {
-            technology: expected,
-          },
-        });
-      }
-    );
+    ])("normalizes technology %s to %s", (input, expected) => {
+      expect(
+        validateProjectQuery({
+          technology: input,
+        }),
+      ).toMatchObject({
+        valid: true,
+        values: {
+          technology: expected,
+        },
+      });
+    });
   });
 
   // ===================================
@@ -138,9 +121,7 @@ describe("Project query validator", () => {
       ["1", "2"],
       { value: "2" },
     ])("rejects invalid page: %j", (page) => {
-      expect(
-        validateProjectQuery({ page })
-      ).toMatchObject({
+      expect(validateProjectQuery({ page })).toMatchObject({
         valid: false,
         errors: {
           page: expect.any(String),
@@ -149,9 +130,7 @@ describe("Project query validator", () => {
     });
 
     it("accepts the minimum page", () => {
-      expect(
-        validateProjectQuery({ page: "1" })
-      ).toMatchObject({
+      expect(validateProjectQuery({ page: "1" })).toMatchObject({
         valid: true,
         values: { page: 1 },
       });
@@ -161,7 +140,7 @@ describe("Project query validator", () => {
       expect(
         validateProjectQuery({
           page: String(PROJECT_QUERY_LIMITS.maxPage),
-        })
+        }),
       ).toMatchObject({
         valid: true,
         values: {
@@ -173,10 +152,8 @@ describe("Project query validator", () => {
     it("rejects a page above the maximum", () => {
       expect(
         validateProjectQuery({
-          page: String(
-            PROJECT_QUERY_LIMITS.maxPage + 1
-          ),
-        })
+          page: String(PROJECT_QUERY_LIMITS.maxPage + 1),
+        }),
       ).toMatchObject({
         valid: false,
         errors: {
@@ -191,33 +168,20 @@ describe("Project query validator", () => {
   // ===================================
 
   describe("Page size validation", () => {
-    it.each([
-      "0",
-      "-5",
-      "2.5",
-      "invalid",
-      "",
-      10,
-      null,
-      ["5", "10"],
-    ])(
+    it.each(["0", "-5", "2.5", "invalid", "", 10, null, ["5", "10"]])(
       "rejects invalid page size: %j",
       (pageSize) => {
-        expect(
-          validateProjectQuery({ pageSize })
-        ).toMatchObject({
+        expect(validateProjectQuery({ pageSize })).toMatchObject({
           valid: false,
           errors: {
             pageSize: expect.any(String),
           },
         });
-      }
+      },
     );
 
     it("accepts the minimum page size", () => {
-      expect(
-        validateProjectQuery({ pageSize: "1" })
-      ).toMatchObject({
+      expect(validateProjectQuery({ pageSize: "1" })).toMatchObject({
         valid: true,
         values: { pageSize: 1 },
       });
@@ -226,10 +190,8 @@ describe("Project query validator", () => {
     it("accepts the maximum page size", () => {
       expect(
         validateProjectQuery({
-          pageSize: String(
-            PROJECT_QUERY_LIMITS.maxPageSize
-          ),
-        })
+          pageSize: String(PROJECT_QUERY_LIMITS.maxPageSize),
+        }),
       ).toMatchObject({
         valid: true,
         values: {
@@ -241,10 +203,8 @@ describe("Project query validator", () => {
     it("rejects a page size above the maximum", () => {
       expect(
         validateProjectQuery({
-          pageSize: String(
-            PROJECT_QUERY_LIMITS.maxPageSize + 1
-          ),
-        })
+          pageSize: String(PROJECT_QUERY_LIMITS.maxPageSize + 1),
+        }),
       ).toMatchObject({
         valid: false,
         errors: {
@@ -260,26 +220,18 @@ describe("Project query validator", () => {
 
   describe("Search validation", () => {
     it("accepts the maximum search length", () => {
-      const search = "a".repeat(
-        PROJECT_QUERY_LIMITS.maxSearchLength
-      );
+      const search = "a".repeat(PROJECT_QUERY_LIMITS.maxSearchLength);
 
-      expect(
-        validateProjectQuery({ search })
-      ).toMatchObject({
+      expect(validateProjectQuery({ search })).toMatchObject({
         valid: true,
         values: { search },
       });
     });
 
     it("rejects search above the maximum length", () => {
-      const search = "a".repeat(
-        PROJECT_QUERY_LIMITS.maxSearchLength + 1
-      );
+      const search = "a".repeat(PROJECT_QUERY_LIMITS.maxSearchLength + 1);
 
-      expect(
-        validateProjectQuery({ search })
-      ).toMatchObject({
+      expect(validateProjectQuery({ search })).toMatchObject({
         valid: false,
         errors: {
           search: expect.any(String),
@@ -287,21 +239,17 @@ describe("Project query validator", () => {
       });
     });
 
-    it.each([
-      123,
-      null,
-      ["React", "Angular"],
-      { text: "React" },
-    ])("rejects non-string search: %j", (search) => {
-      expect(
-        validateProjectQuery({ search })
-      ).toMatchObject({
-        valid: false,
-        errors: {
-          search: expect.any(String),
-        },
-      });
-    });
+    it.each([123, null, ["React", "Angular"], { text: "React" }])(
+      "rejects non-string search: %j",
+      (search) => {
+        expect(validateProjectQuery({ search })).toMatchObject({
+          valid: false,
+          errors: {
+            search: expect.any(String),
+          },
+        });
+      },
+    );
   });
 
   // ===================================
@@ -318,19 +266,14 @@ describe("Project query validator", () => {
       null,
       ["React", "Angular"],
       { value: "React" },
-    ])(
-      "rejects unsupported technology: %j",
-      (technology) => {
-        expect(
-          validateProjectQuery({ technology })
-        ).toMatchObject({
-          valid: false,
-          errors: {
-            technology: expect.any(String),
-          },
-        });
-      }
-    );
+    ])("rejects unsupported technology: %j", (technology) => {
+      expect(validateProjectQuery({ technology })).toMatchObject({
+        valid: false,
+        errors: {
+          technology: expect.any(String),
+        },
+      });
+    });
   });
 
   // ===================================
@@ -338,30 +281,24 @@ describe("Project query validator", () => {
   // ===================================
 
   describe("Query structure validation", () => {
-    it.each([
-      null,
-      undefined,
-      [],
-      "invalid",
-      123,
-      true,
-    ])("rejects malformed query: %j", (query) => {
-      expect(
-        validateProjectQuery(query)
-      ).toMatchObject({
-        valid: false,
-        errors: {
-          query: expect.any(String),
-        },
-      });
-    });
+    it.each([null, undefined, [], "invalid", 123, true])(
+      "rejects malformed query: %j",
+      (query) => {
+        expect(validateProjectQuery(query)).toMatchObject({
+          valid: false,
+          errors: {
+            query: expect.any(String),
+          },
+        });
+      },
+    );
 
     it("rejects unsupported query parameters", () => {
       expect(
         validateProjectQuery({
           page: "1",
           unsupported: "value",
-        })
+        }),
       ).toMatchObject({
         valid: false,
         errors: {
@@ -374,7 +311,7 @@ describe("Project query validator", () => {
       expect(
         validateProjectQuery({
           "page[$gt]": "0",
-        })
+        }),
       ).toMatchObject({
         valid: false,
         errors: {
@@ -391,7 +328,7 @@ describe("Project query validator", () => {
           search: 123,
           technology: "Vue",
           unknown: "value",
-        })
+        }),
       ).toMatchObject({
         valid: false,
         errors: {

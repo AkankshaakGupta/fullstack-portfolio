@@ -1,13 +1,6 @@
-import {
-  describe,
-  it,
-  expect,
-} from "vitest";
+import { describe, it, expect } from "vitest";
 
-import {
-  render,
-  screen,
-} from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 
 import { FieldLayout } from "./FieldLayout";
 
@@ -60,8 +53,9 @@ describe("FieldLayout", () => {
       </FieldLayout>,
     );
 
-    expect(
-      screen.getByRole("group", { name: "Name field" }),
-    ).toHaveAttribute("id", "name-layout");
+    expect(screen.getByRole("group", { name: "Name field" })).toHaveAttribute(
+      "id",
+      "name-layout",
+    );
   });
 });

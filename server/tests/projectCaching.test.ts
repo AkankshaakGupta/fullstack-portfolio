@@ -1,30 +1,16 @@
-
-import {
-  describe,
-  it,
-  expect,
-  vi,
-} from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 import request from "supertest";
 
-import type {
-  Project,
-} from "@portfolio/contracts";
+import type { Project } from "@portfolio/contracts";
 
 import { createApp } from "../src/app.js";
 
-import {
-  loadAppConfig,
-} from "../src/config/appConfig.js";
+import { loadAppConfig } from "../src/config/appConfig.js";
 
-import type {
-  ProjectRepository,
-} from "../src/repositories/projectRepository.js";
+import type { ProjectRepository } from "../src/repositories/projectRepository.js";
 
-import type {
-  ContactRepository,
-} from "../src/repositories/contactRepository.js";
+import type { ContactRepository } from "../src/repositories/contactRepository.js";
 
 const project: Project = {
   id: 1,
@@ -34,8 +20,7 @@ const project: Project = {
   highlights: ["Reusable components"],
 };
 
-const CACHE_POLICY =
-  "private, max-age=60, must-revalidate";
+const CACHE_POLICY = "private, max-age=60, must-revalidate";
 
 function createFixture() {
   const findAll = vi
@@ -44,13 +29,11 @@ function createFixture() {
 
   const findById = vi
     .fn<ProjectRepository["findById"]>()
-    .mockImplementation(async (id) =>
-      id === project.id ? project : null
-    );
+    .mockImplementation(async (id) => (id === project.id ? project : null));
 
-  const findPage =
-    vi.fn<ProjectRepository["findPage"]>()
-      .mockResolvedValue({ items: [project], total: 1 });
+  const findPage = vi
+    .fn<ProjectRepository["findPage"]>()
+    .mockResolvedValue({ items: [project], total: 1 });
 
   const save = vi
     .fn<ContactRepository["save"]>()
@@ -92,94 +75,65 @@ function createFixture() {
 }
 
 describe("Project HTTP caching", () => {
-  it.each([
-    "/api/projects",
-    "/api/projects/1",
-  ])(
+  it.each(["/api/projects", "/api/projects/1"])(
     "provides cache headers for %s",
     async (path) => {
       const { app } = createFixture();
 
-      const response = await request(app)
-        .get(path);
+      const response = await request(app).get(path);
 
       expect(response.status).toBe(200);
 
-      expect(
-        response.headers["cache-control"]
-      ).toBe(CACHE_POLICY);
+      expect(response.headers["cache-control"]).toBe(CACHE_POLICY);
 
-      expect(
-        response.headers.etag
-      ).toBeTruthy();
-    }
+      expect(response.headers.etag).toBeTruthy();
+    },
   );
 
-  it("returns 304 when the project list is unchanged",
-    async () => {
-      const { app } = createFixture();
+  it("returns 304 when the project list is unchanged", async () => {
+    const { app } = createFixture();
 
-      const initial = await request(app)
-        .get("/api/projects");
+    const initial = await request(app).get("/api/projects");
 
-      expect(initial.status).toBe(200);
-      expect(initial.headers.etag)
-        .toBeTruthy();
+    expect(initial.status).toBe(200);
+    expect(initial.headers.etag).toBeTruthy();
 
-      const response = await request(app)
-        .get("/api/projects")
-        .set(
-          "If-None-Match",
-          initial.headers.etag
-        );
+    const response = await request(app)
+      .get("/api/projects")
+      .set("If-None-Match", initial.headers.etag);
 
-      expect(response.status).toBe(304);
+    expect(response.status).toBe(304);
 
-      expect(response.text).toBe("");
+    expect(response.text).toBe("");
 
-      expect(
-        response.headers["cache-control"]
-      ).toBe(CACHE_POLICY);
-    }
-  );
+    expect(response.headers["cache-control"]).toBe(CACHE_POLICY);
+  });
 
-  it("returns updated data when the ETag changes",
-    async () => {
-      const { app, findAll } =
-        createFixture();
+  it("returns updated data when the ETag changes", async () => {
+    const { app, findAll } = createFixture();
 
-      const initial = await request(app)
-        .get("/api/projects");
+    const initial = await request(app).get("/api/projects");
 
-      expect(initial.status).toBe(200);
-      expect(initial.headers.etag)
-        .toBeTruthy();
+    expect(initial.status).toBe(200);
+    expect(initial.headers.etag).toBeTruthy();
 
-      const updatedProject = {
-        ...project,
-        description: "Updated description",
-      };
+    const updatedProject = {
+      ...project,
+      description: "Updated description",
+    };
 
-      findAll.mockResolvedValue([
-        updatedProject,
-      ]);
+    findAll.mockResolvedValue([updatedProject]);
 
-      const response = await request(app)
-        .get("/api/projects")
-        .set(
-          "If-None-Match",
-          initial.headers.etag
-        );
+    const response = await request(app)
+      .get("/api/projects")
+      .set("If-None-Match", initial.headers.etag);
 
-      expect(response.status).toBe(200);
+    expect(response.status).toBe(200);
 
-      expect(response.body)
-        .toEqual([updatedProject]);
+    expect(response.body).toEqual([updatedProject]);
 
-      expect(response.headers.etag)
-        .not.toBe(initial.headers.etag);
-    }
-  );
+    expect(response.headers.etag).not.toBe(initial.headers.etag);
+  });
 
   it.each([
     {
@@ -190,39 +144,25 @@ describe("Project HTTP caching", () => {
       path: "/api/projects/999",
       status: 404,
     },
-  ])(
-    "does not cache HTTP $status responses",
-    async ({ path, status }) => {
-      const { app } = createFixture();
+  ])("does not cache HTTP $status responses", async ({ path, status }) => {
+    const { app } = createFixture();
 
-      const response = await request(app)
-        .get(path);
+    const response = await request(app).get(path);
 
-      expect(response.status).toBe(status);
+    expect(response.status).toBe(status);
 
-      expect(
-        response.headers["cache-control"]
-      ).toBe("no-store");
-    }
-  );
+    expect(response.headers["cache-control"]).toBe("no-store");
+  });
 
-  it("does not cache infrastructure failures",
-    async () => {
-      const { app, findAll } =
-        createFixture();
+  it("does not cache infrastructure failures", async () => {
+    const { app, findAll } = createFixture();
 
-      findAll.mockRejectedValue(
-        new Error("Test database failure")
-      );
+    findAll.mockRejectedValue(new Error("Test database failure"));
 
-      const response = await request(app)
-        .get("/api/projects");
+    const response = await request(app).get("/api/projects");
 
-      expect(response.status).toBe(500);
+    expect(response.status).toBe(500);
 
-      expect(
-        response.headers["cache-control"]
-      ).toBe("no-store");
-    }
-  );
+    expect(response.headers["cache-control"]).toBe("no-store");
+  });
 });

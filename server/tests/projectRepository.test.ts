@@ -1,18 +1,8 @@
+import { describe, it, expect } from "vitest";
 
-import {
-  describe,
-  it,
-  expect,
-} from "vitest";
+import type { Project, ProjectPageQuery } from "@portfolio/contracts";
 
-import type {
-  Project,
-  ProjectPageQuery,
-} from "@portfolio/contracts";
-
-import {
-  createInMemoryProjectRepository,
-} from "../src/repositories/projectRepository.js";
+import { createInMemoryProjectRepository } from "../src/repositories/projectRepository.js";
 
 const projects: Project[] = [
   {
@@ -47,23 +37,17 @@ const defaultQuery: ProjectPageQuery = {
 
 describe("In-memory project pagination", () => {
   it("returns projects in deterministic order", async () => {
-    const repository =
-      createInMemoryProjectRepository(projects);
+    const repository = createInMemoryProjectRepository(projects);
 
-    const result = await repository.findPage(
-      defaultQuery,
-    );
+    const result = await repository.findPage(defaultQuery);
 
-    expect(
-      result.items.map((project) => project.id),
-    ).toEqual([1, 2, 3]);
+    expect(result.items.map((project) => project.id)).toEqual([1, 2, 3]);
 
     expect(result.total).toBe(3);
   });
 
   it("returns only the requested page", async () => {
-    const repository =
-      createInMemoryProjectRepository(projects);
+    const repository = createInMemoryProjectRepository(projects);
 
     const result = await repository.findPage({
       ...defaultQuery,
@@ -71,16 +55,13 @@ describe("In-memory project pagination", () => {
       pageSize: 1,
     });
 
-    expect(
-      result.items.map((project) => project.id),
-    ).toEqual([2]);
+    expect(result.items.map((project) => project.id)).toEqual([2]);
 
     expect(result.total).toBe(3);
   });
 
   it("returns the filtered total", async () => {
-    const repository =
-      createInMemoryProjectRepository(projects);
+    const repository = createInMemoryProjectRepository(projects);
 
     const result = await repository.findPage({
       ...defaultQuery,
@@ -88,19 +69,14 @@ describe("In-memory project pagination", () => {
       pageSize: 1,
     });
 
-    expect(
-      result.items.map((project) => project.id),
-    ).toEqual([2]);
+    expect(result.items.map((project) => project.id)).toEqual([2]);
 
     expect(result.total).toBe(2);
   });
 });
 
-
-
 describe("In-memory project filtering", () => {
-  const repository =
-    createInMemoryProjectRepository(projects);
+  const repository = createInMemoryProjectRepository(projects);
 
   it("searches titles case-insensitively", async () => {
     const result = await repository.findPage({
@@ -108,9 +84,7 @@ describe("In-memory project filtering", () => {
       search: "pOrTfOLiO",
     });
 
-    expect(
-      result.items.map((project) => project.id),
-    ).toEqual([3]);
+    expect(result.items.map((project) => project.id)).toEqual([3]);
 
     expect(result.total).toBe(1);
   });
@@ -121,9 +95,7 @@ describe("In-memory project filtering", () => {
       search: "transaction",
     });
 
-    expect(
-      result.items.map((project) => project.id),
-    ).toEqual([1]);
+    expect(result.items.map((project) => project.id)).toEqual([1]);
 
     expect(result.total).toBe(1);
   });
@@ -134,9 +106,7 @@ describe("In-memory project filtering", () => {
       search: "angular",
     });
 
-    expect(
-      result.items.map((project) => project.id),
-    ).toEqual([1]);
+    expect(result.items.map((project) => project.id)).toEqual([1]);
 
     expect(result.total).toBe(1);
   });
@@ -147,9 +117,7 @@ describe("In-memory project filtering", () => {
       technology: "Angular",
     });
 
-    expect(
-      result.items.map((project) => project.id),
-    ).toEqual([1]);
+    expect(result.items.map((project) => project.id)).toEqual([1]);
 
     expect(result.total).toBe(1);
   });
@@ -161,9 +129,7 @@ describe("In-memory project filtering", () => {
       search: "configuration",
     });
 
-    expect(
-      result.items.map((project) => project.id),
-    ).toEqual([2]);
+    expect(result.items.map((project) => project.id)).toEqual([2]);
 
     expect(result.total).toBe(1);
   });
@@ -207,8 +173,7 @@ describe("In-memory project filtering", () => {
 });
 
 describe("In-memory pagination boundaries", () => {
-  const repository =
-    createInMemoryProjectRepository(projects);
+  const repository = createInMemoryProjectRepository(projects);
 
   it("returns a partial final page", async () => {
     const result = await repository.findPage({
@@ -217,9 +182,7 @@ describe("In-memory pagination boundaries", () => {
       pageSize: 2,
     });
 
-    expect(
-      result.items.map((project) => project.id),
-    ).toEqual([3]);
+    expect(result.items.map((project) => project.id)).toEqual([3]);
 
     expect(result.total).toBe(3);
   });
@@ -238,27 +201,20 @@ describe("In-memory pagination boundaries", () => {
   });
 
   it("handles an empty repository", async () => {
-    const emptyRepository =
-      createInMemoryProjectRepository([]);
+    const emptyRepository = createInMemoryProjectRepository([]);
 
-    await expect(
-      emptyRepository.findPage(defaultQuery),
-    ).resolves.toEqual({
+    await expect(emptyRepository.findPage(defaultQuery)).resolves.toEqual({
       items: [],
       total: 0,
     });
   });
 
   it("does not mutate the original project order", async () => {
-    const originalOrder = projects.map(
-      (project) => project.id,
-    );
+    const originalOrder = projects.map((project) => project.id);
 
     await repository.findPage(defaultQuery);
 
-    expect(
-      projects.map((project) => project.id),
-    ).toEqual(originalOrder);
+    expect(projects.map((project) => project.id)).toEqual(originalOrder);
   });
 
   it("returns consistent results for repeated queries", async () => {
@@ -268,11 +224,9 @@ describe("In-memory pagination boundaries", () => {
       pageSize: 2,
     };
 
-    const first =
-      await repository.findPage(query);
+    const first = await repository.findPage(query);
 
-    const second =
-      await repository.findPage(query);
+    const second = await repository.findPage(query);
 
     expect(first).toEqual(second);
   });

@@ -11,8 +11,7 @@ import { useProjectsPage } from "./useProjectsPage";
 import { useProject } from "./useProject";
 
 vi.mock("../data/bundledProjects", async () => ({
-  bundledProjects: (await import("@portfolio/contracts"))
-    .PORTFOLIO_PROJECTS,
+  bundledProjects: (await import("@portfolio/contracts")).PORTFOLIO_PROJECTS,
 }));
 
 const query: ProjectPageQuery = {
@@ -64,9 +63,7 @@ describe("bundled project fallback", () => {
   });
 
   it("keeps bundled projects when the API fails", async () => {
-    const errorSpy = vi
-      .spyOn(console, "error")
-      .mockImplementation(() => {});
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     fetchMock.mockRejectedValue(new Error("offline"));
 
     const { result } = renderHook(() => useProjectsPage(query));
@@ -87,9 +84,7 @@ describe("bundled project fallback", () => {
   });
 
   it("keeps the bundled project detail when the API fails", async () => {
-    const errorSpy = vi
-      .spyOn(console, "error")
-      .mockImplementation(() => {});
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     fetchMock.mockRejectedValue(new Error("offline"));
 
     const { result } = renderHook(() => useProject(String(first.id)));

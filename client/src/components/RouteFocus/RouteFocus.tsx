@@ -1,6 +1,5 @@
-
-import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router';
+import { useEffect, useRef } from "react";
+import { useLocation } from "react-router";
 
 export function RouteFocus() {
   const { pathname } = useLocation();
@@ -14,8 +13,7 @@ export function RouteFocus() {
 
     previousPathname.current = pathname;
 
-    const mainContent =
-      document.getElementById('main-content');
+    const mainContent = document.getElementById("main-content");
 
     mainContent?.focus();
   }, [pathname]);

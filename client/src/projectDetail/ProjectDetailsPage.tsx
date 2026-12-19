@@ -1,27 +1,21 @@
-
 import { lazy, Suspense } from "react";
 
 import { StatusMessage } from "../components/ui/StatusMessage/StatusMessage";
 import { RouteMetadata } from "../components/RouteMetadata/RouteMetadata";
 
-import {
-  LazyModuleLoadError,
-} from "../utils/LazyModuleLoadError";
+import { LazyModuleLoadError } from "../utils/LazyModuleLoadError";
 
 import "./ProjectDetailsPage.css";
 
-
-const LazyProjectDetailsContent = lazy(
-  () =>
-    import("./ProjectDetailsContent")
-      .then((module) => ({
-        default: module.ProjectDetailsContent,
-      }))
-      .catch((error: unknown) => {
-        throw new LazyModuleLoadError(error);
-      })
+const LazyProjectDetailsContent = lazy(() =>
+  import("./ProjectDetailsContent")
+    .then((module) => ({
+      default: module.ProjectDetailsContent,
+    }))
+    .catch((error: unknown) => {
+      throw new LazyModuleLoadError(error);
+    }),
 );
-
 
 export function ProjectDetailsPage() {
   return (
@@ -30,11 +24,7 @@ export function ProjectDetailsPage() {
         title="Project Details | Akanksha Gupta"
         description="Explore featured frontend engineering projects by Akanksha Gupta."
       />
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="project-details-page"
-      >
+      <main id="main-content" tabIndex={-1} className="project-details-page">
         <Suspense
           fallback={
             <section>

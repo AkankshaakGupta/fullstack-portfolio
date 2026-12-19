@@ -1,4 +1,3 @@
-
 .project-details-page {
   max-width: var(--container-width);
   min-height: 80vh;
@@ -34,7 +33,6 @@
   color: var(--color-text);
   line-height: 1.8;
 }
-
 
 .project-page-label {
   color: var(--color-primary);
@@ -84,9 +82,7 @@
 
 @media (max-width: 600px) {
   .project-details-page {
-    padding:
-      var(--section-padding-mobile)
-      var(--page-gutter-mobile);
+    padding: var(--section-padding-mobile) var(--page-gutter-mobile);
   }
 }
 

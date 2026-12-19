@@ -32,15 +32,15 @@ flowchart LR
     S -.-> B
 ```
 
-| Layer | Technology |
-|---|---|
-| Frontend | React, TypeScript, Vite, React Router, CSS |
-| Backend | Node.js, Express, TypeScript |
-| Database | MongoDB (local) and MongoDB Atlas (production) |
-| Shared | `@portfolio/contracts`: project data, DTOs and validation limits |
-| Testing | Vitest, React Testing Library, user-event, jest-dom, Supertest |
-| Hosting | Render Static Site and Render Web Service |
-| CI | GitHub Actions |
+| Layer    | Technology                                                       |
+| -------- | ---------------------------------------------------------------- |
+| Frontend | React, TypeScript, Vite, React Router, CSS                       |
+| Backend  | Node.js, Express, TypeScript                                     |
+| Database | MongoDB (local) and MongoDB Atlas (production)                   |
+| Shared   | `@portfolio/contracts`: project data, DTOs and validation limits |
+| Testing  | Vitest, React Testing Library, user-event, jest-dom, Supertest   |
+| Hosting  | Render Static Site and Render Web Service                        |
+| CI       | GitHub Actions                                                   |
 
 The client and server both consume `@portfolio/contracts` and still validate at runtime. The backend is split into routes, controllers, services, validators and repositories. MongoDB repositories are injected at startup, and ordinary tests use in-memory or mocked repositories.
 
@@ -101,11 +101,11 @@ MongoDB integration tests use uniquely named temporary databases with guarded cl
 
 ### Performance budgets
 
-| Measurement | Budget |
-|---|---:|
-| Initial JavaScript, raw | 320 KiB |
+| Measurement                        |  Budget |
+| ---------------------------------- | ------: |
+| Initial JavaScript, raw            | 320 KiB |
 | Initial JavaScript, estimated gzip | 100 KiB |
-| Initial CSS, estimated gzip | 6 KiB |
+| Initial CSS, estimated gzip        |   6 KiB |
 
 Project detail code must stay outside the initial bundle. `npm --prefix client run build:analyze` reports the bundle composition from the Vite manifest.
 

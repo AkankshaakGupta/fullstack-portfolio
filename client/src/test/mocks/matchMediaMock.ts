@@ -1,9 +1,6 @@
-
 import { vi } from "vitest";
 
-export function installMatchMediaMock(
-  initialDark = false
-) {
+export function installMatchMediaMock(initialDark = false) {
   let dark = initialDark;
 
   const target = new EventTarget();
@@ -20,21 +17,14 @@ export function installMatchMediaMock(
     addListener: vi.fn(),
     removeListener: vi.fn(),
 
-    addEventListener: vi.fn(
-      target.addEventListener.bind(target)
-    ),
+    addEventListener: vi.fn(target.addEventListener.bind(target)),
 
-    removeEventListener: vi.fn(
-      target.removeEventListener.bind(target)
-    ),
+    removeEventListener: vi.fn(target.removeEventListener.bind(target)),
 
-    dispatchEvent:
-      target.dispatchEvent.bind(target),
+    dispatchEvent: target.dispatchEvent.bind(target),
   };
 
-  const matchMedia = vi.fn(
-    () => mediaQuery
-  );
+  const matchMedia = vi.fn(() => mediaQuery);
 
   vi.stubGlobal("matchMedia", matchMedia);
 
@@ -45,9 +35,7 @@ export function installMatchMediaMock(
 
     dark = value;
 
-    target.dispatchEvent(
-      new Event("change")
-    );
+    target.dispatchEvent(new Event("change"));
   }
 
   return {

@@ -1,13 +1,7 @@
-
-export type LogLevel =
-  | "info"
-  | "warn"
-  | "error";
+export type LogLevel = "info" | "warn" | "error";
 
 export type LogEvent =
-  | "request_completed"
-  | "request_aborted"
-  | "request_failed";
+  "request_completed" | "request_aborted" | "request_failed";
 
 export type LogContext = Readonly<{
   requestId: string;
@@ -21,7 +15,7 @@ export type LogContext = Readonly<{
 export function logEvent(
   level: LogLevel,
   event: LogEvent,
-  context: LogContext
+  context: LogContext,
 ): void {
   const entry = {
     timestamp: new Date().toISOString(),

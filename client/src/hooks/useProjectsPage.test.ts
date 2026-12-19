@@ -1,25 +1,10 @@
+import { describe, it, expect, vi, afterEach } from "vitest";
 
-import {
-  describe,
-  it,
-  expect,
-  vi,
-  afterEach,
-} from "vitest";
+import { renderHook, act, waitFor } from "@testing-library/react";
 
-import {
-  renderHook,
-  act,
-  waitFor,
-} from "@testing-library/react";
+import type { ProjectPageQuery } from "@portfolio/contracts";
 
-import type {
-  ProjectPageQuery,
-} from "@portfolio/contracts";
-
-import {
-  useProjectsPage,
-} from "./useProjectsPage";
+import { useProjectsPage } from "./useProjectsPage";
 
 import {
   setupFetchMock,
@@ -27,17 +12,11 @@ import {
   pendingUntilAborted,
 } from "../test/apiTestUtils";
 
-import {
-  createProjectPage,
-} from "../test/fixtures/projectPage";
+import { createProjectPage } from "../test/fixtures/projectPage";
 
-import {
-  createProjectFixtures,
-} from "../test/fixtures/projects";
+import { createProjectFixtures } from "../test/fixtures/projects";
 
-import {
-  createDeferred,
-} from "../test/helpers/deferred";
+import { createDeferred } from "../test/helpers/deferred";
 
 const fetchMock = setupFetchMock();
 
@@ -58,32 +37,22 @@ describe("useProjectsPage", () => {
   it("loads the initial project page", async () => {
     const page = createProjectPage(projects);
 
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse(page),
-    );
+    fetchMock.mockResolvedValueOnce(jsonResponse(page));
 
-    const { result } = renderHook(() =>
-      useProjectsPage(defaultQuery),
-    );
+    const { result } = renderHook(() => useProjectsPage(defaultQuery));
 
-    expect(result.current.state.status)
-      .toBe("loading");
+    expect(result.current.state.status).toBe("loading");
 
     await waitFor(() => {
-      expect(result.current.state)
-        .toEqual({
-          status: "success",
-          data: page,
-        });
+      expect(result.current.state).toEqual({
+        status: "success",
+        data: page,
+      });
     });
   });
 
   it("does not refetch an unchanged query", async () => {
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse(
-        createProjectPage(projects),
-      ),
-    );
+    fetchMock.mockResolvedValueOnce(jsonResponse(createProjectPage(projects)));
 
     const { result, rerender } = renderHook(
       ({ query }) => useProjectsPage(query),
@@ -95,36 +64,28 @@ describe("useProjectsPage", () => {
     );
 
     await waitFor(() => {
-      expect(result.current.state.status)
-        .toBe("success");
+      expect(result.current.state.status).toBe("success");
     });
 
     rerender({
       query: { ...defaultQuery },
     });
 
-    expect(fetchMock)
-      .toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("debounces rapid search changes", async () => {
     vi.useFakeTimers();
 
-    fetchMock.mockImplementation(
-      pendingUntilAborted,
-    );
+    fetchMock.mockImplementation(pendingUntilAborted);
 
-    const { rerender } = renderHook(
-      ({ query }) => useProjectsPage(query),
-      {
-        initialProps: {
-          query: defaultQuery,
-        },
+    const { rerender } = renderHook(({ query }) => useProjectsPage(query), {
+      initialProps: {
+        query: defaultQuery,
       },
-    );
+    });
 
-    expect(fetchMock)
-      .toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
 
     rerender({
       query: {
@@ -159,45 +120,34 @@ describe("useProjectsPage", () => {
       await vi.advanceTimersByTimeAsync(299);
     });
 
-    expect(fetchMock)
-      .toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1);
     });
 
-    expect(fetchMock)
-      .toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
 
     const requestUrl = new URL(
       String(fetchMock.mock.calls[1][0]),
       "http://localhost",
     );
 
-    expect(
-      requestUrl.searchParams.get("search"),
-    ).toBe("React");
+    expect(requestUrl.searchParams.get("search")).toBe("React");
   });
 
   it("aborts the previous page request", async () => {
-    fetchMock.mockImplementation(
-      pendingUntilAborted,
-    );
+    fetchMock.mockImplementation(pendingUntilAborted);
 
-    const { rerender } = renderHook(
-      ({ query }) => useProjectsPage(query),
-      {
-        initialProps: {
-          query: defaultQuery,
-        },
+    const { rerender } = renderHook(({ query }) => useProjectsPage(query), {
+      initialProps: {
+        query: defaultQuery,
       },
-    );
+    });
 
-    const firstSignal =
-      fetchMock.mock.calls[0][1]?.signal;
+    const firstSignal = fetchMock.mock.calls[0][1]?.signal;
 
-    expect(firstSignal?.aborted)
-      .toBe(false);
+    expect(firstSignal?.aborted).toBe(false);
 
     rerender({
       query: {
@@ -206,11 +156,9 @@ describe("useProjectsPage", () => {
       },
     });
 
-    expect(firstSignal?.aborted)
-      .toBe(true);
+    expect(firstSignal?.aborted).toBe(true);
 
-    expect(fetchMock)
-      .toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it("ignores an obsolete successful response", async () => {
@@ -238,43 +186,31 @@ describe("useProjectsPage", () => {
       },
     });
 
-    const latestPage = createProjectPage([
-      projects[1],
-    ]);
+    const latestPage = createProjectPage([projects[1]]);
 
     await act(async () => {
-      second.resolve(
-        jsonResponse(latestPage),
-      );
+      second.resolve(jsonResponse(latestPage));
     });
 
-    expect(result.current.state)
-      .toEqual({
-        status: "success",
-        data: latestPage,
-      });
+    expect(result.current.state).toEqual({
+      status: "success",
+      data: latestPage,
+    });
 
     await act(async () => {
-      first.resolve(
-        jsonResponse(
-          createProjectPage(projects),
-        ),
-      );
+      first.resolve(jsonResponse(createProjectPage(projects)));
     });
 
-    expect(result.current.state)
-      .toEqual({
-        status: "success",
-        data: latestPage,
-      });
+    expect(result.current.state).toEqual({
+      status: "success",
+      data: latestPage,
+    });
   });
 
   it("exposes pending search state until debouncing completes", async () => {
     vi.useFakeTimers();
 
-    fetchMock.mockImplementation(
-      pendingUntilAborted,
-    );
+    fetchMock.mockImplementation(pendingUntilAborted);
 
     const { result, rerender } = renderHook(
       ({ query }) => useProjectsPage(query),
@@ -307,29 +243,20 @@ describe("useProjectsPage", () => {
       "http://localhost",
     );
 
-    expect(
-      requestUrl.searchParams.get("search"),
-    ).toBe("React");
+    expect(requestUrl.searchParams.get("search")).toBe("React");
   });
 
   it("recovers after a temporary request failure", async () => {
     const page = createProjectPage(projects);
 
     fetchMock
-      .mockRejectedValueOnce(
-        new Error("Network unavailable"),
-      )
-      .mockResolvedValueOnce(
-        jsonResponse(page),
-      );
+      .mockRejectedValueOnce(new Error("Network unavailable"))
+      .mockResolvedValueOnce(jsonResponse(page));
 
-    const { result } = renderHook(() =>
-      useProjectsPage(defaultQuery),
-    );
+    const { result } = renderHook(() => useProjectsPage(defaultQuery));
 
     await waitFor(() => {
-      expect(result.current.state.status)
-        .toBe("error");
+      expect(result.current.state.status).toBe("error");
     });
 
     act(() => {
@@ -337,14 +264,12 @@ describe("useProjectsPage", () => {
     });
 
     await waitFor(() => {
-      expect(result.current.state)
-        .toEqual({
-          status: "success",
-          data: page,
-        });
+      expect(result.current.state).toEqual({
+        status: "success",
+        data: page,
+      });
     });
 
-    expect(fetchMock)
-      .toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

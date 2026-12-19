@@ -1,4 +1,3 @@
-
 export type SelectOption<T extends string> = {
   value: T;
   label: string;
@@ -28,12 +27,10 @@ export function TypedSelect<T extends string>({
       disabled={disabled}
       value={value}
       onChange={(event) => {
-        const selectedValue =
-          event.currentTarget.value;
+        const selectedValue = event.currentTarget.value;
 
         const selectedOption = options.find(
-          (option) =>
-            option.value === selectedValue
+          (option) => option.value === selectedValue,
         );
 
         if (selectedOption !== undefined) {
@@ -42,10 +39,7 @@ export function TypedSelect<T extends string>({
       }}
     >
       {options.map((option) => (
-        <option
-          key={option.value}
-          value={option.value}
-        >
+        <option key={option.value} value={option.value}>
           {option.label}
         </option>
       ))}

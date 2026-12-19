@@ -1,4 +1,3 @@
-
 import type {
   ContactFieldErrors,
   ContactValidationResult,
@@ -11,23 +10,15 @@ import {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateContactSubmission(
-  body: unknown
+  body: unknown,
 ): ContactValidationResult {
-  
-  const ALLOWED_CONTACT_FIELDS =
-  new Set<string>([
-    "name",
-    "email",
-    "message",
-  ]);
+  const ALLOWED_CONTACT_FIELDS = new Set<string>(["name", "email", "message"]);
 
   if (
     typeof body !== "object" ||
     body === null ||
-    Array.isArray(body) || 
-    Object.keys(body).some(
-      (key) => !ALLOWED_CONTACT_FIELDS.has(key)
-    )
+    Array.isArray(body) ||
+    Object.keys(body).some((key) => !ALLOWED_CONTACT_FIELDS.has(key))
   ) {
     return {
       valid: false,
@@ -38,26 +29,16 @@ export function validateContactSubmission(
 
   const input = body as Record<string, unknown>;
 
-  
-
   const errors: ContactFieldErrors = {};
 
   // Validate types and normalize values
 
-  const name =
-    typeof input.name === "string"
-      ? input.name.trim()
-      : null;
+  const name = typeof input.name === "string" ? input.name.trim() : null;
 
-  const email =
-    typeof input.email === "string"
-      ? input.email.trim()
-      : null;
+  const email = typeof input.email === "string" ? input.email.trim() : null;
 
   const message =
-    typeof input.message === "string"
-      ? input.message.trim()
-      : null;
+    typeof input.message === "string" ? input.message.trim() : null;
 
   // Name validation
 
@@ -66,8 +47,7 @@ export function validateContactSubmission(
   } else if (name.length === 0) {
     errors.name = "Name is required.";
   } else if (name.length > CONTACT_FIELD_LIMITS.name) {
-    errors.name =
-      "Name must not exceed 100 characters.";
+    errors.name = "Name must not exceed 100 characters.";
   }
 
   // Email validation
@@ -77,8 +57,7 @@ export function validateContactSubmission(
   } else if (email.length === 0) {
     errors.email = "Email is required.";
   } else if (email.length > CONTACT_FIELD_LIMITS.email) {
-    errors.email =
-      "Email must not exceed 254 characters.";
+    errors.email = "Email must not exceed 254 characters.";
   } else if (!EMAIL_PATTERN.test(email)) {
     errors.email = "Enter a valid email address.";
   }
@@ -90,11 +69,9 @@ export function validateContactSubmission(
   } else if (message.length === 0) {
     errors.message = "Message is required.";
   } else if (message.length < CONTACT_MESSAGE_MIN_LENGTH) {
-    errors.message =
-      "Message must contain at least 10 characters.";
+    errors.message = "Message must contain at least 10 characters.";
   } else if (message.length > CONTACT_FIELD_LIMITS.message) {
-    errors.message =
-      "Message must not exceed 1,000 characters.";
+    errors.message = "Message must not exceed 1,000 characters.";
   }
 
   // Return validation failures

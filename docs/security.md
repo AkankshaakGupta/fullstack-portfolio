@@ -1,4 +1,3 @@
-
 # Portfolio Security Architecture
 
 ## Scope
@@ -64,8 +63,6 @@ success, while conflicting reuse returns HTTP 409.
 Security controls must be supported by actual source
 review, automated tests and deployment verification.
 
-
-
 ## Runtime Configuration Security
 
 Application configuration is loaded explicitly
@@ -93,8 +90,6 @@ responses, source control, or application logs.
 Production credentials must be supplied through
 protected deployment configuration or an appropriate
 secret management system.
-
-
 
 ## HTTP Security Headers
 
@@ -125,8 +120,6 @@ its own document security header configuration.
 
 Automated tests verify security header presence,
 environment-specific behavior and error responses.
-
-
 
 ## Cross-Origin Resource Sharing
 
@@ -162,7 +155,6 @@ the existing Vite proxy and relative API URLs.
 Automated tests verify origin allowlisting,
 preflight responses and error-response headers.
 
-
 ## API Rate Limiting
 
 The Express API uses express-rate-limit to
@@ -194,7 +186,6 @@ rate-limit store.
 Production deployment requires a review of trusted
 proxy configuration, traffic-based quotas and
 distributed rate-limit storage where applicable.
-
 
 ## Secure Input Validation
 
@@ -232,7 +223,6 @@ do not execute repository operations.
 Free-form user text is preserved and must be rendered
 as text rather than interpreted as executable HTML.
 
-
 ## Centralized Error Handling and Secure Logging
 
 The Express application generates a unique request
@@ -266,8 +256,6 @@ request correlation and sensitive-data exclusion.
 Centralized log aggregation, retention policies,
 distributed tracing and production alerting remain
 future operational improvements.
-
-
 
 ## Application Resilience
 
@@ -308,8 +296,6 @@ idempotency key to avoid duplicate persistence.
 Production timeout tuning, circuit breakers,
 infrastructure-level traffic controls and
 distributed monitoring remain future improvements.
-
-
 
 ## Security Regression Testing
 
@@ -364,7 +350,6 @@ Automated tests verify specified security behavior.
 They do not constitute a comprehensive penetration
 test or security certification.
 
-
 ## Security and Application Resilience
 
 The application implements layered backend security
@@ -388,9 +373,9 @@ and controlled request processing.
 
 ### Rate Limits
 
-| Endpoint group | Initial limit |
-|----------------|---------------|
-| Project reads  | 100 per minute |
+| Endpoint group | Initial limit    |
+| -------------- | ---------------- |
+| Project reads  | 100 per minute   |
 | Contact POSTs  | 5 per 15 minutes |
 
 Rate limits currently use an in-memory store.

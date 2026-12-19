@@ -1,26 +1,16 @@
-
-import {
-  loadDatabaseConfig,
-  type DatabaseConfig,
-} from "./databaseConfig.js";
+import { loadDatabaseConfig, type DatabaseConfig } from "./databaseConfig.js";
 
 export function loadProductionDatabaseConfig(
-  env: NodeJS.ProcessEnv = process.env
+  env: NodeJS.ProcessEnv = process.env,
 ): DatabaseConfig {
-
   if (env.NODE_ENV !== "production") {
     throw new Error(
-      "Production database initialization requires production mode."
+      "Production database initialization requires production mode.",
     );
   }
 
-  if (
-    env.CONFIRM_PRODUCTION_DB_INIT !==
-    "portfolio_db"
-  ) {
-    throw new Error(
-      "Explicit production database confirmation is required."
-    );
+  if (env.CONFIRM_PRODUCTION_DB_INIT !== "portfolio_db") {
+    throw new Error("Explicit production database confirmation is required.");
   }
 
   const config = loadDatabaseConfig({
@@ -29,29 +19,21 @@ export function loadProductionDatabaseConfig(
   });
 
   if (config.databaseName !== "portfolio_db") {
-    throw new Error(
-      "Unexpected production database name."
-    );
+    throw new Error("Unexpected production database name.");
   }
 
   if (!config.uri.startsWith("mongodb+srv://")) {
-    throw new Error(
-      "Production initialization requires an Atlas SRV URI."
-    );
+    throw new Error("Production initialization requires an Atlas SRV URI.");
   }
 
-  const expectedHost =
-    env.EXPECTED_ATLAS_HOST?.trim().toLowerCase();
+  const expectedHost = env.EXPECTED_ATLAS_HOST?.trim().toLowerCase();
 
   let actualHost: string;
 
   try {
-    actualHost = new URL(config.uri)
-      .hostname.toLowerCase();
+    actualHost = new URL(config.uri).hostname.toLowerCase();
   } catch {
-    throw new Error(
-      "Invalid Atlas connection URI."
-    );
+    throw new Error("Invalid Atlas connection URI.");
   }
 
   if (
@@ -59,9 +41,7 @@ export function loadProductionDatabaseConfig(
     !actualHost.endsWith(".mongodb.net") ||
     actualHost !== expectedHost
   ) {
-    throw new Error(
-      "Unexpected production cluster hostname."
-    );
+    throw new Error("Unexpected production cluster hostname.");
   }
 
   return config;

@@ -1,4 +1,3 @@
-
 import {
   PROJECT_QUERY_LIMITS,
   type Project,
@@ -13,19 +12,13 @@ export function createProjectPage(
     total?: number;
   } = {},
 ): ProjectPageResponse {
-  const page =
-    options.page ??
-    PROJECT_QUERY_LIMITS.defaultPage;
+  const page = options.page ?? PROJECT_QUERY_LIMITS.defaultPage;
 
-  const pageSize =
-    options.pageSize ??
-    PROJECT_QUERY_LIMITS.defaultPageSize;
+  const pageSize = options.pageSize ?? PROJECT_QUERY_LIMITS.defaultPageSize;
 
-  const total =
-    options.total ?? items.length;
+  const total = options.total ?? items.length;
 
-  const totalPages =
-    Math.ceil(total / pageSize);
+  const totalPages = Math.ceil(total / pageSize);
 
   return {
     items,
@@ -36,11 +29,9 @@ export function createProjectPage(
       total,
       totalPages,
 
-      hasNextPage:
-        page < totalPages,
+      hasNextPage: page < totalPages,
 
-      hasPreviousPage:
-        totalPages > 0 && page > 1,
+      hasPreviousPage: totalPages > 0 && page > 1,
     },
   };
 }

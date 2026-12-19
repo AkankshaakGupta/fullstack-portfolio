@@ -1,4 +1,3 @@
-
 export type AppErrorCode =
   | "PROJECT_LIST_FAILED"
   | "PROJECT_LOOKUP_FAILED"

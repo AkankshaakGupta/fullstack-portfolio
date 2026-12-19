@@ -1,21 +1,11 @@
+import { describe, it, expect } from "vitest";
 
+import { validateContactSubmission } from "../src/validators/contactValidator.js";
 
-import {
-  describe,
-  it,
-  expect,
-} from "vitest";
-
-import {
-  validateContactSubmission,
-} from "../src/validators/contactValidator.js";
-
-import type {
-  ContactValues,
-} from "../src/models/contact.js";
+import type { ContactValues } from "../src/models/contact.js";
 
 function createValidValues(
-  overrides: Partial<ContactValues> = {}
+  overrides: Partial<ContactValues> = {},
 ): ContactValues {
   return {
     name: "Alex Example",
@@ -26,29 +16,19 @@ function createValidValues(
 }
 
 describe("Contact validator", () => {
-  it.each([
-    null,
-    undefined,
-    [],
-    "invalid input",
-    42,
-  ])(
+  it.each([null, undefined, [], "invalid input", 42])(
     "rejects invalid request structure: %j",
     (body) => {
-      expect(
-        validateContactSubmission(body)
-      ).toEqual({
+      expect(validateContactSubmission(body)).toEqual({
         valid: false,
         message: "A JSON object is required.",
         errors: {},
       });
-    }
+    },
   );
 
   it("rejects missing fields", () => {
-    expect(
-      validateContactSubmission({})
-    ).toMatchObject({
+    expect(validateContactSubmission({})).toMatchObject({
       valid: false,
 
       errors: {
@@ -65,7 +45,7 @@ describe("Contact validator", () => {
         name: 123,
         email: true,
         message: ["Invalid message"],
-      })
+      }),
     ).toMatchObject({
       valid: false,
 
@@ -86,9 +66,7 @@ describe("Contact validator", () => {
 
     const original = { ...values };
 
-    expect(
-      validateContactSubmission(values)
-    ).toEqual({
+    expect(validateContactSubmission(values)).toEqual({
       valid: true,
       values: createValidValues(),
     });
@@ -102,7 +80,7 @@ describe("Contact validator", () => {
         name: "   ",
         email: "\t",
         message: "\n ",
-      })
+      }),
     ).toMatchObject({
       valid: false,
 
@@ -119,9 +97,7 @@ describe("Contact validator", () => {
       email: "invalid-email",
     });
 
-    expect(
-      validateContactSubmission(values)
-    ).toMatchObject({
+    expect(validateContactSubmission(values)).toMatchObject({
       valid: false,
 
       errors: {
@@ -170,8 +146,7 @@ describe("Contact validator — boundaries", () => {
         [field]: "a".repeat(length),
       });
 
-      const result =
-        validateContactSubmission(values);
+      const result = validateContactSubmission(values);
 
       if (error === undefined) {
         expect(result.valid).toBe(true);
@@ -183,26 +158,20 @@ describe("Contact validator — boundaries", () => {
           },
         });
       }
-    }
+    },
   );
 
   it.each([254, 255])(
     "validates an email containing %i characters",
     (length) => {
       const prefix =
-        `${"a".repeat(64)}@` +
-        `${"b".repeat(63)}.` +
-        `${"c".repeat(63)}.`;
+        `${"a".repeat(64)}@` + `${"b".repeat(63)}.` + `${"c".repeat(63)}.`;
 
       const suffix = ".com";
 
-      const remaining =
-        length - prefix.length - suffix.length;
+      const remaining = length - prefix.length - suffix.length;
 
-      const email =
-        prefix +
-        "d".repeat(remaining) +
-        suffix;
+      const email = prefix + "d".repeat(remaining) + suffix;
 
       // Verify the test fixture itself
       expect(email.length).toBe(length);
@@ -211,8 +180,7 @@ describe("Contact validator — boundaries", () => {
         email,
       });
 
-      const result =
-        validateContactSubmission(values);
+      const result = validateContactSubmission(values);
 
       if (length === 254) {
         expect(result.valid).toBe(true);
@@ -225,6 +193,6 @@ describe("Contact validator — boundaries", () => {
           },
         });
       }
-    }
+    },
   );
 });

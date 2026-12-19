@@ -33,6 +33,9 @@ jobs:
           npm run build:shared
           npm --prefix client ci
 
+      - name: Check formatting
+        run: npm run format:check
+
       - name: Lint, test and build client and server
         run: npm run check:all
 

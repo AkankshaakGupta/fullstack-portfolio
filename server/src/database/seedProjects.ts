@@ -1,10 +1,7 @@
-
 import type { Collection } from "mongodb";
 import type { Project } from "@portfolio/contracts";
 
-import type {
-  ProjectDocument,
-} from "./models/projectDocument.js";
+import type { ProjectDocument } from "./models/projectDocument.js";
 
 type ProjectSeedCollection = Pick<
   Collection<ProjectDocument>,
@@ -20,23 +17,18 @@ export type ProjectSeedResult = {
 
 export async function seedProjects(
   collection: ProjectSeedCollection,
-  projects: readonly Project[]
+  projects: readonly Project[],
 ): Promise<ProjectSeedResult> {
   const ids = new Set<number>();
 
   // Validate identifiers before writing.
   for (const project of projects) {
-    if (
-      !Number.isSafeInteger(project.id) ||
-      project.id <= 0
-    ) {
+    if (!Number.isSafeInteger(project.id) || project.id <= 0) {
       throw new Error("Invalid project ID.");
     }
 
     if (ids.has(project.id)) {
-      throw new Error(
-        `Duplicate seed project ID: ${project.id}`
-      );
+      throw new Error(`Duplicate seed project ID: ${project.id}`);
     }
 
     ids.add(project.id);
@@ -47,7 +39,7 @@ export async function seedProjects(
     {
       unique: true,
       name: "uniq_project_id",
-    }
+    },
   );
 
   const summary: ProjectSeedResult = {
@@ -83,13 +75,11 @@ export async function seedProjects(
       },
       {
         upsert: true,
-      }
+      },
     );
 
     if (!result.acknowledged) {
-      throw new Error(
-        "Project seed write was not acknowledged."
-      );
+      throw new Error("Project seed write was not acknowledged.");
     }
 
     summary.inserted += result.upsertedCount;

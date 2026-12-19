@@ -39,9 +39,7 @@ export function createFileContactRepository(
         mode: 0o700,
       });
 
-      const temporaryDir = await mkdtemp(
-        join(storageDir, ".pending-"),
-      );
+      const temporaryDir = await mkdtemp(join(storageDir, ".pending-"));
       const temporaryPath = join(temporaryDir, "submission.json");
       const finalPath =
         idempotencyKey === undefined
@@ -81,8 +79,7 @@ export function createFileContactRepository(
             throw error;
           }
 
-          const existingSubmission =
-            await readStoredSubmission(finalPath);
+          const existingSubmission = await readStoredSubmission(finalPath);
 
           if (!hasSameContactValues(existingSubmission, submission)) {
             throw new ContactIdempotencyConflictError();
@@ -100,9 +97,7 @@ export function createFileContactRepository(
             force: true,
           });
         } catch {
-          console.error(
-            "Unable to clean up temporary submission directory.",
-          );
+          console.error("Unable to clean up temporary submission directory.");
         }
       }
     },
@@ -118,9 +113,7 @@ function hasErrorCode(error: unknown, code: string): boolean {
   );
 }
 
-async function readStoredSubmission(
-  path: string,
-): Promise<ContactSubmission> {
+async function readStoredSubmission(path: string): Promise<ContactSubmission> {
   const parsed: unknown = JSON.parse(await readFile(path, "utf8"));
 
   if (

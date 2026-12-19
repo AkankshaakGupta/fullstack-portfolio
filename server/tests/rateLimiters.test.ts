@@ -1,22 +1,12 @@
-
-import {
-  describe,
-  it,
-  expect,
-  vi,
-} from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 import request from "supertest";
 
 import { createApp } from "../src/app.js";
 
-import {
-  loadAppConfig,
-} from "../src/config/appConfig.js";
+import { loadAppConfig } from "../src/config/appConfig.js";
 
-import type {
-  ContactRepository,
-} from "../src/repositories/contactRepository.js";
+import type { ContactRepository } from "../src/repositories/contactRepository.js";
 
 const allowedOrigin = "http://localhost:5173";
 
@@ -27,12 +17,12 @@ const validContact = {
 };
 
 function createFixture() {
-  const save =
-    vi.fn<ContactRepository["save"]>()
-      .mockImplementation(async (submission) => ({
-        submissionId: submission.id,
-        replayed: false,
-      }));
+  const save = vi
+    .fn<ContactRepository["save"]>()
+    .mockImplementation(async (submission) => ({
+      submissionId: submission.id,
+      replayed: false,
+    }));
 
   const app = createApp({
     config: {
@@ -64,14 +54,11 @@ describe("API rate limiting", () => {
   it("allows requests within the project quota", async () => {
     const { app } = createFixture();
 
-    const response = await request(app)
-      .get("/api/projects");
+    const response = await request(app).get("/api/projects");
 
     expect(response.status).toBe(200);
 
-    expect(
-      response.headers["ratelimit"]
-    ).toBeDefined();
+    expect(response.headers["ratelimit"]).toBeDefined();
   });
 
   it("rejects requests exceeding the project quota", async () => {
@@ -80,28 +67,21 @@ describe("API rate limiting", () => {
     await request(app).get("/api/projects");
     await request(app).get("/api/projects");
 
-    const response = await request(app)
-      .get("/api/projects");
+    const response = await request(app).get("/api/projects");
 
     expect(response.status).toBe(429);
 
-    expect(
-      Number(response.headers["retry-after"])
-    ).toBeGreaterThan(0);
+    expect(Number(response.headers["retry-after"])).toBeGreaterThan(0);
   });
 
   it("blocks excess contact submissions before persistence", async () => {
     const { app, save } = createFixture();
 
-    const first = await request(app)
-      .post("/api/contact")
-      .send(validContact);
+    const first = await request(app).post("/api/contact").send(validContact);
 
     expect(first.status).toBe(201);
 
-    const second = await request(app)
-      .post("/api/contact")
-      .send(validContact);
+    const second = await request(app).post("/api/contact").send(validContact);
 
     expect(second.status).toBe(429);
 
@@ -125,9 +105,7 @@ describe("API rate limiting", () => {
 
     expect(invalid.status).toBe(400);
 
-    const next = await request(app)
-      .post("/api/contact")
-      .send(validContact);
+    const next = await request(app).post("/api/contact").send(validContact);
 
     expect(next.status).toBe(429);
 
@@ -137,18 +115,13 @@ describe("API rate limiting", () => {
   it("maintains independent endpoint quotas", async () => {
     const { app } = createFixture();
 
-    await request(app)
-      .post("/api/contact")
-      .send(validContact);
+    await request(app).post("/api/contact").send(validContact);
 
-    const blocked = await request(app)
-      .post("/api/contact")
-      .send(validContact);
+    const blocked = await request(app).post("/api/contact").send(validContact);
 
     expect(blocked.status).toBe(429);
 
-    const projects = await request(app)
-      .get("/api/projects");
+    const projects = await request(app).get("/api/projects");
 
     expect(projects.status).toBe(200);
   });
@@ -159,14 +132,8 @@ describe("API rate limiting", () => {
     const preflight = await request(app)
       .options("/api/contact")
       .set("Origin", allowedOrigin)
-      .set(
-        "Access-Control-Request-Method",
-        "POST"
-      )
-      .set(
-        "Access-Control-Request-Headers",
-        "content-type"
-      );
+      .set("Access-Control-Request-Method", "POST")
+      .set("Access-Control-Request-Headers", "content-type");
 
     expect(preflight.status).toBe(204);
 
@@ -183,9 +150,7 @@ describe("API rate limiting", () => {
   it("preserves security headers on blocked requests", async () => {
     const { app } = createFixture();
 
-    await request(app)
-      .post("/api/contact")
-      .send(validContact);
+    await request(app).post("/api/contact").send(validContact);
 
     const response = await request(app)
       .post("/api/contact")
@@ -194,16 +159,11 @@ describe("API rate limiting", () => {
 
     expect(response.status).toBe(429);
 
-    expect(
-      response.headers["x-content-type-options"]
-    ).toBe("nosniff");
+    expect(response.headers["x-content-type-options"]).toBe("nosniff");
 
-    expect(
-      response.headers["access-control-allow-origin"]
-    ).toBe(allowedOrigin);
+    expect(response.headers["access-control-allow-origin"]).toBe(allowedOrigin);
   });
 });
-
 
 describe("Reverse proxy configuration", () => {
   it("disables proxy trust by default", () => {

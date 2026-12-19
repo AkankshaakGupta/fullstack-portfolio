@@ -1,4 +1,3 @@
-
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -7,18 +6,12 @@ export default defineConfig({
 
     globals: false,
 
-    include: [
-      "tests/**/*.test.ts",
-    ],
+    include: ["tests/**/*.test.ts"],
 
     coverage: {
       provider: "v8",
 
-      reporter: [
-        "text",
-        "html",
-        "json-summary",
-      ],
+      reporter: ["text", "html", "json-summary"],
 
       reportsDirectory: "./coverage",
 
@@ -29,15 +22,9 @@ export default defineConfig({
         lines: 75,
       },
 
-      include: [
-        "src/**/*.ts",
-      ],
+      include: ["src/**/*.ts"],
 
-      exclude: [
-        "src/**/*.test.ts",
-        "src/**/*.spec.ts",
-        "src/**/*.d.ts",
-      ],
+      exclude: ["src/**/*.test.ts", "src/**/*.spec.ts", "src/**/*.d.ts"],
 
       clean: true,
     },

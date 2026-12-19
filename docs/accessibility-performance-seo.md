@@ -33,13 +33,13 @@ SEO:
 
 ### Performance Metrics
 
-| Metric | Desktop | Mobile |
-|--------|---------|--------|
-| FCP | | |
-| LCP | | |
-| TBT | | |
-| CLS | | |
-| Speed Index | | |
+| Metric      | Desktop | Mobile |
+| ----------- | ------- | ------ |
+| FCP         |         |        |
+| LCP         |         |        |
+| TBT         |         |        |
+| CLS         |         |        |
+| Speed Index |         |        |
 
 ### Existing Accessibility Controls
 

@@ -1,4 +1,3 @@
-
 import { randomUUID } from "node:crypto";
 
 import type {
@@ -15,9 +14,7 @@ import type {
 
 // Dependencies required by the service
 type ContactServiceDependencies = {
-  validate: (
-    body: unknown
-  ) => ContactValidationResult;
+  validate: (body: unknown) => ContactValidationResult;
 
   repository: ContactRepository;
 };
@@ -69,8 +66,7 @@ export function createContactService({
 
       // Create the submission resource
 
-      const { name, email, message } =
-        validation.values;
+      const { name, email, message } = validation.values;
 
       const submission: ContactSubmission = {
         id: randomUUID(),

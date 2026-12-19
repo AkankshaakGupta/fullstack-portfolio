@@ -13,9 +13,7 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
 
   return (
     <article className="work-card" aria-labelledby={titleId}>
-      {project.context && (
-        <p className="work-context">{project.context}</p>
-      )}
+      {project.context && <p className="work-context">{project.context}</p>}
 
       <h3 id={titleId}>{project.title}</h3>
 

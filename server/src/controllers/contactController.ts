@@ -19,8 +19,7 @@ export function createContactController(
         res.status(400).json({
           success: false,
           code: "INVALID_IDEMPOTENCY_KEY",
-          message:
-            "Idempotency-Key must contain 1 to 128 URL-safe characters.",
+          message: "Idempotency-Key must contain 1 to 128 URL-safe characters.",
         });
         return;
       }

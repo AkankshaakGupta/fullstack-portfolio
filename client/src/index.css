@@ -86,10 +86,7 @@ a {
 /* Keyboard accessibility */
 
 :focus-visible {
-  outline:
-    var(--focus-width)
-    solid
-    var(--color-focus-light);
+  outline: var(--focus-width) solid var(--color-focus-light);
 
   outline-offset: var(--focus-offset);
 }
@@ -115,7 +112,6 @@ a {
     scroll-behavior: auto !important;
   }
 }
-
 
 /* =========================
    Accessible skip navigation
@@ -145,11 +141,7 @@ a {
 .skip-link:focus {
   transform: translateY(0);
 
-  outline:
-    var(--focus-width)
-    solid
-    var(--color-focus-light);
+  outline: var(--focus-width) solid var(--color-focus-light);
 
   outline-offset: var(--focus-offset);
 }
-

@@ -1,29 +1,18 @@
-
-import type {
-  Project,
-} from "@portfolio/contracts";
+import type { Project } from "@portfolio/contracts";
 
 export function createAngularProject(
-  overrides: Partial<Project> = {}
+  overrides: Partial<Project> = {},
 ): Project {
   const project: Project = {
     id: 1,
 
     title: "Multiple Partial Capture",
 
-    description:
-      "A fictional project fixture for testing payment workflows.",
+    description: "A fictional project fixture for testing payment workflows.",
 
-    technologies: [
-      "Angular",
-      "TypeScript",
-      "RxJS",
-    ],
+    technologies: ["Angular", "TypeScript", "RxJS"],
 
-    highlights: [
-      "Reusable components",
-      "Transaction validation",
-    ],
+    highlights: ["Reusable components", "Transaction validation"],
 
     ...overrides,
   };
@@ -35,9 +24,7 @@ export function createAngularProject(
   };
 }
 
-export function createReactProject(
-  overrides: Partial<Project> = {}
-): Project {
+export function createReactProject(overrides: Partial<Project> = {}): Project {
   const project: Project = {
     id: 2,
 
@@ -46,16 +33,9 @@ export function createReactProject(
     description:
       "A fictional project fixture for testing runtime configuration.",
 
-    technologies: [
-      "React",
-      "TypeScript",
-      "Vite",
-    ],
+    technologies: ["React", "TypeScript", "Vite"],
 
-    highlights: [
-      "Runtime configuration",
-      "Environment management",
-    ],
+    highlights: ["Runtime configuration", "Environment management"],
 
     ...overrides,
   };
@@ -68,8 +48,5 @@ export function createReactProject(
 }
 
 export function createProjectFixtures(): Project[] {
-  return [
-    createAngularProject(),
-    createReactProject(),
-  ];
+  return [createAngularProject(), createReactProject()];
 }

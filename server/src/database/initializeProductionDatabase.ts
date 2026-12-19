@@ -1,59 +1,37 @@
-
 import { MongoServerError } from "mongodb";
 
-import {
-  loadProductionDatabaseConfig,
-} from "../config/productionDatabaseConfig.js";
+import { loadProductionDatabaseConfig } from "../config/productionDatabaseConfig.js";
 
-import {
-  connectDatabase,
-} from "./mongoClient.js";
+import { connectDatabase } from "./mongoClient.js";
 
-import {
-  ensureDatabase,
-} from "./ensureDatabase.js";
+import { ensureDatabase } from "./ensureDatabase.js";
 
-import {
-  getProjectCollection,
-} from "./collections.js";
+import { getProjectCollection } from "./collections.js";
 
-import {
-  seedProjects,
-} from "./seedProjects.js";
+import { seedProjects } from "./seedProjects.js";
 
-import {
-  projects,
-} from "../data/projects.js";
+import { projects } from "../data/projects.js";
 
-async function initializeProductionDatabase():
-  Promise<void> {
+async function initializeProductionDatabase(): Promise<void> {
+  const config = loadProductionDatabaseConfig();
 
-  const config =
-    loadProductionDatabaseConfig();
-
-  const connection =
-    await connectDatabase(config);
+  const connection = await connectDatabase(config);
 
   try {
-    console.log(
-      "Preparing production database."
-    );
+    console.log("Preparing production database.");
 
     await ensureDatabase(connection.db);
 
-    console.log(
-      "Collection validators and indexes are ready."
-    );
+    console.log("Collection validators and indexes are ready.");
 
     const result = await seedProjects(
       getProjectCollection(connection.db),
-      projects
+      projects,
     );
 
     console.log("Production project seed completed.");
 
     console.table(result);
-
   } finally {
     await connection.client.close();
 
@@ -61,23 +39,12 @@ async function initializeProductionDatabase():
   }
 }
 
-void initializeProductionDatabase().catch(
-  (error: unknown) => {
-    console.error(
-      "Production database initialization failed.",
-      {
-        type:
-          error instanceof Error
-            ? error.name
-            : "UnknownError",
+void initializeProductionDatabase().catch((error: unknown) => {
+  console.error("Production database initialization failed.", {
+    type: error instanceof Error ? error.name : "UnknownError",
 
-        code:
-          error instanceof MongoServerError
-            ? error.code
-            : undefined,
-      }
-    );
+    code: error instanceof MongoServerError ? error.code : undefined,
+  });
 
-    process.exitCode = 1;
-  }
-);
+  process.exitCode = 1;
+});

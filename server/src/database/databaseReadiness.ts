@@ -1,10 +1,8 @@
-
-export type ReadinessCheck =
-  () => Promise<boolean>;
+export type ReadinessCheck = () => Promise<boolean>;
 
 export function createReadinessCheck(
   checkDatabase: () => Promise<unknown>,
-  timeoutMs: number
+  timeoutMs: number,
 ): ReadinessCheck {
   let inFlight: Promise<boolean> | undefined;
 
@@ -14,25 +12,21 @@ export function createReadinessCheck(
         .then(checkDatabase)
         .then(
           () => true,
-          () => false
+          () => false,
         )
         .finally(() => {
           inFlight = undefined;
         });
     }
 
-    let timer:
-      ReturnType<typeof setTimeout> | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
     try {
       return await Promise.race([
         inFlight,
 
         new Promise<boolean>((resolve) => {
-          timer = setTimeout(
-            () => resolve(false),
-            timeoutMs
-          );
+          timer = setTimeout(() => resolve(false), timeoutMs);
         }),
       ]);
     } finally {

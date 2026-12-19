@@ -1,17 +1,10 @@
-
 import type { Document } from "mongodb";
 
 export const projectValidator: Document = {
   $jsonSchema: {
     bsonType: "object",
 
-    required: [
-      "id",
-      "title",
-      "description",
-      "technologies",
-      "highlights",
-    ],
+    required: ["id", "title", "description", "technologies", "highlights"],
 
     properties: {
       id: {
@@ -96,13 +89,7 @@ export const contactValidator: Document = {
   $jsonSchema: {
     bsonType: "object",
 
-    required: [
-      "id",
-      "name",
-      "email",
-      "message",
-      "createdAt",
-    ],
+    required: ["id", "name", "email", "message", "createdAt"],
 
     properties: {
       id: {

@@ -1,11 +1,4 @@
-
-import {
-  describe,
-  it,
-  expect,
-  beforeEach,
-  afterEach,
-} from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
 
 import {
   mkdir,
@@ -22,27 +15,18 @@ import { join } from "node:path";
 
 import { randomUUID } from "node:crypto";
 
-import {
-  createFileContactRepository,
-} from "../src/repositories/contactRepository.js";
+import { createFileContactRepository } from "../src/repositories/contactRepository.js";
 
-import type {
-  ContactSubmission,
-} from "../src/models/contact.js";
+import type { ContactSubmission } from "../src/models/contact.js";
 
 let testRoot = "";
 
 let storageDir: string;
 
 beforeEach(async () => {
-  testRoot = await mkdtemp(
-    join(tmpdir(), "portfolio-repository-test-")
-  );
+  testRoot = await mkdtemp(join(tmpdir(), "portfolio-repository-test-"));
 
-  storageDir = join(
-    testRoot,
-    "contact-submissions"
-  );
+  storageDir = join(testRoot, "contact-submissions");
 });
 
 afterEach(async () => {
@@ -59,7 +43,7 @@ afterEach(async () => {
 // Reusable fictional submission factory
 
 function createSubmission(
-  overrides: Partial<ContactSubmission> = {}
+  overrides: Partial<ContactSubmission> = {},
 ): ContactSubmission {
   return {
     id: randomUUID(),
@@ -75,8 +59,7 @@ describe("Contact repository — persistence", () => {
   it("creates the storage directory and persists a submission", async () => {
     // Arrange
 
-    const repository =
-      createFileContactRepository(storageDir);
+    const repository = createFileContactRepository(storageDir);
 
     const submission = createSubmission();
 
@@ -86,15 +69,9 @@ describe("Contact repository — persistence", () => {
 
     // Assert
 
-    const filePath = join(
-      storageDir,
-      `${submission.id}.json`
-    );
+    const filePath = join(storageDir, `${submission.id}.json`);
 
-    const content = await readFile(
-      filePath,
-      "utf8"
-    );
+    const content = await readFile(filePath, "utf8");
 
     const stored = JSON.parse(content);
 
@@ -102,9 +79,7 @@ describe("Contact repository — persistence", () => {
 
     const files = await readdir(storageDir);
 
-    expect(files).toEqual([
-      `${submission.id}.json`,
-    ]);
+    expect(files).toEqual([`${submission.id}.json`]);
   });
 
   it("supports an existing storage directory", async () => {
@@ -112,8 +87,7 @@ describe("Contact repository — persistence", () => {
       recursive: true,
     });
 
-    const repository =
-      createFileContactRepository(storageDir);
+    const repository = createFileContactRepository(storageDir);
 
     const first = createSubmission();
 
@@ -126,32 +100,26 @@ describe("Contact repository — persistence", () => {
     const files = await readdir(storageDir);
 
     expect(files.sort()).toEqual(
-      [
-        `${first.id}.json`,
-        `${second.id}.json`,
-      ].sort()
+      [`${first.id}.json`, `${second.id}.json`].sort(),
     );
 
     const firstContent = await readFile(
       join(storageDir, `${first.id}.json`),
-      "utf8"
+      "utf8",
     );
 
     const secondContent = await readFile(
       join(storageDir, `${second.id}.json`),
-      "utf8"
+      "utf8",
     );
 
-    expect(JSON.parse(firstContent))
-      .toEqual(first);
+    expect(JSON.parse(firstContent)).toEqual(first);
 
-    expect(JSON.parse(secondContent))
-      .toEqual(second);
+    expect(JSON.parse(secondContent)).toEqual(second);
   });
 
   it("preserves records across repository instances", async () => {
-    const firstRepository =
-      createFileContactRepository(storageDir);
+    const firstRepository = createFileContactRepository(storageDir);
 
     const first = createSubmission();
 
@@ -159,8 +127,7 @@ describe("Contact repository — persistence", () => {
 
     // Simulate creating a new repository instance
 
-    const secondRepository =
-      createFileContactRepository(storageDir);
+    const secondRepository = createFileContactRepository(storageDir);
 
     const second = createSubmission();
 
@@ -168,47 +135,41 @@ describe("Contact repository — persistence", () => {
 
     const firstContent = await readFile(
       join(storageDir, `${first.id}.json`),
-      "utf8"
+      "utf8",
     );
 
     const secondContent = await readFile(
       join(storageDir, `${second.id}.json`),
-      "utf8"
+      "utf8",
     );
 
-    expect(JSON.parse(firstContent))
-      .toEqual(first);
+    expect(JSON.parse(firstContent)).toEqual(first);
 
-    expect(JSON.parse(secondContent))
-      .toEqual(second);
+    expect(JSON.parse(secondContent)).toEqual(second);
   });
 
   it("preserves Unicode and multiline content", async () => {
-    const repository =
-      createFileContactRepository(storageDir);
+    const repository = createFileContactRepository(storageDir);
 
     const submission = createSubmission({
       name: "आर्या Example",
-      message:
-        'नमस्ते!\nThis is a "quoted" message.\nThank you. 😊',
+      message: 'नमस्ते!\nThis is a "quoted" message.\nThank you. 😊',
     });
 
     await repository.save(submission);
 
     const content = await readFile(
       join(storageDir, `${submission.id}.json`),
-      "utf8"
+      "utf8",
     );
 
-    expect(JSON.parse(content))
-      .toEqual(submission);
+    expect(JSON.parse(content)).toEqual(submission);
   });
 });
 
 describe("Contact repository — concurrent writes", () => {
   it("replays one record for concurrent requests with the same key and values", async () => {
-    const repository =
-      createFileContactRepository(storageDir);
+    const repository = createFileContactRepository(storageDir);
     const first = createSubmission();
     const second = createSubmission();
 
@@ -228,8 +189,7 @@ describe("Contact repository — concurrent writes", () => {
   });
 
   it("rejects reuse of a key with different values", async () => {
-    const repository =
-      createFileContactRepository(storageDir);
+    const repository = createFileContactRepository(storageDir);
 
     await repository.save(createSubmission(), "retry-key");
 
@@ -242,47 +202,35 @@ describe("Contact repository — concurrent writes", () => {
   });
 
   it("persists concurrent submissions without leaving temporary files", async () => {
-    const repository =
-      createFileContactRepository(storageDir);
+    const repository = createFileContactRepository(storageDir);
 
-    const submissions = Array.from(
-      { length: 5 },
-      (_, index) =>
-        createSubmission({
-          message:
-            `Concurrent test submission ${index + 1}.`,
-        })
+    const submissions = Array.from({ length: 5 }, (_, index) =>
+      createSubmission({
+        message: `Concurrent test submission ${index + 1}.`,
+      }),
     );
 
     // Start five overlapping save operations
 
     const results = await Promise.allSettled(
-      submissions.map((submission) =>
-        repository.save(submission)
-      )
+      submissions.map((submission) => repository.save(submission)),
     );
 
     // Every operation must succeed
 
-    expect(
-      results.map((result) => result.status)
-    ).toEqual(
-      Array(5).fill("fulfilled")
+    expect(results.map((result) => result.status)).toEqual(
+      Array(5).fill("fulfilled"),
     );
 
     // Verify each persisted record
 
     for (const submission of submissions) {
       const content = await readFile(
-        join(
-          storageDir,
-          `${submission.id}.json`
-        ),
-        "utf8"
+        join(storageDir, `${submission.id}.json`),
+        "utf8",
       );
 
-      expect(JSON.parse(content))
-        .toEqual(submission);
+      expect(JSON.parse(content)).toEqual(submission);
     }
 
     const files = await readdir(storageDir);
@@ -290,19 +238,10 @@ describe("Contact repository — concurrent writes", () => {
     // Only the five final JSON files should exist
 
     expect(files.sort()).toEqual(
-      submissions
-        .map(
-          (submission) =>
-            `${submission.id}.json`
-        )
-        .sort()
+      submissions.map((submission) => `${submission.id}.json`).sort(),
     );
 
-    expect(
-      files.filter((name) =>
-        name.startsWith(".pending-")
-      )
-    ).toEqual([]);
+    expect(files.filter((name) => name.startsWith(".pending-"))).toEqual([]);
   });
 });
 
@@ -310,40 +249,25 @@ describe("Contact repository — failure handling", () => {
   it("rejects when the storage path is a regular file", async () => {
     // Create a file where the directory should exist
 
-    await writeFile(
-      storageDir,
-      "Existing test content",
-      "utf8"
-    );
+    await writeFile(storageDir, "Existing test content", "utf8");
 
-    const repository =
-      createFileContactRepository(storageDir);
+    const repository = createFileContactRepository(storageDir);
 
     const submission = createSubmission();
 
-    await expect(
-      repository.save(submission)
-    ).rejects.toThrow();
+    await expect(repository.save(submission)).rejects.toThrow();
 
     // Verify the existing file was not modified
 
-    const content = await readFile(
-      storageDir,
-      "utf8"
-    );
+    const content = await readFile(storageDir, "utf8");
 
-    expect(content).toBe(
-      "Existing test content"
-    );
+    expect(content).toBe("Existing test content");
   });
 
   it("cleans temporary files when final rename fails", async () => {
     const submission = createSubmission();
 
-    const blockedDestination = join(
-      storageDir,
-      `${submission.id}.json`
-    );
+    const blockedDestination = join(storageDir, `${submission.id}.json`);
 
     // A non-empty directory blocks the final rename
 
@@ -351,46 +275,28 @@ describe("Contact repository — failure handling", () => {
       recursive: true,
     });
 
-    const markerPath = join(
-      blockedDestination,
-      "keep.txt"
-    );
+    const markerPath = join(blockedDestination, "keep.txt");
 
-    await writeFile(
-      markerPath,
-      "Existing test content",
-      "utf8"
-    );
+    await writeFile(markerPath, "Existing test content", "utf8");
 
-    const repository =
-      createFileContactRepository(storageDir);
+    const repository = createFileContactRepository(storageDir);
 
     // The real rename operation should fail
 
-    await expect(
-      repository.save(submission)
-    ).rejects.toThrow();
+    await expect(repository.save(submission)).rejects.toThrow();
 
     // Existing destination must remain intact
 
-    expect(
-      await readFile(markerPath, "utf8")
-    ).toBe("Existing test content");
+    expect(await readFile(markerPath, "utf8")).toBe("Existing test content");
 
     // Temporary artifacts must be cleaned up
 
-    const remaining = await readdir(
-      storageDir
+    const remaining = await readdir(storageDir);
+
+    expect(remaining).toEqual([`${submission.id}.json`]);
+
+    expect(remaining.filter((name) => name.startsWith(".pending-"))).toEqual(
+      [],
     );
-
-    expect(remaining).toEqual([
-      `${submission.id}.json`,
-    ]);
-
-    expect(
-      remaining.filter((name) =>
-        name.startsWith(".pending-")
-      )
-    ).toEqual([]);
   });
 });

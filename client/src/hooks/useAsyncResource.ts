@@ -1,19 +1,11 @@
-
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 export type AsyncResourceState<T> =
   | { status: "loading" }
   | { status: "success"; data: T }
   | { status: "error"; error: unknown };
 
-type ResourceLoader<T> = (
-  signal: AbortSignal
-) => Promise<T>;
+type ResourceLoader<T> = (signal: AbortSignal) => Promise<T>;
 
 type ResourceRequest<T> = {
   load: ResourceLoader<T>;
@@ -25,18 +17,12 @@ type ResourceSnapshot<T> = {
   state: AsyncResourceState<T>;
 };
 
-export function useAsyncResource<T>(
-  load: ResourceLoader<T>
-) {
+export function useAsyncResource<T>(load: ResourceLoader<T>) {
   const [attempt, setAttempt] = useState(0);
 
-  const request = useMemo(
-    () => ({ load, attempt }),
-    [load, attempt]
-  );
+  const request = useMemo(() => ({ load, attempt }), [load, attempt]);
 
-  const [snapshot, setSnapshot] =
-    useState<ResourceSnapshot<T> | null>(null);
+  const [snapshot, setSnapshot] = useState<ResourceSnapshot<T> | null>(null);
 
   const retry = useCallback(() => {
     setAttempt((previous) => previous + 1);
@@ -49,9 +35,7 @@ export function useAsyncResource<T>(
 
     async function execute() {
       try {
-        const data = await request.load(
-          controller.signal
-        );
+        const data = await request.load(controller.signal);
 
         if (active && !controller.signal.aborted) {
           setSnapshot({
@@ -84,8 +68,7 @@ export function useAsyncResource<T>(
   }, [request]);
 
   const state: AsyncResourceState<T> =
-    snapshot !== null &&
-    snapshot.request === request
+    snapshot !== null && snapshot.request === request
       ? snapshot.state
       : { status: "loading" };
 

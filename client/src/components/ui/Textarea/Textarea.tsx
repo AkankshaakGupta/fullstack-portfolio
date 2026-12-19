@@ -1,20 +1,15 @@
-
 import { useId } from "react";
 
-import type {
-  ComponentPropsWithoutRef,
-} from "react";
-
+import type { ComponentPropsWithoutRef } from "react";
 
 import styles from "./Textarea.module.css";
 
-type TextareaProps =
-  ComponentPropsWithoutRef<"textarea"> & {
-    label: string;
-    hint?: string;
-    error?: string;
-    containerClassName?: string;
-  };
+type TextareaProps = ComponentPropsWithoutRef<"textarea"> & {
+  label: string;
+  hint?: string;
+  error?: string;
+  containerClassName?: string;
+};
 
 export function Textarea({
   label,
@@ -51,26 +46,17 @@ export function Textarea({
     .filter(Boolean)
     .join(" ");
 
-  const fieldClassName = [
-    styles.field,
-    containerClassName,
-  ]
+  const fieldClassName = [styles.field, containerClassName]
     .filter(Boolean)
     .join(" ");
 
   return (
     <div className={fieldClassName}>
-      <label
-        htmlFor={textareaId}
-        className={styles.label}
-      >
+      <label htmlFor={textareaId} className={styles.label}>
         {label}
 
         {rest.required && (
-          <span
-            className={styles.required}
-            aria-hidden="true"
-          >
+          <span className={styles.required} aria-hidden="true">
             {" *"}
           </span>
         )}
@@ -82,25 +68,17 @@ export function Textarea({
         rows={rows}
         className={textareaClassName}
         aria-invalid={error ? true : ariaInvalid}
-        aria-describedby={
-          descriptionIds || undefined
-        }
+        aria-describedby={descriptionIds || undefined}
       />
 
       {hint && (
-        <p
-          id={hintId}
-          className={styles.hint}
-        >
+        <p id={hintId} className={styles.hint}>
           {hint}
         </p>
       )}
 
       {error && (
-        <p
-          id={errorId}
-          className={styles.error}
-        >
+        <p id={errorId} className={styles.error}>
           {error}
         </p>
       )}

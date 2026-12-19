@@ -1,4 +1,3 @@
-
 export const RESILIENCE_CONFIG = {
   http: {
     headersTimeout: 10_000,

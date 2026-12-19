@@ -1,7 +1,4 @@
-
-import type {
-  ContactSubmission,
-} from "../../models/contact.js"
+import type { ContactSubmission } from "../../models/contact.js";
 
 export type ContactDocument = Pick<
   ContactSubmission,

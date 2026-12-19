@@ -72,7 +72,6 @@ function RouteErrorFallback({ onRetry, isModuleLoadError }: FallbackProps) {
   );
 }
 
-
 class RenderErrorBoundary extends Component<
   PropsWithChildren<{ pathname: string }>,
   BoundaryState
@@ -82,23 +81,15 @@ class RenderErrorBoundary extends Component<
     isModuleLoadError: false,
   };
 
-  static getDerivedStateFromError(
-    error: unknown
-  ): BoundaryState {
+  static getDerivedStateFromError(error: unknown): BoundaryState {
     return {
       hasError: true,
-      isModuleLoadError:
-        error instanceof LazyModuleLoadError,
+      isModuleLoadError: error instanceof LazyModuleLoadError,
     };
   }
 
-  componentDidUpdate(
-    previousProps: PropsWithChildren<{ pathname: string }>,
-  ) {
-    if (
-      previousProps.pathname !== this.props.pathname &&
-      this.state.hasError
-    ) {
+  componentDidUpdate(previousProps: PropsWithChildren<{ pathname: string }>) {
+    if (previousProps.pathname !== this.props.pathname && this.state.hasError) {
       this.setState({
         hasError: false,
         isModuleLoadError: false,
@@ -118,9 +109,7 @@ class RenderErrorBoundary extends Component<
       return (
         <RouteErrorFallback
           onRetry={this.retry}
-          isModuleLoadError={
-            this.state.isModuleLoadError
-          }
+          isModuleLoadError={this.state.isModuleLoadError}
         />
       );
     }
@@ -129,15 +118,11 @@ class RenderErrorBoundary extends Component<
   }
 }
 
-
 export function RouteErrorBoundary({ children }: PropsWithChildren) {
   const { pathname } = useLocation();
 
   return (
-    <RenderErrorBoundary
-      key={pathname}
-      pathname={pathname}
-    >
+    <RenderErrorBoundary key={pathname} pathname={pathname}>
       {children}
     </RenderErrorBoundary>
   );

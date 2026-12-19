@@ -72,37 +72,30 @@ export function createProjectService(
       return await listProjects();
     },
 
+    async listProjectsPage(
+      query: ProjectPageQuery,
+    ): Promise<ProjectPageResponse> {
+      const { items, total } = await repository.findPage(query);
 
-async listProjectsPage(
-  query: ProjectPageQuery,
-): Promise<ProjectPageResponse> {
-  const { items, total } =
-    await repository.findPage(query);
+      const { page, pageSize } = query;
 
-  const { page, pageSize } = query;
+      const totalPages = Math.ceil(total / pageSize);
 
-  const totalPages = Math.ceil(
-    total / pageSize,
-  );
+      return {
+        items,
 
-  return {
-    items,
+        pagination: {
+          page,
+          pageSize,
+          total,
+          totalPages,
 
-    pagination: {
-      page,
-      pageSize,
-      total,
-      totalPages,
+          hasNextPage: page < totalPages,
 
-      hasNextPage:
-        page < totalPages,
-
-      hasPreviousPage:
-        totalPages > 0 && page > 1,
+          hasPreviousPage: totalPages > 0 && page > 1,
+        },
+      };
     },
-  };
-},
-
 
     async findProjectDetails(rawId: string): Promise<ProjectDetailsResult> {
       return await findProjectDetails(rawId);

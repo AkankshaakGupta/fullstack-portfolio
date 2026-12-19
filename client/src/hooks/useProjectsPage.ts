@@ -1,10 +1,4 @@
-
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
   queryProjects,
@@ -14,29 +8,16 @@ import {
 
 import { bundledProjects } from "../data/bundledProjects";
 
-import {
-  getProjectsPage,
-} from "../services/projectsApi";
+import { getProjectsPage } from "../services/projectsApi";
 
-import {
-  type AsyncResourceState,
-  useAsyncResource,
-} from "./useAsyncResource";
+import { type AsyncResourceState, useAsyncResource } from "./useAsyncResource";
 
 const SEARCH_DEBOUNCE_MS = 300;
 
-export function useProjectsPage(
-  query: ProjectPageQuery,
-) {
-  const {
-    page,
-    pageSize,
-    search,
-    technology,
-  } = query;
+export function useProjectsPage(query: ProjectPageQuery) {
+  const { page, pageSize, search, technology } = query;
 
-  const [debouncedSearch, setDebouncedSearch] =
-    useState(search);
+  const [debouncedSearch, setDebouncedSearch] = useState(search);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -48,27 +29,22 @@ export function useProjectsPage(
     };
   }, [search]);
 
-  const isSearchPending =
-    search !== debouncedSearch;
+  const isSearchPending = search !== debouncedSearch;
 
   const load = useCallback(
     async (signal: AbortSignal) => {
       // Wait for the latest search value.
       if (isSearchPending) {
-        return new Promise<never>(
-          (_resolve, reject) => {
-            if (signal.aborted) {
-              reject(signal.reason);
-              return;
-            }
+        return new Promise<never>((_resolve, reject) => {
+          if (signal.aborted) {
+            reject(signal.reason);
+            return;
+          }
 
-            signal.addEventListener(
-              "abort",
-              () => reject(signal.reason),
-              { once: true },
-            );
-          },
-        );
+          signal.addEventListener("abort", () => reject(signal.reason), {
+            once: true,
+          });
+        });
       }
 
       return getProjectsPage(
@@ -81,17 +57,10 @@ export function useProjectsPage(
         signal,
       );
     },
-    [
-      page,
-      pageSize,
-      debouncedSearch,
-      technology,
-      isSearchPending,
-    ],
+    [page, pageSize, debouncedSearch, technology, isSearchPending],
   );
 
-  const { state: remoteState, retry } =
-    useAsyncResource(load);
+  const { state: remoteState, retry } = useAsyncResource(load);
 
   // Bundled projects render instantly while
   // the API (which can cold-start) responds.
@@ -109,21 +78,13 @@ export function useProjectsPage(
   );
 
   const state: AsyncResourceState<ProjectPageResponse> =
-    bundled === null ||
-    (remoteState.status === "success" &&
-      !isSearchPending)
+    bundled === null || (remoteState.status === "success" && !isSearchPending)
       ? remoteState
       : { status: "success", data: bundled };
 
   useEffect(() => {
-    if (
-      bundled !== null &&
-      remoteState.status === "error"
-    ) {
-      console.error(
-        "Using bundled projects; API failed:",
-        remoteState.error,
-      );
+    if (bundled !== null && remoteState.status === "error") {
+      console.error("Using bundled projects; API failed:", remoteState.error);
     }
   }, [bundled, remoteState]);
 

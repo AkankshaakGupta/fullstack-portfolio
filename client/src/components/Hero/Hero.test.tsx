@@ -65,11 +65,7 @@ describe("Hero", () => {
 
   it("shows what the candidate is looking for and the résumé link", () => {
     render(
-      <Hero
-        {...props}
-        lookingFor="Frontend roles"
-        resumeUrl="/resume.pdf"
-      />,
+      <Hero {...props} lookingFor="Frontend roles" resumeUrl="/resume.pdf" />,
     );
 
     expect(screen.getByText("Looking for")).toBeInTheDocument();

@@ -1,20 +1,15 @@
+import { useId } from "react";
 
-import { useId } from 'react';
+import type { ComponentPropsWithoutRef } from "react";
 
-import type {
-  ComponentPropsWithoutRef,
-} from 'react';
+import styles from "./Input.module.css";
 
-
-import styles from './Input.module.css';
-
-type InputProps =
-  ComponentPropsWithoutRef<'input'> & {
-    label: string;
-    hint?: string;
-    error?: string;
-    containerClassName?: string;
-  };
+type InputProps = ComponentPropsWithoutRef<"input"> & {
+  label: string;
+  hint?: string;
+  error?: string;
+  containerClassName?: string;
+};
 
 export function Input({
   label,
@@ -23,9 +18,9 @@ export function Input({
   id,
   className,
   containerClassName,
-  type = 'text',
-  'aria-describedby': describedBy,
-  'aria-invalid': ariaInvalid,
+  type = "text",
+  "aria-describedby": describedBy,
+  "aria-invalid": ariaInvalid,
   ...rest
 }: InputProps) {
   const generatedId = useId();
@@ -41,29 +36,19 @@ export function Input({
     error ? errorId : undefined,
   ]
     .filter(Boolean)
-    .join(' ');
+    .join(" ");
 
-  const inputClassName = [
-    styles.input,
-    error ? styles.invalid : '',
-    className,
-  ]
+  const inputClassName = [styles.input, error ? styles.invalid : "", className]
     .filter(Boolean)
-    .join(' ');
+    .join(" ");
 
-  const fieldClassName = [
-    styles.field,
-    containerClassName,
-  ]
+  const fieldClassName = [styles.field, containerClassName]
     .filter(Boolean)
-    .join(' ');
+    .join(" ");
 
   return (
     <div className={fieldClassName}>
-      <label
-        htmlFor={inputId}
-        className={styles.label}
-      >
+      <label htmlFor={inputId} className={styles.label}>
         {label}
       </label>
 
@@ -73,25 +58,17 @@ export function Input({
         type={type}
         className={inputClassName}
         aria-invalid={error ? true : ariaInvalid}
-        aria-describedby={
-          descriptionIds || undefined
-        }
+        aria-describedby={descriptionIds || undefined}
       />
 
       {hint && (
-        <p
-          id={hintId}
-          className={styles.hint}
-        >
+        <p id={hintId} className={styles.hint}>
           {hint}
         </p>
       )}
 
       {error && (
-        <p
-          id={errorId}
-          className={styles.error}
-        >
+        <p id={errorId} className={styles.error}>
           {error}
         </p>
       )}

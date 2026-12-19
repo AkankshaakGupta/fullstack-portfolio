@@ -1,17 +1,10 @@
-
 import { performance } from "node:perf_hooks";
 
-import type {
-  RequestHandler,
-} from "express";
+import type { RequestHandler } from "express";
 
 import { logEvent } from "../utils/logger.js";
 
-export const requestLogger: RequestHandler = (
-  req,
-  res,
-  next
-) => {
+export const requestLogger: RequestHandler = (req, res, next) => {
   const start = performance.now();
 
   const context = {
@@ -26,9 +19,7 @@ export const requestLogger: RequestHandler = (
 
       statusCode: res.statusCode,
 
-      durationMs: Math.round(
-        performance.now() - start
-      ),
+      durationMs: Math.round(performance.now() - start),
     });
   });
 
@@ -37,9 +28,7 @@ export const requestLogger: RequestHandler = (
       logEvent("warn", "request_aborted", {
         ...context,
 
-        durationMs: Math.round(
-          performance.now() - start
-        ),
+        durationMs: Math.round(performance.now() - start),
       });
     }
   });

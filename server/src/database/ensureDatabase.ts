@@ -1,4 +1,3 @@
-
 import type { Db, Document } from "mongodb";
 
 import {
@@ -7,10 +6,7 @@ import {
   getProjectCollection,
 } from "./collections.js";
 
-import {
-  projectValidator,
-  contactValidator,
-} from "./schemas.js";
+import { projectValidator, contactValidator } from "./schemas.js";
 
 const definitions = [
   {
@@ -23,10 +19,7 @@ const definitions = [
   },
 ];
 
-async function collectionExists(
-  db: Db,
-  name: string
-): Promise<boolean> {
+async function collectionExists(db: Db, name: string): Promise<boolean> {
   const collections = await db
     .listCollections({ name }, { nameOnly: true })
     .toArray();
@@ -37,26 +30,20 @@ async function collectionExists(
 async function checkExistingDocuments(
   db: Db,
   name: string,
-  validator: Document
+  validator: Document,
 ): Promise<void> {
   if (!(await collectionExists(db, name))) {
     return;
   }
 
-  const invalidCount = await db
-    .collection(name)
-    .countDocuments({
-      $nor: [validator],
-    });
+  const invalidCount = await db.collection(name).countDocuments({
+    $nor: [validator],
+  });
 
   if (invalidCount > 0) {
-    console.error(
-      `${name}: ${invalidCount} invalid documents.`
-    );
+    console.error(`${name}: ${invalidCount} invalid documents.`);
 
-    throw new Error(
-      "Existing documents violate the proposed schema."
-    );
+    throw new Error("Existing documents violate the proposed schema.");
   }
 
   const duplicates = await db
@@ -78,20 +65,16 @@ async function checkExistingDocuments(
     .toArray();
 
   if (duplicates.length > 0) {
-    console.error(
-      `${name}: duplicate application IDs detected.`
-    );
+    console.error(`${name}: duplicate application IDs detected.`);
 
-    throw new Error(
-      "Existing documents violate uniqueness."
-    );
+    throw new Error("Existing documents violate uniqueness.");
   }
 }
 
 async function ensureCollection(
   db: Db,
   name: string,
-  validator: Document
+  validator: Document,
 ): Promise<void> {
   const options = {
     validator,
@@ -109,24 +92,14 @@ async function ensureCollection(
   }
 }
 
-export async function ensureDatabase(
-  db: Db
-): Promise<void> {
+export async function ensureDatabase(db: Db): Promise<void> {
   // Preflight checks before changing collection rules.
   for (const definition of definitions) {
-    await checkExistingDocuments(
-      db,
-      definition.name,
-      definition.validator
-    );
+    await checkExistingDocuments(db, definition.name, definition.validator);
   }
 
   for (const definition of definitions) {
-    await ensureCollection(
-      db,
-      definition.name,
-      definition.validator
-    );
+    await ensureCollection(db, definition.name, definition.validator);
   }
 
   await getProjectCollection(db).createIndex(
@@ -134,7 +107,7 @@ export async function ensureDatabase(
     {
       unique: true,
       name: "uniq_project_id",
-    }
+    },
   );
 
   await getContactCollection(db).createIndex(
@@ -142,7 +115,7 @@ export async function ensureDatabase(
     {
       unique: true,
       name: "uniq_contact_id",
-    }
+    },
   );
 
   await getContactCollection(db).createIndex(

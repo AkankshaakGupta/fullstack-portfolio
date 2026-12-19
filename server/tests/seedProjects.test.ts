@@ -1,21 +1,11 @@
-
-import {
-  describe,
-  it,
-  expect,
-  vi,
-} from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 import type { Collection } from "mongodb";
 import type { Project } from "@portfolio/contracts";
 
-import type {
-  ProjectDocument,
-} from "../src/database/models/projectDocument.js";
+import type { ProjectDocument } from "../src/database/models/projectDocument.js";
 
-import {
-  seedProjects,
-} from "../src/database/seedProjects.js";
+import { seedProjects } from "../src/database/seedProjects.js";
 
 const project: Project = {
   id: 1,
@@ -26,14 +16,13 @@ const project: Project = {
 };
 
 function createFixture() {
-  const createIndex = vi.fn<
-    Collection<ProjectDocument>["createIndex"]
-  >().mockResolvedValue("uniq_project_id") as unknown as
-    Collection<ProjectDocument>["createIndex"];
+  const createIndex = vi
+    .fn<Collection<ProjectDocument>["createIndex"]>()
+    .mockResolvedValue(
+      "uniq_project_id",
+    ) as unknown as Collection<ProjectDocument>["createIndex"];
 
-  const updateOne = vi.fn<
-    Collection<ProjectDocument>["updateOne"]
-  >();
+  const updateOne = vi.fn<Collection<ProjectDocument>["updateOne"]>();
 
   return {
     createIndex,
@@ -53,26 +42,21 @@ describe("seedProjects", () => {
       upsertedId: null,
     });
 
-    const result = await seedProjects(
-      collection,
-      [project]
+    const result = await seedProjects(collection, [project]);
+
+    expect(collection.createIndex).toHaveBeenCalledWith(
+      { id: 1 },
+      {
+        unique: true,
+        name: "uniq_project_id",
+      },
     );
 
-    expect(collection.createIndex)
-      .toHaveBeenCalledWith(
-        { id: 1 },
-        {
-          unique: true,
-          name: "uniq_project_id",
-        }
-      );
-
-    expect(collection.updateOne)
-      .toHaveBeenCalledWith(
-        { id: 1 },
-        { $set: project },
-        { upsert: true }
-      );
+    expect(collection.updateOne).toHaveBeenCalledWith(
+      { id: 1 },
+      { $set: project },
+      { upsert: true },
+    );
 
     expect(result).toEqual({
       total: 1,
@@ -86,30 +70,22 @@ describe("seedProjects", () => {
     const collection = createFixture();
 
     await expect(
-      seedProjects(collection, [
-        project,
-        { ...project, title: "Duplicate" },
-      ])
+      seedProjects(collection, [project, { ...project, title: "Duplicate" }]),
     ).rejects.toThrow("Duplicate seed project ID");
 
-    expect(collection.createIndex)
-      .not.toHaveBeenCalled();
+    expect(collection.createIndex).not.toHaveBeenCalled();
 
-    expect(collection.updateOne)
-      .not.toHaveBeenCalled();
+    expect(collection.updateOne).not.toHaveBeenCalled();
   });
 
   it("rejects invalid project identifiers", async () => {
     const collection = createFixture();
 
     await expect(
-      seedProjects(collection, [
-        { ...project, id: -1 },
-      ])
+      seedProjects(collection, [{ ...project, id: -1 }]),
     ).rejects.toThrow("Invalid project ID");
 
-    expect(collection.updateOne)
-      .not.toHaveBeenCalled();
+    expect(collection.updateOne).not.toHaveBeenCalled();
   });
 
   it("reports existing unchanged documents", async () => {
@@ -123,10 +99,7 @@ describe("seedProjects", () => {
       upsertedId: null,
     });
 
-    const result = await seedProjects(
-      collection,
-      [project]
-    );
+    const result = await seedProjects(collection, [project]);
 
     expect(result).toEqual({
       total: 1,
@@ -139,12 +112,10 @@ describe("seedProjects", () => {
   it("propagates database failures", async () => {
     const collection = createFixture();
 
-    collection.updateOne.mockRejectedValue(
-      new Error("Database write failed")
-    );
+    collection.updateOne.mockRejectedValue(new Error("Database write failed"));
 
-    await expect(
-      seedProjects(collection, [project])
-    ).rejects.toThrow("Database write failed");
+    await expect(seedProjects(collection, [project])).rejects.toThrow(
+      "Database write failed",
+    );
   });
 });

@@ -19,16 +19,16 @@
 .work-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(auto-fill,
-      minmax(min(100%, var(--project-card-min-width)),
-        1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--project-card-min-width)), 1fr)
+  );
 
   gap: var(--grid-gap);
   align-items: stretch;
 }
 
-.work-grid>* {
+.work-grid > * {
   min-width: 0;
 }
 
@@ -279,4 +279,3 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-

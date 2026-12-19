@@ -1,12 +1,9 @@
-
 import {
   PROJECT_QUERY_LIMITS,
   type ProjectPageQuery,
   type ProjectTechnologyFilter,
   type ProjectQueryErrors,
 } from "@portfolio/contracts";
-
-
 
 export type ProjectQueryValidationResult =
   | {
@@ -35,19 +32,13 @@ function parsePositiveInteger(
     return defaultValue;
   }
 
-  if (
-    typeof value !== "string" ||
-    !/^[1-9]\d*$/.test(value)
-  ) {
+  if (typeof value !== "string" || !/^[1-9]\d*$/.test(value)) {
     return null;
   }
 
   const parsed = Number(value);
 
-  if (
-    !Number.isSafeInteger(parsed) ||
-    parsed > maxValue
-  ) {
+  if (!Number.isSafeInteger(parsed) || parsed > maxValue) {
     return null;
   }
 
@@ -57,11 +48,7 @@ function parsePositiveInteger(
 export function validateProjectQuery(
   query: unknown,
 ): ProjectQueryValidationResult {
-  if (
-    typeof query !== "object" ||
-    query === null ||
-    Array.isArray(query)
-  ) {
+  if (typeof query !== "object" || query === null || Array.isArray(query)) {
     return {
       valid: false,
       message: "Invalid project query.",
@@ -91,8 +78,7 @@ export function validateProjectQuery(
   );
 
   if (page === null) {
-    errors.page =
-      `Page must be an integer between 1 and ${PROJECT_QUERY_LIMITS.maxPage}.`;
+    errors.page = `Page must be an integer between 1 and ${PROJECT_QUERY_LIMITS.maxPage}.`;
   }
 
   // Page size validation
@@ -104,8 +90,7 @@ export function validateProjectQuery(
   );
 
   if (pageSize === null) {
-    errors.pageSize =
-      `Page size must be an integer between 1 and ${PROJECT_QUERY_LIMITS.maxPageSize}.`;
+    errors.pageSize = `Page size must be an integer between 1 and ${PROJECT_QUERY_LIMITS.maxPageSize}.`;
   }
 
   // Search validation
@@ -119,11 +104,8 @@ export function validateProjectQuery(
 
   if (search === null) {
     errors.search = "Search must be a string.";
-  } else if (
-    search.length > PROJECT_QUERY_LIMITS.maxSearchLength
-  ) {
-    errors.search =
-      `Search must not exceed ${PROJECT_QUERY_LIMITS.maxSearchLength} characters.`;
+  } else if (search.length > PROJECT_QUERY_LIMITS.maxSearchLength) {
+    errors.search = `Search must not exceed ${PROJECT_QUERY_LIMITS.maxSearchLength} characters.`;
   }
 
   // Technology validation
@@ -149,8 +131,7 @@ export function validateProjectQuery(
   }
 
   if (technology === null) {
-    errors.technology =
-      "Technology must be All, Angular, or React.";
+    errors.technology = "Technology must be All, Angular, or React.";
   }
 
   // Validation failure

@@ -1,2 +1,1 @@
-
-export type { Project ,} from "@portfolio/contracts"
+export type { Project } from "@portfolio/contracts";

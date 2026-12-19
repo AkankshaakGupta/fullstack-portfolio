@@ -1,15 +1,6 @@
+import { describe, it, expect, vi } from "vitest";
 
-import {
-  describe,
-  it,
-  expect,
-  vi,
-} from "vitest";
-
-import {
-  render,
-  screen,
-} from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 
 import userEvent from "@testing-library/user-event";
 
@@ -27,15 +18,9 @@ describe("Button", () => {
 
     expect(button).toBeInTheDocument();
 
-    expect(button).toHaveAttribute(
-      "type",
-      "button"
-    );
+    expect(button).toHaveAttribute("type", "button");
 
-    expect(button).toHaveClass(
-      styles.primary,
-      styles.medium
-    );
+    expect(button).toHaveClass(styles.primary, styles.medium);
   });
 
   it.each([
@@ -57,18 +42,15 @@ describe("Button", () => {
       render(
         <Button variant={variant} size={size}>
           Action
-        </Button>
+        </Button>,
       );
 
       const button = screen.getByRole("button", {
         name: "Action",
       });
 
-      expect(button).toHaveClass(
-        styles[variant],
-        styles[size]
-      );
-    }
+      expect(button).toHaveClass(styles[variant], styles[size]);
+    },
   );
 
   it("forwards native attributes and custom classes", () => {
@@ -79,21 +61,16 @@ describe("Button", () => {
         aria-label="Submit enquiry"
       >
         Submit
-      </Button>
+      </Button>,
     );
 
     const button = screen.getByRole("button", {
       name: "Submit enquiry",
     });
 
-    expect(button).toHaveAttribute(
-      "type",
-      "submit"
-    );
+    expect(button).toHaveAttribute("type", "submit");
 
-    expect(button).toHaveClass(
-      "custom-button"
-    );
+    expect(button).toHaveClass("custom-button");
   });
 
   it("invokes the click handler when clicked", async () => {
@@ -101,20 +78,15 @@ describe("Button", () => {
 
     const handleClick = vi.fn();
 
-    render(
-      <Button onClick={handleClick}>
-        Click Me
-      </Button>
-    );
+    render(<Button onClick={handleClick}>Click Me</Button>);
 
     await user.click(
       screen.getByRole("button", {
         name: "Click Me",
-      })
+      }),
     );
 
-    expect(handleClick)
-      .toHaveBeenCalledTimes(1);
+    expect(handleClick).toHaveBeenCalledTimes(1);
   });
 
   it("prevents clicks when disabled", async () => {
@@ -123,12 +95,9 @@ describe("Button", () => {
     const handleClick = vi.fn();
 
     render(
-      <Button
-        disabled
-        onClick={handleClick}
-      >
+      <Button disabled onClick={handleClick}>
         Submit
-      </Button>
+      </Button>,
     );
 
     const button = screen.getByRole("button", {
@@ -139,87 +108,70 @@ describe("Button", () => {
 
     await user.click(button);
 
-    expect(handleClick)
-      .not.toHaveBeenCalled();
+    expect(handleClick).not.toHaveBeenCalled();
   });
 
   it("supports Enter and Space keyboard activation", async () => {
-  const user = userEvent.setup();
-  const handleClick = vi.fn();
+    const user = userEvent.setup();
+    const handleClick = vi.fn();
 
-  render(
-    <Button onClick={handleClick}>
-      Continue
-    </Button>
-  );
+    render(<Button onClick={handleClick}>Continue</Button>);
 
-  const button = screen.getByRole("button", {
-    name: "Continue",
+    const button = screen.getByRole("button", {
+      name: "Continue",
+    });
+
+    await user.tab();
+
+    expect(button).toHaveFocus();
+
+    await user.keyboard("{Enter}");
+
+    expect(handleClick).toHaveBeenCalledTimes(1);
+
+    await user.keyboard(" ");
+
+    expect(handleClick).toHaveBeenCalledTimes(2);
   });
 
-  await user.tab();
+  it("skips disabled buttons during keyboard navigation", async () => {
+    const user = userEvent.setup();
 
-  expect(button).toHaveFocus();
+    render(
+      <>
+        <Button disabled>Unavailable</Button>
 
-  await user.keyboard("{Enter}");
+        <Button>Continue</Button>
+      </>,
+    );
 
-  expect(handleClick)
-    .toHaveBeenCalledTimes(1);
+    await user.tab();
 
-  await user.keyboard(" ");
+    expect(
+      screen.getByRole("button", {
+        name: "Continue",
+      }),
+    ).toHaveFocus();
 
-  expect(handleClick)
-    .toHaveBeenCalledTimes(2);
+    expect(
+      screen.getByRole("button", {
+        name: "Unavailable",
+      }),
+    ).not.toHaveFocus();
+  });
 });
-
-it("skips disabled buttons during keyboard navigation", async () => {
-  const user = userEvent.setup();
-
-  render(
-    <>
-      <Button disabled>
-        Unavailable
-      </Button>
-
-      <Button>
-        Continue
-      </Button>
-    </>
-  );
-
-  await user.tab();
-
-  expect(
-    screen.getByRole("button", {
-      name: "Continue",
-    })
-  ).toHaveFocus();
-
-  expect(
-    screen.getByRole("button", {
-      name: "Unavailable",
-    })
-  ).not.toHaveFocus();
-});
-});
-
-
 
 describe("Button — form integration", () => {
   it("does not submit a form by default", async () => {
     const user = userEvent.setup();
 
-    const handleSubmit = vi.fn(
-      (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-      },
-    );
+    const handleSubmit = vi.fn((event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+    });
 
     render(
       <form onSubmit={handleSubmit}>
-        <Button>
-          Secondary Action
-        </Button>
+        <Button>Secondary Action</Button>
       </form>,
     );
 
@@ -229,24 +181,19 @@ describe("Button — form integration", () => {
       }),
     );
 
-    expect(handleSubmit)
-      .not.toHaveBeenCalled();
+    expect(handleSubmit).not.toHaveBeenCalled();
   });
 
   it("submits the form when type is submit", async () => {
     const user = userEvent.setup();
 
-    const handleSubmit = vi.fn(
-      (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-      },
-    );
+    const handleSubmit = vi.fn((event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+    });
 
     render(
       <form onSubmit={handleSubmit}>
-        <Button type="submit">
-          Submit
-        </Button>
+        <Button type="submit">Submit</Button>
       </form>,
     );
 
@@ -256,8 +203,7 @@ describe("Button — form integration", () => {
       }),
     );
 
-    expect(handleSubmit)
-      .toHaveBeenCalledTimes(1);
+    expect(handleSubmit).toHaveBeenCalledTimes(1);
   });
 
   it("supports native form reset behavior", async () => {
@@ -265,32 +211,23 @@ describe("Button — form integration", () => {
 
     render(
       <form>
-        <label htmlFor="name">
-          Name
-        </label>
+        <label htmlFor="name">Name</label>
 
-        <input
-          id="name"
-          defaultValue="Alex"
-        />
+        <input id="name" defaultValue="Alex" />
 
-        <Button type="reset">
-          Reset
-        </Button>
+        <Button type="reset">Reset</Button>
       </form>,
     );
 
-    const input =
-      screen.getByRole("textbox", {
-        name: "Name",
-      });
+    const input = screen.getByRole("textbox", {
+      name: "Name",
+    });
 
     await user.clear(input);
 
     await user.type(input, "Updated");
 
-    expect(input)
-      .toHaveValue("Updated");
+    expect(input).toHaveValue("Updated");
 
     await user.click(
       screen.getByRole("button", {
@@ -298,25 +235,19 @@ describe("Button — form integration", () => {
       }),
     );
 
-    expect(input)
-      .toHaveValue("Alex");
+    expect(input).toHaveValue("Alex");
   });
 
   it("prevents submission when disabled", async () => {
     const user = userEvent.setup();
 
-    const handleSubmit = vi.fn(
-      (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-      },
-    );
+    const handleSubmit = vi.fn((event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+    });
 
     render(
       <form onSubmit={handleSubmit}>
-        <Button
-          type="submit"
-          disabled
-        >
+        <Button type="submit" disabled>
           Submit
         </Button>
       </form>,
@@ -328,8 +259,7 @@ describe("Button — form integration", () => {
       }),
     );
 
-    expect(handleSubmit)
-      .not.toHaveBeenCalled();
+    expect(handleSubmit).not.toHaveBeenCalled();
   });
 });
 
@@ -340,51 +270,32 @@ describe("Button — dynamic properties", () => {
     const handleClick = vi.fn();
 
     const { rerender } = render(
-      <Button
-        disabled
-        onClick={handleClick}
-      >
+      <Button disabled onClick={handleClick}>
         Continue
       </Button>,
     );
 
-    const button =
-      screen.getByRole("button", {
-        name: "Continue",
-      });
+    const button = screen.getByRole("button", {
+      name: "Continue",
+    });
 
     await user.click(button);
 
-    expect(handleClick)
-      .not.toHaveBeenCalled();
+    expect(handleClick).not.toHaveBeenCalled();
 
-    rerender(
-      <Button onClick={handleClick}>
-        Continue
-      </Button>,
-    );
+    rerender(<Button onClick={handleClick}>Continue</Button>);
 
-    expect(button)
-      .toBeEnabled();
+    expect(button).toBeEnabled();
 
     await user.click(button);
 
-    expect(handleClick)
-      .toHaveBeenCalledTimes(1);
+    expect(handleClick).toHaveBeenCalledTimes(1);
   });
 
   it("updates its accessible name when children change", () => {
-    const { rerender } = render(
-      <Button>
-        Submit
-      </Button>,
-    );
+    const { rerender } = render(<Button>Submit</Button>);
 
-    rerender(
-      <Button disabled>
-        Submitting...
-      </Button>,
-    );
+    rerender(<Button disabled>Submitting...</Button>);
 
     expect(
       screen.getByRole("button", {

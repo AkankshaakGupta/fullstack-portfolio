@@ -1,30 +1,18 @@
-
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 
-import {
-  evaluateBundleBudgets,
-} from "./bundle-budgets.mjs";
+import { evaluateBundleBudgets } from "./bundle-budgets.mjs";
 
-const dist = new URL(
-  "../dist/",
-  import.meta.url
-);
+const dist = new URL("../dist/", import.meta.url);
 
 const manifest = JSON.parse(
-  readFileSync(
-    new URL(".vite/manifest.json", dist),
-    "utf8"
-  )
+  readFileSync(new URL(".vite/manifest.json", dist), "utf8"),
 );
 
-const entryKeys = Object.keys(manifest)
-  .filter((key) => manifest[key].isEntry);
+const entryKeys = Object.keys(manifest).filter((key) => manifest[key].isEntry);
 
 if (entryKeys.length === 0) {
-  throw new Error(
-    "No application entry found in manifest."
-  );
+  throw new Error("No application entry found in manifest.");
 }
 
 const visited = new Set();
@@ -53,9 +41,7 @@ function collectInitialFiles(key) {
   const chunk = manifest[key];
 
   if (!chunk) {
-    throw new Error(
-      `Missing manifest entry: ${key}`
-    );
+    throw new Error(`Missing manifest entry: ${key}`);
   }
 
   addChunkFiles(chunk, initialFiles);
@@ -82,9 +68,7 @@ function measure(files, pattern) {
       continue;
     }
 
-    const content = readFileSync(
-      new URL(file, dist)
-    );
+    const content = readFileSync(new URL(file, dist));
 
     raw += content.length;
     gzip += gzipSync(content).length;
@@ -100,9 +84,7 @@ function formatKiB(bytes) {
   return Number((bytes / 1024).toFixed(2));
 }
 
-const otherFiles = [...allFiles].filter(
-  (file) => !initialFiles.has(file)
-);
+const otherFiles = [...allFiles].filter((file) => !initialFiles.has(file));
 
 const jsPattern = /\.(m?js)$/i;
 const cssPattern = /\.css$/i;
@@ -146,7 +128,7 @@ console.table(
       "Raw KiB": formatKiB(size.raw),
       "Gzip KiB": formatKiB(size.gzip),
     };
-  })
+  }),
 );
 
 console.log("\nInitial assets:\n");
@@ -154,7 +136,7 @@ console.log("\nInitial assets:\n");
 console.table(
   [...initialFiles].map((file) => ({
     File: file,
-  }))
+  })),
 );
 
 console.log("\nDynamic entry chunks:\n");
@@ -165,33 +147,21 @@ console.table(
     .map(([source, chunk]) => ({
       Source: source,
       File: chunk.file,
-      "In initial graph": initialFiles.has(
-        chunk.file
-      ),
-    }))
+      "In initial graph": initialFiles.has(chunk.file),
+    })),
 );
 
-
 if (process.argv.includes("--check")) {
-  const initialJs = measure(
-    initialFiles,
-    jsPattern
-  );
+  const initialJs = measure(initialFiles, jsPattern);
 
-  const initialCss = measure(
-    initialFiles,
-    cssPattern
-  );
+  const initialCss = measure(initialFiles, cssPattern);
 
-  const detailEntry =
-    manifest[
-      "src/projectDetail/ProjectDetailsContent.tsx"
-    ];
+  const detailEntry = manifest["src/projectDetail/ProjectDetailsContent.tsx"];
 
   const detailDeferred = Boolean(
     detailEntry?.isDynamicEntry &&
     typeof detailEntry.file === "string" &&
-    !initialFiles.has(detailEntry.file)
+    !initialFiles.has(detailEntry.file),
   );
 
   const violations = evaluateBundleBudgets({
@@ -210,12 +180,8 @@ if (process.argv.includes("--check")) {
 
     process.exitCode = 1;
   } else {
-    console.log(
-      "PASS: All performance budgets satisfied."
-    );
+    console.log("PASS: All performance budgets satisfied.");
 
-    console.log(
-      "PASS: Project details remain deferred."
-    );
+    console.log("PASS: Project details remain deferred.");
   }
 }

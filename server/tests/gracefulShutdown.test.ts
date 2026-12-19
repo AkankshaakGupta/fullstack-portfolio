@@ -1,24 +1,13 @@
-
-import {
-  beforeEach,
-  afterEach,
-  describe,
-  it,
-  expect,
-  vi,
-} from "vitest";
+import { beforeEach, afterEach, describe, it, expect, vi } from "vitest";
 
 import { createServer } from "node:http";
 
-import {
-  createGracefulShutdown,
-} from "../src/lifecycle/gracefulShutdown.js";
+import { createGracefulShutdown } from "../src/lifecycle/gracefulShutdown.js";
 
 function createFixture() {
   const server = createServer();
 
-  let onClosed:
-    ((error?: Error) => void) | undefined;
+  let onClosed: ((error?: Error) => void) | undefined;
 
   const closeServer = vi
     .spyOn(server, "close")
@@ -35,9 +24,7 @@ function createFixture() {
     .spyOn(server, "closeAllConnections")
     .mockImplementation(() => {});
 
-  const closeDatabase = vi.fn(
-    async (): Promise<void> => {}
-  );
+  const closeDatabase = vi.fn(async (): Promise<void> => {});
 
   const markShuttingDown = vi.fn();
 
@@ -56,9 +43,7 @@ function createFixture() {
 
   function finishHttpShutdown(error?: Error) {
     if (!onClosed) {
-      throw new Error(
-        "HTTP shutdown has not started."
-      );
+      throw new Error("HTTP shutdown has not started.");
     }
 
     onClosed(error);
@@ -88,59 +73,39 @@ describe("Graceful application shutdown", () => {
     vi.restoreAllMocks();
   });
 
-  it("marks the application unavailable before closing HTTP",
-    () => {
-      const fixture = createFixture();
+  it("marks the application unavailable before closing HTTP", () => {
+    const fixture = createFixture();
 
-      fixture.shutdown("SIGTERM");
+    fixture.shutdown("SIGTERM");
 
-      expect(
-        fixture.markShuttingDown
-      ).toHaveBeenCalledTimes(1);
+    expect(fixture.markShuttingDown).toHaveBeenCalledTimes(1);
 
-      expect(
-        fixture.closeServer
-      ).toHaveBeenCalledTimes(1);
+    expect(fixture.closeServer).toHaveBeenCalledTimes(1);
 
-      expect(
-        fixture.markShuttingDown.mock
-          .invocationCallOrder[0]
-      ).toBeLessThan(
-        fixture.closeServer.mock
-          .invocationCallOrder[0]
-      );
+    expect(fixture.markShuttingDown.mock.invocationCallOrder[0]).toBeLessThan(
+      fixture.closeServer.mock.invocationCallOrder[0],
+    );
 
-      expect(
-        fixture.closeDatabase
-      ).not.toHaveBeenCalled();
-    }
-  );
+    expect(fixture.closeDatabase).not.toHaveBeenCalled();
+  });
 
-  it("closes MongoDB after HTTP draining completes",
-    async () => {
-      const fixture = createFixture();
+  it("closes MongoDB after HTTP draining completes", async () => {
+    const fixture = createFixture();
 
-      fixture.shutdown("SIGTERM");
+    fixture.shutdown("SIGTERM");
 
-      expect(
-        fixture.closeDatabase
-      ).not.toHaveBeenCalled();
+    expect(fixture.closeDatabase).not.toHaveBeenCalled();
 
-      fixture.finishHttpShutdown();
+    fixture.finishHttpShutdown();
 
-      await vi.advanceTimersByTimeAsync(0);
+    await vi.advanceTimersByTimeAsync(0);
 
-      expect(
-        fixture.closeDatabase
-      ).toHaveBeenCalledTimes(1);
+    expect(fixture.closeDatabase).toHaveBeenCalledTimes(1);
 
-      await vi.advanceTimersByTimeAsync(15_000);
+    await vi.advanceTimersByTimeAsync(15_000);
 
-      expect(
-        fixture.terminate
-      ).not.toHaveBeenCalled();
-    }
-  );
+    expect(fixture.terminate).not.toHaveBeenCalled();
+  });
 
   it("ignores repeated shutdown calls", () => {
     const fixture = createFixture();
@@ -148,82 +113,56 @@ describe("Graceful application shutdown", () => {
     fixture.shutdown("SIGINT");
     fixture.shutdown("SIGTERM");
 
-    expect(
-      fixture.markShuttingDown
-    ).toHaveBeenCalledTimes(1);
+    expect(fixture.markShuttingDown).toHaveBeenCalledTimes(1);
 
-    expect(
-      fixture.closeServer
-    ).toHaveBeenCalledTimes(1);
+    expect(fixture.closeServer).toHaveBeenCalledTimes(1);
   });
 
-  it("forces termination when the deadline expires",
-    async () => {
-      const fixture = createFixture();
+  it("forces termination when the deadline expires", async () => {
+    const fixture = createFixture();
 
-      fixture.shutdown("SIGTERM");
+    fixture.shutdown("SIGTERM");
 
-      await vi.advanceTimersByTimeAsync(14_999);
+    await vi.advanceTimersByTimeAsync(14_999);
 
-      expect(
-        fixture.terminate
-      ).not.toHaveBeenCalled();
+    expect(fixture.terminate).not.toHaveBeenCalled();
 
-      await vi.advanceTimersByTimeAsync(1);
+    await vi.advanceTimersByTimeAsync(1);
 
-      expect(
-        fixture.closeAllConnections
-      ).toHaveBeenCalledTimes(1);
+    expect(fixture.closeAllConnections).toHaveBeenCalledTimes(1);
 
-      expect(
-        fixture.terminate
-      ).toHaveBeenCalledWith(1);
-    }
-  );
+    expect(fixture.terminate).toHaveBeenCalledWith(1);
+  });
 
-  it("records unsuccessful database cleanup",
-    async () => {
-      const fixture = createFixture();
+  it("records unsuccessful database cleanup", async () => {
+    const fixture = createFixture();
 
-      fixture.closeDatabase.mockRejectedValue(
-        new Error("Fictional cleanup failure")
-      );
+    fixture.closeDatabase.mockRejectedValue(
+      new Error("Fictional cleanup failure"),
+    );
 
-      fixture.shutdown("SIGTERM");
+    fixture.shutdown("SIGTERM");
 
-      fixture.finishHttpShutdown();
+    fixture.finishHttpShutdown();
 
-      await vi.advanceTimersByTimeAsync(0);
+    await vi.advanceTimersByTimeAsync(0);
 
-      expect(
-        fixture.setExitCode
-      ).toHaveBeenCalledWith(1);
+    expect(fixture.setExitCode).toHaveBeenCalledWith(1);
 
-      expect(
-        fixture.terminate
-      ).not.toHaveBeenCalled();
-    }
-  );
+    expect(fixture.terminate).not.toHaveBeenCalled();
+  });
 
-  it("records HTTP shutdown failure",
-    async () => {
-      const fixture = createFixture();
+  it("records HTTP shutdown failure", async () => {
+    const fixture = createFixture();
 
-      fixture.shutdown("SIGTERM");
+    fixture.shutdown("SIGTERM");
 
-      fixture.finishHttpShutdown(
-        new Error("Fictional HTTP close failure")
-      );
+    fixture.finishHttpShutdown(new Error("Fictional HTTP close failure"));
 
-      await vi.advanceTimersByTimeAsync(0);
+    await vi.advanceTimersByTimeAsync(0);
 
-      expect(
-        fixture.closeDatabase
-      ).toHaveBeenCalledTimes(1);
+    expect(fixture.closeDatabase).toHaveBeenCalledTimes(1);
 
-      expect(
-        fixture.setExitCode
-      ).toHaveBeenCalledWith(1);
-    }
-  );
+    expect(fixture.setExitCode).toHaveBeenCalledWith(1);
+  });
 });

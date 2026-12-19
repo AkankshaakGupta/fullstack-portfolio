@@ -1,23 +1,12 @@
+import { loadRuntimeEnvironment } from "../config/runtimeEnv.js";
 
-import {
-  loadRuntimeEnvironment,
-} from "../config/runtimeEnv.js";
+import { connectDatabase } from "./mongoClient.js";
 
-import {
-  connectDatabase,
-} from "./mongoClient.js";
+import { getProjectCollection } from "./collections.js";
 
-import {
-  getProjectCollection,
-} from "./collections.js";
+import { seedProjects } from "./seedProjects.js";
 
-import {
-  seedProjects,
-} from "./seedProjects.js";
-
-import {
-  projects,
-} from "../data/projects.js";
+import { projects } from "../data/projects.js";
 import { loadDatabaseConfig } from "../config/databaseConfig.js";
 
 async function runSeed(): Promise<void> {
@@ -31,20 +20,16 @@ async function runSeed(): Promise<void> {
     config.databaseName !== "portfolio_db"
   ) {
     throw new Error(
-      "Seed script is restricted to the local portfolio database."
+      "Seed script is restricted to the local portfolio database.",
     );
   }
 
   const connection = await connectDatabase(config);
 
   try {
-    const collection =
-      getProjectCollection(connection.db);
+    const collection = getProjectCollection(connection.db);
 
-    const result = await seedProjects(
-      collection,
-      projects
-    );
+    const result = await seedProjects(collection, projects);
 
     console.log("Project seeding completed.");
     console.table(result);
@@ -58,9 +43,7 @@ async function runSeed(): Promise<void> {
 void runSeed().catch((error: unknown) => {
   console.error(
     "Project seeding failed:",
-    error instanceof Error
-      ? error.name
-      : "UnknownError"
+    error instanceof Error ? error.name : "UnknownError",
   );
 
   process.exitCode = 1;

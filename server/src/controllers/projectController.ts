@@ -5,9 +5,7 @@ import type {
   ProjectQueryValidationFailure,
 } from "@portfolio/contracts";
 
-import {
-  validateProjectQuery,
-} from "../validators/projectQueryValidator.js";
+import { validateProjectQuery } from "../validators/projectQueryValidator.js";
 
 import { AppError } from "../errors/AppError.js";
 
@@ -18,8 +16,7 @@ export type ProjectController = {
 
   getProjectsPage: RequestHandler;
 
-  getProjectDetails:
-    RequestHandler<{ id: string }>;
+  getProjectDetails: RequestHandler<{ id: string }>;
 };
 export function createProjectController(
   projectService: ProjectService,
@@ -40,29 +37,26 @@ export function createProjectController(
     }
   };
 
-
-const getProjectsPage: RequestHandler =
-  async (req, res, next): Promise<void> => {
+  const getProjectsPage: RequestHandler = async (
+    req,
+    res,
+    next,
+  ): Promise<void> => {
     try {
       // Validate and normalize HTTP query parameters
 
-      const validation =
-        validateProjectQuery(req.query);
+      const validation = validateProjectQuery(req.query);
 
       // Return structured validation errors
 
       if (!validation.valid) {
-        const response:
-          ProjectQueryValidationFailure = {
-            code: "VALIDATION_ERROR",
-            message: validation.message,
-            errors: validation.errors,
-          };
+        const response: ProjectQueryValidationFailure = {
+          code: "VALIDATION_ERROR",
+          message: validation.message,
+          errors: validation.errors,
+        };
 
-        res.setHeader(
-          "Cache-Control",
-          "no-store",
-        );
+        res.setHeader("Cache-Control", "no-store");
 
         res.status(400).json(response);
 
@@ -72,29 +66,19 @@ const getProjectsPage: RequestHandler =
       // Retrieve matching projects and metadata
 
       const response: ProjectPageResponse =
-        await projectService.listProjectsPage(
-          validation.values,
-        );
+        await projectService.listProjectsPage(validation.values);
 
       // Cache successful project responses
 
-      res.setHeader(
-        "Cache-Control",
-        PROJECT_CACHE_CONTROL,
-      );
+      res.setHeader("Cache-Control", PROJECT_CACHE_CONTROL);
 
       res.status(200).json(response);
     } catch {
       // Preserve centralized error handling
 
-      next(
-        new AppError(
-          "PROJECT_LIST_FAILED",
-        ),
-      );
+      next(new AppError("PROJECT_LIST_FAILED"));
     }
   };
-
 
   const getProjectDetails: RequestHandler<{
     id: string;

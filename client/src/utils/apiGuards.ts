@@ -46,8 +46,7 @@ export function isProject(value: unknown): value is Project {
         ))) &&
     (value.decisions === undefined || isStringArray(value.decisions)) &&
     (value.nextSteps === undefined || isStringArray(value.nextSteps)) &&
-    (value.repositoryUrl === undefined ||
-      isSafeHttpUrl(value.repositoryUrl)) &&
+    (value.repositoryUrl === undefined || isSafeHttpUrl(value.repositoryUrl)) &&
     (value.liveUrl === undefined || isSafeHttpUrl(value.liveUrl))
   );
 }
@@ -114,7 +113,6 @@ export function isContactSubmissionResponse(
   }
 }
 
-
 function isSafeIntegerInRange(
   value: unknown,
   minimum: number,
@@ -139,36 +137,14 @@ export function isProjectPageResponse(
     return false;
   }
 
-  const {
-    page,
-    pageSize,
-    total,
-    totalPages,
-    hasNextPage,
-    hasPreviousPage,
-  } = value.pagination;
+  const { page, pageSize, total, totalPages, hasNextPage, hasPreviousPage } =
+    value.pagination;
 
   if (
-    !isSafeIntegerInRange(
-      page,
-      1,
-      PROJECT_QUERY_LIMITS.maxPage,
-    ) ||
-    !isSafeIntegerInRange(
-      pageSize,
-      1,
-      PROJECT_QUERY_LIMITS.maxPageSize,
-    ) ||
-    !isSafeIntegerInRange(
-      total,
-      0,
-      Number.MAX_SAFE_INTEGER,
-    ) ||
-    !isSafeIntegerInRange(
-      totalPages,
-      0,
-      Number.MAX_SAFE_INTEGER,
-    )
+    !isSafeIntegerInRange(page, 1, PROJECT_QUERY_LIMITS.maxPage) ||
+    !isSafeIntegerInRange(pageSize, 1, PROJECT_QUERY_LIMITS.maxPageSize) ||
+    !isSafeIntegerInRange(total, 0, Number.MAX_SAFE_INTEGER) ||
+    !isSafeIntegerInRange(totalPages, 0, Number.MAX_SAFE_INTEGER)
   ) {
     return false;
   }
@@ -177,9 +153,8 @@ export function isProjectPageResponse(
     typeof hasNextPage === "boolean" &&
     typeof hasPreviousPage === "boolean" &&
     totalPages === Math.ceil(total / pageSize) &&
-    hasNextPage === (page < totalPages) &&
+    hasNextPage === page < totalPages &&
     hasPreviousPage === (totalPages > 0 && page > 1) &&
     value.items.length <= pageSize
   );
 }
-

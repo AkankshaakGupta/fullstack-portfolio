@@ -15,12 +15,12 @@ Related guides: [Architecture](architecture.md),
 
 ## 1. The STAR framework
 
-| Part | What to describe |
-|---|---|
-| Situation | The real problem, requirement or observed behavior |
-| Task | Your engineering goal and constraints |
-| Action | Your diagnosis, implementation choices, alternatives and verification |
-| Result | The verified outcome or honestly qualified evidence |
+| Part      | What to describe                                                      |
+| --------- | --------------------------------------------------------------------- |
+| Situation | The real problem, requirement or observed behavior                    |
+| Task      | Your engineering goal and constraints                                 |
+| Action    | Your diagnosis, implementation choices, alternatives and verification |
+| Result    | The verified outcome or honestly qualified evidence                   |
 
 Aim for 60–90 seconds for a primary answer. Spend most of the answer on the action:
 why you chose the solution, what trade-off you accepted, and how you tested it.
@@ -36,16 +36,16 @@ Evidence labels used below:
 
 ## 2. Story selection
 
-| Interview prompt | Suggested story |
-|---|---|
-| Difficult bug you diagnosed | Duplicate routing in the React bootstrap |
-| Performance and scalable data access | Server-side pagination and request lifecycle |
-| Reliability / concurrency | Idempotent contact submissions |
-| Architecture / refactoring | Shared contracts and MongoDB repository migration |
-| Error recovery / user experience | Lazy module failure and Suspense recovery |
-| Quality ownership | Coverage-driven regression tests |
-| Accessibility or investigation | Contrast, reflow and contaminated Lighthouse measurements |
-| Deployment problem and ownership | Missing TypeScript compiler dependency / frontend build recovery |
+| Interview prompt                     | Suggested story                                                  |
+| ------------------------------------ | ---------------------------------------------------------------- |
+| Difficult bug you diagnosed          | Duplicate routing in the React bootstrap                         |
+| Performance and scalable data access | Server-side pagination and request lifecycle                     |
+| Reliability / concurrency            | Idempotent contact submissions                                   |
+| Architecture / refactoring           | Shared contracts and MongoDB repository migration                |
+| Error recovery / user experience     | Lazy module failure and Suspense recovery                        |
+| Quality ownership                    | Coverage-driven regression tests                                 |
+| Accessibility or investigation       | Contrast, reflow and contaminated Lighthouse measurements        |
+| Deployment problem and ownership     | Missing TypeScript compiler dependency / frontend build recovery |
 
 ## 3. STAR 1 — Diagnose duplicate route rendering
 
@@ -298,12 +298,12 @@ speed improvement without comparable measurements."
   historical count must not be presented as the final test count. The security
   run overlaps the ordinary backend suite; do not add all counts together.
 
-| Metric | Day 16 frontend coverage | Backend reliability milestone coverage |
-|---|---:|---:|
-| Statements | 86.13% | 79.89% |
-| Branches | 86.28% | 89.24% |
-| Functions | 85.96% | 77.96% |
-| Lines | 86.54% | 80.13% |
+| Metric     | Day 16 frontend coverage | Backend reliability milestone coverage |
+| ---------- | -----------------------: | -------------------------------------: |
+| Statements |                   86.13% |                                 79.89% |
+| Branches   |                   86.28% |                                 89.24% |
+| Functions  |                   85.96% |                                 77.96% |
+| Lines      |                   86.54% |                                 80.13% |
 
 The backend milestone documents a passed release gate and records coverage
 above configured backend thresholds; the current final coverage placeholders
@@ -416,28 +416,28 @@ than relying on a developer machine's global compiler.
 
 ## 11. Decision register (and alternatives to explain)
 
-| Decision | Chosen approach | Alternative | Why / trade-off |
-|---|---|---|---|
-| State ownership | Local state, reducers, URL state, theme context | Redux/global store | Small feature scope; fewer dependencies, but choose a different store if cross-feature state grows |
-| API boundary | Shared types plus runtime guards | Independent models or unchecked assertions | Consistency and runtime protection; shared build dependency must be managed |
-| Project query | Offset paging and literal search | Cursor paging/search index | Straightforward navigation; large offsets and broad search may scale poorly |
-| Persistence | Native MongoDB driver behind repositories | ODM/Mongoose | Explicit operations and test injection; more manual data modeling |
-| Contact retry | Database unique key with normalized-value comparison | Disable button or in-memory deduplication only | Database arbitration handles concurrent keyed requests; key lifecycle needs policy if semantics change |
-| Rendering optimization | Targeted memo, stable references, deferred route | Memoize everything | Measure before optimizing; caching references does not remove all renders |
-| Error recovery | Separate API, rendering and module failure paths | One generic catch/retry | More accurate feedback; more scenarios to test |
-| Hosting | Separate Render site/API plus Atlas | Single paid all-in-one service | Affordable separation; cold starts, proxy and free-tier constraints remain |
+| Decision               | Chosen approach                                      | Alternative                                    | Why / trade-off                                                                                        |
+| ---------------------- | ---------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| State ownership        | Local state, reducers, URL state, theme context      | Redux/global store                             | Small feature scope; fewer dependencies, but choose a different store if cross-feature state grows     |
+| API boundary           | Shared types plus runtime guards                     | Independent models or unchecked assertions     | Consistency and runtime protection; shared build dependency must be managed                            |
+| Project query          | Offset paging and literal search                     | Cursor paging/search index                     | Straightforward navigation; large offsets and broad search may scale poorly                            |
+| Persistence            | Native MongoDB driver behind repositories            | ODM/Mongoose                                   | Explicit operations and test injection; more manual data modeling                                      |
+| Contact retry          | Database unique key with normalized-value comparison | Disable button or in-memory deduplication only | Database arbitration handles concurrent keyed requests; key lifecycle needs policy if semantics change |
+| Rendering optimization | Targeted memo, stable references, deferred route     | Memoize everything                             | Measure before optimizing; caching references does not remove all renders                              |
+| Error recovery         | Separate API, rendering and module failure paths     | One generic catch/retry                        | More accurate feedback; more scenarios to test                                                         |
+| Hosting                | Separate Render site/API plus Atlas                  | Single paid all-in-one service                 | Affordable separation; cold starts, proxy and free-tier constraints remain                             |
 
 ## 12. Evidence register and claim boundaries
 
-| Claim | Evidence | Wording to use |
-|---|---|---|
-| Portfolio deployed | [Day 19 documentation](deployment.md) | Deployed React/Express/MongoDB portfolio; manual verification reported |
-| 33 production checks | [Project summary](project-summary.md) | 9 API, 12 security/HTTPS/SEO and 12 end-to-end checks reported passed |
-| Historical automated tests and coverage | [Progress log](PROJECT_PROGRESS.md) | State the milestone and scope; avoid reporting as current or combining overlapping suites |
-| Bundle size within budget | [Day 14 performance record](performance.md) | Historical raw/gzip local estimates relative to configured limits |
-| Duplicate routing removed | f9813c6 diff | Single routing tree; no measured speedup claimed |
-| Concurrent retry safety | 782b600 test and unique partial index | Implementation/test asserts one persisted keyed submission, not total exactly-once processing |
-| Final coverage/Lighthouse | Current summary and performance report show placeholders | Not recorded; obtain actual measurement before making a claim |
+| Claim                                   | Evidence                                                 | Wording to use                                                                                |
+| --------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Portfolio deployed                      | [Day 19 documentation](deployment.md)                    | Deployed React/Express/MongoDB portfolio; manual verification reported                        |
+| 33 production checks                    | [Project summary](project-summary.md)                    | 9 API, 12 security/HTTPS/SEO and 12 end-to-end checks reported passed                         |
+| Historical automated tests and coverage | [Progress log](PROJECT_PROGRESS.md)                      | State the milestone and scope; avoid reporting as current or combining overlapping suites     |
+| Bundle size within budget               | [Day 14 performance record](performance.md)              | Historical raw/gzip local estimates relative to configured limits                             |
+| Duplicate routing removed               | f9813c6 diff                                             | Single routing tree; no measured speedup claimed                                              |
+| Concurrent retry safety                 | 782b600 test and unique partial index                    | Implementation/test asserts one persisted keyed submission, not total exactly-once processing |
+| Final coverage/Lighthouse               | Current summary and performance report show placeholders | Not recorded; obtain actual measurement before making a claim                                 |
 
 Do not claim the portfolio serves enterprise payments traffic, uses full CRUD,
 authentication, microservices, an automated complete browser E2E suite, a

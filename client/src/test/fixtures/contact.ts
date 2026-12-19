@@ -1,4 +1,3 @@
-
 import type {
   ContactValues,
   ContactSubmissionSuccess,
@@ -8,7 +7,7 @@ import type {
 } from "@portfolio/contracts";
 
 export function createContactValues(
-  overrides: Partial<ContactValues> = {}
+  overrides: Partial<ContactValues> = {},
 ): ContactValues {
   return {
     name: "Alex Example",
@@ -19,18 +18,15 @@ export function createContactValues(
   };
 }
 
-export function createContactSuccess():
-  ContactSubmissionSuccess {
+export function createContactSuccess(): ContactSubmissionSuccess {
   return {
     success: true,
     message: "Message submitted successfully.",
-    submissionId:
-      "550e8400-e29b-41d4-a716-446655440000",
+    submissionId: "550e8400-e29b-41d4-a716-446655440000",
   };
 }
 
-export function createContactValidationFailure():
-  ContactValidationFailure {
+export function createContactValidationFailure(): ContactValidationFailure {
   return {
     success: false,
     code: "VALIDATION_ERROR",
@@ -42,8 +38,7 @@ export function createContactValidationFailure():
   };
 }
 
-export function createContactServerFailure():
-  ContactServerFailure {
+export function createContactServerFailure(): ContactServerFailure {
   return {
     success: false,
     code: "SERVER_ERROR",
@@ -51,12 +46,10 @@ export function createContactServerFailure():
   };
 }
 
-export function createContactRateLimitFailure():
-  ContactRateLimitFailure {
+export function createContactRateLimitFailure(): ContactRateLimitFailure {
   return {
     success: false,
     code: "RATE_LIMITED",
-    message:
-      "Too many contact requests. Please try again later.",
+    message: "Too many contact requests. Please try again later.",
   };
 }

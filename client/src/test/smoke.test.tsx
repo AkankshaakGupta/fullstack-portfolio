@@ -1,21 +1,10 @@
+import { describe, it, expect, vi } from "vitest";
 
-import {
-  describe,
-  it,
-  expect,
-  vi,
-} from "vitest";
-
-import {
-  render,
-  screen,
-} from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 
 import userEvent from "@testing-library/user-event";
 
-import {
-  Button,
-} from "../components/ui/Button/Button";
+import { Button } from "../components/ui/Button/Button";
 
 describe("Frontend testing environment", () => {
   it("executes a basic assertion", () => {
@@ -36,18 +25,14 @@ describe("Frontend testing environment", () => {
   it("renders the reusable Button component", () => {
     // Arrange and Act
 
-    render(
-      <Button>
-        Test Button
-      </Button>
-    );
+    render(<Button>Test Button</Button>);
 
     // Assert
 
     expect(
       screen.getByRole("button", {
         name: "Test Button",
-      })
+      }),
     ).toBeInTheDocument();
   });
 
@@ -58,23 +43,18 @@ describe("Frontend testing environment", () => {
 
     const handleClick = vi.fn();
 
-    render(
-      <Button onClick={handleClick}>
-        Click Me
-      </Button>
-    );
+    render(<Button onClick={handleClick}>Click Me</Button>);
 
     // Act
 
     await user.click(
       screen.getByRole("button", {
         name: "Click Me",
-      })
+      }),
     );
 
     // Assert
 
-    expect(handleClick)
-      .toHaveBeenCalledTimes(1);
+    expect(handleClick).toHaveBeenCalledTimes(1);
   });
 });

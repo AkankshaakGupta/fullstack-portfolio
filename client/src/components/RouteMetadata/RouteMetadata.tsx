@@ -48,7 +48,11 @@ export function RouteMetadata({
       "og:image",
       new URL("/og-image.png", window.location.origin).href,
     );
-    setMetaContent("property", "og:image:alt", "Akanksha Gupta, Frontend Engineer");
+    setMetaContent(
+      "property",
+      "og:image:alt",
+      "Akanksha Gupta, Frontend Engineer",
+    );
     setMetaContent("property", "og:image:type", "image/png");
     setMetaContent("property", "og:image:width", "1200");
     setMetaContent("property", "og:image:height", "630");
@@ -60,7 +64,11 @@ export function RouteMetadata({
       "twitter:image",
       new URL("/og-image.png", window.location.origin).href,
     );
-    setMetaContent("name", "twitter:image:alt", "Akanksha Gupta, Frontend Engineer");
+    setMetaContent(
+      "name",
+      "twitter:image:alt",
+      "Akanksha Gupta, Frontend Engineer",
+    );
 
     let canonical = document.head.querySelector<HTMLLinkElement>(
       'link[rel="canonical"]',

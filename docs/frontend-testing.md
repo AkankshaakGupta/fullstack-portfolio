@@ -1,4 +1,3 @@
-
 # Frontend Testing Strategy
 
 ## Objective
@@ -74,8 +73,6 @@ These are learning goals, not mandatory thresholds.
 DOM-based tests do not replace real-browser testing,
 manual accessibility verification or end-to-end tests.
 
-
-
 ## Reusable Test Infrastructure
 
 The frontend uses reusable test utilities to reduce
@@ -121,7 +118,6 @@ implementation or actual request cancellation.
 
 Dedicated API, database and browser integration
 tests are required for those behaviors.
-
 
 ## Custom Hook Testing
 
@@ -246,7 +242,6 @@ Statements: 79.95
 Branches: 79.71
 Functions: 73.9
 Lines: 80.81
-
 
 ## Accessibility Regression Testing
 

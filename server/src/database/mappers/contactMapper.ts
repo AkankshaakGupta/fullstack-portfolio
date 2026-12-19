@@ -1,18 +1,13 @@
 import { ContactSubmission } from "../../models/contact.js";
 import { ContactDocument } from "../models/contactDocument.js";
 
-
 export function toContactDocument(
-  submission: ContactSubmission
+  submission: ContactSubmission,
 ): ContactDocument {
-  const createdAt = new Date(
-    submission.createdAt
-  );
+  const createdAt = new Date(submission.createdAt);
 
   if (!Number.isFinite(createdAt.getTime())) {
-    throw new Error(
-      "Invalid contact submission timestamp."
-    );
+    throw new Error("Invalid contact submission timestamp.");
   }
 
   return {

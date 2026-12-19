@@ -1,4 +1,3 @@
-
 import type { Collection, Filter, WithId } from "mongodb";
 import { toContactDocument } from "../database/mappers/contactMapper.js";
 import type { ContactDocument } from "../database/models/contactDocument.js";
@@ -18,7 +17,7 @@ type ContactCollectionWriter = {
 };
 
 export function createMongoContactRepository(
-  collection: ContactCollectionWriter
+  collection: ContactCollectionWriter,
 ): ContactRepository {
   return {
     async save(
@@ -35,17 +34,12 @@ export function createMongoContactRepository(
         const result = await collection.insertOne(document);
 
         if (!result.acknowledged) {
-          throw new Error(
-            "Contact submission write was not acknowledged.",
-          );
+          throw new Error("Contact submission write was not acknowledged.");
         }
 
         return { submissionId: submission.id, replayed: false };
       } catch (error) {
-        if (
-          idempotencyKey === undefined ||
-          !isDuplicateKeyError(error)
-        ) {
+        if (idempotencyKey === undefined || !isDuplicateKeyError(error)) {
           throw error;
         }
 

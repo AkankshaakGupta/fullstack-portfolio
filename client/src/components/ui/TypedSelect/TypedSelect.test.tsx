@@ -1,17 +1,8 @@
-import {
-  describe,
-  it,
-  expect,
-  vi,
-} from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 import { useState } from "react";
 
-import {
-  fireEvent,
-  render,
-  screen,
-} from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 
 import userEvent from "@testing-library/user-event";
 
@@ -39,9 +30,7 @@ describe("TypedSelect", () => {
     expect(select).toHaveAttribute("id", "technology");
     expect(select).toHaveValue("React");
     expect(select).toHaveClass("custom-select");
-    expect(
-      screen.getByRole("option", { name: "Angular" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Angular" })).toBeInTheDocument();
   });
 
   it("reports the typed option value when selection changes", async () => {
@@ -66,10 +55,7 @@ describe("TypedSelect", () => {
 
     render(<ControlledSelect />);
 
-    await user.selectOptions(
-      screen.getByRole("combobox"),
-      "Angular",
-    );
+    await user.selectOptions(screen.getByRole("combobox"), "Angular");
 
     expect(screen.getByRole("combobox")).toHaveValue("Angular");
     expect(onValueChange).toHaveBeenCalledWith("Angular");

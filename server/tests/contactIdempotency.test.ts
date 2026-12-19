@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  isValidContactIdempotencyKey,
-} from "../src/utils/contactIdempotency.js";
+import { isValidContactIdempotencyKey } from "../src/utils/contactIdempotency.js";
 
 describe("contact idempotency key validation", () => {
   it("accepts the 128-character limit and rejects invalid boundaries", () => {

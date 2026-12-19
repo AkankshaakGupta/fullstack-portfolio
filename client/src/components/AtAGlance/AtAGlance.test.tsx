@@ -13,9 +13,13 @@ describe("AtAGlance", () => {
       />,
     );
 
-    expect(screen.getByRole("region", { name: "At a glance" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: "At a glance" }),
+    ).toBeInTheDocument();
     const terms = screen.getAllByRole("term").map((term) => term.textContent);
-    const values = screen.getAllByRole("definition").map((value) => value.textContent);
+    const values = screen
+      .getAllByRole("definition")
+      .map((value) => value.textContent);
     expect(terms).toEqual(["years", "tests"]);
     expect(values).toEqual(["3.5+", "760+"]);
   });

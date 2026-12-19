@@ -1,12 +1,6 @@
-
-import {
-  describe,
-  it,
-  expect,
-} from "vitest";
+import { describe, it, expect } from "vitest";
 import { ContactSubmission } from "../src/models/contact.js";
 import { toContactDocument } from "../src/database/mappers/contactMapper.js";
-
 
 const submission: ContactSubmission = {
   id: "550e8400-e29b-41d4-a716-446655440000",
@@ -34,8 +28,7 @@ describe("toContactDocument", () => {
 
     expect(document.createdAt).toBeInstanceOf(Date);
 
-    expect(document.createdAt.toISOString())
-      .toBe(submission.createdAt);
+    expect(document.createdAt.toISOString()).toBe(submission.createdAt);
   });
 
   it("rejects an invalid timestamp", () => {
@@ -43,7 +36,7 @@ describe("toContactDocument", () => {
       toContactDocument({
         ...submission,
         createdAt: "invalid-date",
-      })
+      }),
     ).toThrow("Invalid contact submission timestamp.");
   });
 
