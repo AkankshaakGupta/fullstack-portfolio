@@ -7,6 +7,13 @@ export type ProjectMetric = {
   label: string;
 };
 
+// A same-origin image explaining how a project works.
+export type ProjectDiagram = {
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
 // Short at-a-glance facts for a project page.
 export type ProjectFacts = {
   company: string;
@@ -27,8 +34,7 @@ export type Project = {
   metrics?: ProjectMetric[];
   decisions?: string[];
   nextSteps?: string[];
-  flow?: string[];
-  flowNote?: string;
+  diagram?: ProjectDiagram;
   impact?: string[];
   testing?: string[];
   facts?: ProjectFacts;

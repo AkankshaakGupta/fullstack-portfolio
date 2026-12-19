@@ -54,15 +54,14 @@ export const projectValidator: Document = {
         },
       },
 
-      flow: {
-        bsonType: "array",
-        items: {
-          bsonType: "string",
+      diagram: {
+        bsonType: "object",
+        required: ["src", "alt"],
+        properties: {
+          src: { bsonType: "string" },
+          alt: { bsonType: "string" },
+          caption: { bsonType: "string" },
         },
-      },
-
-      flowNote: {
-        bsonType: "string",
       },
 
       impact: {

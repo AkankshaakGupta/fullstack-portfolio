@@ -244,21 +244,32 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
             </div>
           )}
 
-          {state.project.flow && state.project.flow.length > 0 && (
+          {state.project.diagram && (
             <section className="project-page-section">
               <h2>How it works</h2>
 
-              <ol className="project-page-flow">
-                {state.project.flow.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
-
-              {state.project.flowNote && (
-                <p className="project-page-flow-note">
-                  {state.project.flowNote}
-                </p>
-              )}
+              <figure className="project-page-diagram">
+                <a
+                  href={state.project.diagram.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src={state.project.diagram.src}
+                    alt={state.project.diagram.alt}
+                    width={1200}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="visually-hidden">
+                    (opens full size in a new tab)
+                  </span>
+                </a>
+                {state.project.diagram.caption && (
+                  <figcaption>{state.project.diagram.caption}</figcaption>
+                )}
+              </figure>
             </section>
           )}
 

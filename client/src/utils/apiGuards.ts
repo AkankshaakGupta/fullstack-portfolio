@@ -20,6 +20,19 @@ export function isStringArray(value: unknown): value is string[] {
   );
 }
 
+// Diagrams must be same-origin paths, never external or protocol-relative URLs.
+function isProjectDiagram(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    typeof value.src === "string" &&
+    value.src.startsWith("/") &&
+    !value.src.startsWith("//") &&
+    typeof value.alt === "string" &&
+    value.alt.length > 0 &&
+    (value.caption === undefined || typeof value.caption === "string")
+  );
+}
+
 function isProjectFacts(value: unknown): boolean {
   return (
     isRecord(value) &&
@@ -55,8 +68,7 @@ export function isProject(value: unknown): value is Project {
         ))) &&
     (value.decisions === undefined || isStringArray(value.decisions)) &&
     (value.nextSteps === undefined || isStringArray(value.nextSteps)) &&
-    (value.flow === undefined || isStringArray(value.flow)) &&
-    (value.flowNote === undefined || typeof value.flowNote === "string") &&
+    (value.diagram === undefined || isProjectDiagram(value.diagram)) &&
     (value.impact === undefined || isStringArray(value.impact)) &&
     (value.testing === undefined || isStringArray(value.testing)) &&
     (value.facts === undefined || isProjectFacts(value.facts)) &&

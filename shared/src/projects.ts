@@ -35,14 +35,12 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Reactive Forms",
       "REST APIs",
     ],
-    flow: [
-      "Authorized: $1,000",
-      "Capture 1: $400, $600 remaining",
-      "Capture 2: $350, $250 remaining",
-      "Final capture: $250, $0 remaining",
-    ],
-    flowNote:
-      "Illustrative example with fictional amounts. Each capture unlocks only after the previous one succeeds, and every amount is checked against the remaining authorized balance.",
+    diagram: {
+      src: "/images/capture-lifecycle.svg",
+      alt: "State-transition diagram of a capture. Authorized, with the feature on for the merchant, leads to Capture row ready, where the amount must be above zero and no more than the remaining balance, and the role permission is checked. Submit moves to Submitting, where the row is locked so it can't be sent twice. On success the capture is Captured: state is refreshed from the backend and the remaining balance recalculated. From there the next row unlocks, up to 99 captures, or a final capture leads to Capture complete. On failure the request is marked failed, an error is shown and later rows stay locked; retry returns to Capture row ready. Example with fictional amounts: $1,000 authorized, capture $400 leaves $600, capture $350 leaves $250, final capture $250 leaves $0.",
+      caption:
+        "Illustrative example with fictional amounts. Select the diagram to open it full size.",
+    },
     highlights: [
       "Owned frontend delivery from requirement analysis through production release.",
       "Built the capture workflow with Angular Reactive Forms (FormArray), supporting 2–99 sequential captures per authorization.",
@@ -52,7 +50,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Shared transaction state across components through RxJS services, kept in sync with backend transaction event logs.",
       "Made the feature switchable per merchant through environment-based feature flags, and gated payment actions with role-based permission checks and route guards.",
       "Kept the existing full-capture workflow working alongside the new one.",
-      "Reached 90%+ unit test coverage for the module, above the team’s 85% minimum.",
+      "Reached 90%+ unit test coverage for the module.",
     ],
     impact: [
       "Delivered the capability the customer asked for.",
@@ -80,7 +78,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Regression: the existing full-capture workflow.",
     ],
     nextSteps: [
-      "Add end-to-end regression tests across the full capture lifecycle, and verify server-side sequencing and idempotency with the backend team.",
+      "Use merchant feedback and production insights to optimize the user experience, particularly for transactions involving a large number of sequential captures.",
     ],
   },
   {

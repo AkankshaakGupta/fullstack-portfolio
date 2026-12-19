@@ -89,11 +89,9 @@ describe("ProjectDetailsContent — case study", () => {
     expect(value("Stack")).toBe("React, TypeScript, Vite");
   });
 
-  it("shows impact, testing and a flow note when provided", () => {
+  it("shows impact and testing when provided", () => {
     renderProjectPage(
       createReactProject({
-        flow: ["Authorize", "Capture"],
-        flowNote: "Illustrative amounts.",
         impact: ["Shipped to every merchant."],
         testing: ["Validation: negative amounts."],
       }),
@@ -112,25 +110,29 @@ describe("ProjectDetailsContent — case study", () => {
     expect(listIn("How I tested it")).toEqual([
       "Validation: negative amounts.",
     ]);
-    expect(screen.getByText("Illustrative amounts.")).toBeVisible();
   });
 
-  it("shows the flow as an ordered list of steps", () => {
+  it("shows the diagram as a captioned image that opens full size", () => {
     renderProjectPage(
-      createReactProject({ flow: ["Authorize", "Capture", "Settle"] }),
+      createReactProject({
+        diagram: {
+          src: "/images/flow.svg",
+          alt: "Authorize, then capture.",
+          caption: "Illustrative amounts.",
+        },
+      }),
     );
 
     const section = screen
       .getByRole("heading", { level: 2, name: "How it works" })
       .closest("section") as HTMLElement;
-    const steps = within(section).getAllByRole("listitem");
+    const image = within(section).getByRole("img", {
+      name: "Authorize, then capture.",
+    });
 
-    expect(within(section).getByRole("list").tagName).toBe("OL");
-    expect(steps.map((step) => step.textContent)).toEqual([
-      "Authorize",
-      "Capture",
-      "Settle",
-    ]);
+    expect(image).toHaveAttribute("src", "/images/flow.svg");
+    expect(image.closest("a")).toHaveAttribute("href", "/images/flow.svg");
+    expect(within(section).getByText("Illustrative amounts.")).toBeVisible();
   });
 
   it("omits key decisions and next steps when absent", () => {

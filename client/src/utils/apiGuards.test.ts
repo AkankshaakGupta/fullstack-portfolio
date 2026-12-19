@@ -50,20 +50,28 @@ describe("API runtime guards", () => {
     ).toBe(false);
   });
 
-  it("accepts a string flow and rejects a malformed one", () => {
-    expect(isProject({ ...project, flow: ["Authorize", "Capture"] })).toBe(
-      true,
+  it("accepts same-origin diagrams and rejects unsafe or incomplete ones", () => {
+    const diagram = { src: "/images/flow.svg", alt: "Flow", caption: "Note" };
+
+    expect(isProject({ ...project, diagram })).toBe(true);
+    expect(
+      isProject({
+        ...project,
+        diagram: { ...diagram, src: "https://x.io/a.svg" },
+      }),
+    ).toBe(false);
+    expect(
+      isProject({ ...project, diagram: { ...diagram, src: "//x.io/a.svg" } }),
+    ).toBe(false);
+    expect(isProject({ ...project, diagram: { ...diagram, alt: "" } })).toBe(
+      false,
     );
-    expect(isProject({ ...project, flow: ["Authorize", 2] })).toBe(false);
   });
 
-  it("validates impact, testing and flow note types", () => {
-    expect(
-      isProject({ ...project, impact: ["a"], testing: ["b"], flowNote: "c" }),
-    ).toBe(true);
+  it("validates impact and testing types", () => {
+    expect(isProject({ ...project, impact: ["a"], testing: ["b"] })).toBe(true);
     expect(isProject({ ...project, impact: [1] })).toBe(false);
     expect(isProject({ ...project, testing: "b" })).toBe(false);
-    expect(isProject({ ...project, flowNote: 3 })).toBe(false);
   });
 
   it("accepts complete facts and rejects incomplete ones", () => {
