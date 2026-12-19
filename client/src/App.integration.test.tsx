@@ -78,6 +78,31 @@ describe("Application — homepage", () => {
     ).toHaveAttribute("href", `${window.location.origin}/`);
   });
 
+  it("lists evidence-backed soft skills", () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })),
+    );
+
+    renderApplication();
+
+    const group = screen
+      .getByRole("heading", { level: 3, name: "Soft Skills" })
+      .closest("article") as HTMLElement;
+
+    expect(
+      within(group)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual(
+      expect.arrayContaining([
+        "Ownership & Accountability",
+        "Quality Orientation",
+        "User-Centric Thinking",
+        "Cross-Functional Collaboration",
+      ]),
+    );
+  });
+
   it("leads At a glance with the rating and on-time delivery figures", () => {
     fetchMock.mockResolvedValueOnce(
       jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })),
