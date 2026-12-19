@@ -1,4 +1,3 @@
-
 .contact-section {
   max-width: var(--container-width);
   margin: var(--section-padding) auto;
@@ -33,7 +32,6 @@
   margin-bottom: 32px;
 }
 
-
 .contact-button {
   display: inline-flex;
   align-items: center;
@@ -49,8 +47,7 @@
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
 
-  transition:
-    background-color var(--transition-fast);
+  transition: background-color var(--transition-fast);
 }
 
 .contact-button:hover {
@@ -75,8 +72,7 @@
 }
 
 .contact-button:focus-visible {
-  outline:
-    var(--focus-width) solid var(--color-focus);
+  outline: var(--focus-width) solid var(--color-focus);
   outline-offset: var(--focus-offset);
 }
 

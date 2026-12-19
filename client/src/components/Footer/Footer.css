@@ -1,11 +1,7 @@
-
 .site-footer {
   background-color: var(--color-navy);
   color: var(--color-white);
-   padding:
-    var(--space-10)
-    var(--space-6)
-    var(--space-5);
+  padding: var(--space-10) var(--space-6) var(--space-5);
 }
 
 .footer-container {
@@ -42,15 +38,20 @@
 }
 
 .footer-top nav a:hover {
-  color: 	var(--color-accent);
+  color: var(--color-accent);
 }
 
 .footer-top nav a:focus-visible {
-  outline: 3px solid 	var(--color-accent);
+  outline: 3px solid var(--color-accent);
   outline-offset: 4px;
 }
 
 .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
   margin-top: 32px;
   padding-top: 20px;
   border-top: 1px solid var(--color-nav-border);
@@ -60,6 +61,21 @@
   color: var(--color-nav-muted);
   font-size: 14px;
   margin: 0;
+}
+.footer-top-link {
+  color: var(--color-nav-text);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.footer-top-link:hover {
+  color: var(--color-accent);
+}
+
+.footer-top-link:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: 4px;
 }
 
 @media (max-width: 600px) {

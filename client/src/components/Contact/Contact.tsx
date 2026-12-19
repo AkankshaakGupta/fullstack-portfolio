@@ -5,7 +5,6 @@ type ContactProps = {
   description: string;
   email: string;
   linkedinUrl: string;
-  githubUrl: string;
   resumeUrl?: string;
 };
 
@@ -14,7 +13,6 @@ export function Contact({
   description,
   email,
   linkedinUrl,
-  githubUrl,
   resumeUrl,
 }: ContactProps) {
   return (
@@ -43,16 +41,6 @@ export function Contact({
             className="contact-button contact-button-secondary"
           >
             Connect on LinkedIn
-            <span aria-hidden="true"> ↗</span>
-          </a>
-
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="contact-button contact-button-secondary"
-          >
-            View GitHub
             <span aria-hidden="true"> ↗</span>
           </a>
 

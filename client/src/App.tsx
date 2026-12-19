@@ -237,7 +237,7 @@ function App() {
             role="Frontend Engineer"
             headline="I ship reliable fintech UIs in React, Angular and TypeScript."
             summary="3.5+ years building payment workflows, transaction management and reusable UI, with tests, accessibility and performance built in."
-            lookingFor="Frontend engineering roles · Gurugram or Bengaluru (hybrid) · available immediately"
+            lookingFor="Frontend engineering roles · Gurugram, Delhi NCR or remote · open to relocation · available immediately"
             resumeUrl={RESUME_URL}
             githubUrl={GITHUB_URL}
             linkedinUrl={LINKEDIN_URL}
@@ -270,7 +270,6 @@ function App() {
             description="I usually reply within a day. Email me or connect on LinkedIn."
             email={CONTACT_EMAIL}
             linkedinUrl={LINKEDIN_URL}
-            githubUrl={GITHUB_URL}
             resumeUrl={RESUME_URL}
           />
         </main>

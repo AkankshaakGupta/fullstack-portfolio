@@ -22,14 +22,27 @@ export function Footer({ name, role }: FooterProps) {
             <a href="#proof">How I build</a>
             <a href="#experience">Experience</a>
             <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
+            <a href="#certifications">Certifications</a>
           </nav>
         </div>
 
         <div className="footer-bottom">
           <p>
-            © {currentYear} {name}. Built with React, TypeScript, Express and MongoDB.
+            © {currentYear} {name}. Built with React, TypeScript, Express and
+            MongoDB.
           </p>
+
+          <a
+            href="#home"
+            className="footer-top-link"
+            onClick={(event) => {
+              event.preventDefault();
+              window.scrollTo({ top: 0 });
+              document.getElementById("home")?.focus({ preventScroll: true });
+            }}
+          >
+            Back to top <span aria-hidden="true">↑</span>
+          </a>
         </div>
       </div>
     </footer>
