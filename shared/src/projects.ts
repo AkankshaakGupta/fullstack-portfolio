@@ -132,7 +132,6 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Shared TypeScript contracts between client and server, so API changes fail at compile time.",
       "Enforced a 100 KiB gzip JavaScript budget in CI and lazy-loaded the project pages.",
     ],
-    nextSteps: ["Add automated accessibility checks (axe) to the test suite."],
     highlights: [
       "Shared TypeScript API contracts between the React client and Express server.",
       "Searchable, paginated project API with ETag caching and request cancellation.",
