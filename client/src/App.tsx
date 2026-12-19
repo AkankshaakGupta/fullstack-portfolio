@@ -2,18 +2,26 @@ import { PORTFOLIO_PROJECTS } from "@portfolio/contracts";
 import { Header } from "./components/Header/Header";
 import { Hero } from "./components/Hero/Hero";
 import { AtAGlance } from "./components/AtAGlance/AtAGlance";
-import { Experience, type Job, type Strength } from "./components/Experience/Experience";
+import {
+  Experience,
+  type Job,
+  type Strength,
+} from "./components/Experience/Experience";
 import { BuildProof } from "./components/BuildProof/BuildProof";
 import { Footer } from "./components/Footer/Footer";
 import { FeaturedWork } from "./components/FeaturedWork/FeaturedWork";
 import { Skills, type SkillGroup } from "./components/Skills/Skills";
+import {
+  Certifications,
+  type Certification,
+} from "./components/Certifications/Certifications";
 import { Contact } from "./components/Contact/Contact";
 import { RouteMetadata } from "./components/RouteMetadata/RouteMetadata";
 import "./App.css";
 
 const GITHUB_URL = "https://github.com/AkankshaakGupta";
-const LINKEDIN_URL =
-  "https://www.linkedin.com/in/akanksha-gupta-659998244/";
+const CONTACT_EMAIL = "akankshaak.gupta@gmail.com";
+const LINKEDIN_URL = "https://www.linkedin.com/in/akanksha-gupta-659998244/";
 const REPOSITORY_URL =
   "https://github.com/AkankshaakGupta/akanksha-gupta-portfolio";
 
@@ -41,6 +49,49 @@ const jobs: Job[] = [
   },
 ];
 
+const certifications: Certification[] = [
+  {
+    id: "angular-complete-guide",
+    title: "Angular – The Complete Guide (2023 Edition)",
+    issuer: "Udemy",
+    issued: "July 2023",
+    url: "https://ude.my/UC-3498ad56-e927-4e99-a553-1a5ace9f827f",
+    linkLabel: "Verify certificate",
+  },
+  {
+    id: "ai-solutions-builder",
+    title: "Certified AI Solutions Builder",
+    issuer: "be10x",
+    issued: "December 2026",
+    url: "/certificates/ai-solutions-builder.pdf",
+    linkLabel: "View certificate",
+  },
+  {
+    id: "ai-content-creator",
+    title: "Certified AI Content Creator",
+    issuer: "be10x",
+    issued: "December 2026",
+    url: "/certificates/ai-content-creator.pdf",
+    linkLabel: "View certificate",
+  },
+  {
+    id: "voice-ai-ads-specialist",
+    title: "Certified Voice AI & Ads Specialist",
+    issuer: "be10x",
+    issued: "December 2026",
+    url: "/certificates/voice-ai-ads-specialist.pdf",
+    linkLabel: "View certificate",
+  },
+  {
+    id: "ai-tools-claude-workshop",
+    title: "AI Tools & Claude Workshop",
+    issuer: "be10x",
+    issued: "November 2026",
+    url: "/certificates/ai-tools-claude-workshop.pdf",
+    linkLabel: "View certificate",
+  },
+];
+
 const skillGroups: SkillGroup[] = [
   {
     id: "core-frontend",
@@ -56,6 +107,18 @@ const skillGroups: SkillGroup[] = [
     id: "engineering",
     title: "Engineering & Integration",
     skills: ["REST APIs", "Git", "Unit Testing", "Feature Flags"],
+  },
+  {
+    id: "soft-skills",
+    title: "Soft Skills",
+    skills: [
+      "Team Leadership",
+      "Sprint Planning",
+      "Code Reviews",
+      "Stakeholder Collaboration",
+      "Ownership",
+      "Problem Solving",
+    ],
   },
 ];
 
@@ -108,9 +171,7 @@ function App() {
         <a
           href="#main-content"
           className="skip-link"
-          onClick={() =>
-            document.getElementById("main-content")?.focus()
-          }
+          onClick={() => document.getElementById("main-content")?.focus()}
         >
           Skip to main content
         </a>
@@ -143,16 +204,22 @@ function App() {
 
           <Skills groups={skillGroups} />
 
+          <Certifications certifications={certifications} />
+
           <Contact
             heading="Hiring a frontend engineer?"
-            description="I usually reply within a day. Connect on LinkedIn, or send a message with the form below."
+            description="I usually reply within a day. Email me or connect on LinkedIn."
+            email={CONTACT_EMAIL}
             linkedinUrl={LINKEDIN_URL}
             githubUrl={GITHUB_URL}
             resumeUrl={RESUME_URL}
           />
         </main>
 
-        <Footer name="Akanksha Gupta" role="Frontend Engineer · Angular, React, TypeScript" />
+        <Footer
+          name="Akanksha Gupta"
+          role="Frontend Engineer · Angular, React, TypeScript"
+        />
       </div>
     </>
   );

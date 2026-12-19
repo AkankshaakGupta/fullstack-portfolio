@@ -16,7 +16,6 @@
   margin-bottom: 30px;
 }
 
-
 .work-grid {
   display: grid;
 
@@ -32,7 +31,6 @@
 .work-grid>* {
   min-width: 0;
 }
-
 
 .work-card {
   background: var(--color-surface);
@@ -74,51 +72,6 @@
   border-radius: 20px;
   font-size: 13px;
 }
-
-.work-details-toggle {
-  margin-top: 20px;
-  padding: 10px 16px;
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-md);
-  background-color: transparent;
-  color: var(--color-primary);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.work-details-toggle:hover {
-  background-color: var(--color-primary-subtle);
-}
-
-.work-details-toggle:focus-visible {
-  outline: 3px solid var(--color-focus-light);
-  outline-offset: 3px;
-}
-
-.work-details {
-  margin-top: 20px;
-  padding: 16px;
-  background-color: var(--color-surface-muted);
-  border-radius: var(--radius-md);
-}
-
-.work-details h4 {
-  margin: 0 0 var(--radius-lg);
-  color: var(--color-heading);
-}
-
-.work-details ul {
-  margin: 0;
-  padding-left: 20px;
-}
-
-.work-details li {
-  margin-bottom: var(--radius-md);
-  color: var(--color-text);
-  line-height: 1.6;
-}
-
 
 .work-filters {
   display: flex;
@@ -223,17 +176,13 @@
   }
 }
 
-
 .work-card-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-5);
-}
-
-.work-card-actions .work-details-toggle {
-  margin-top: 0;
+  margin-top: auto;
+  padding-top: var(--space-5);
 }
 
 .project-page-link {
@@ -257,7 +206,6 @@
   outline-offset: 3px;
 }
 
-
 .work-results-bar {
   display: flex;
   align-items: center;
@@ -270,8 +218,6 @@
 .work-results-bar .work-count {
   margin: 0;
 }
-
-
 
 .work-page-size {
   display: flex;
@@ -325,21 +271,3 @@
   text-transform: uppercase;
 }
 
-.work-story {
-  display: grid;
-  gap: var(--space-3);
-  margin: 0 0 var(--space-4);
-}
-
-.work-story dt {
-  color: var(--color-muted);
-  font-size: 13px;
-  font-weight: var(--font-weight-semibold);
-}
-
-.work-story dd {
-  margin: var(--space-1) 0 0;
-  color: var(--color-text);
-  font-size: 15px;
-  line-height: 1.55;
-}

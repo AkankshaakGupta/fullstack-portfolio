@@ -8,10 +8,7 @@ import { ProjectCard } from "./ProjectCard";
 
 import { renderWithProviders } from "../../test/renderWithProviders";
 
-import {
-  createAngularProject,
-  createReactProject,
-} from "../../test/fixtures/projects";
+import { createReactProject } from "../../test/fixtures/projects";
 
 function renderProjectCard(project = createReactProject(), route = "/") {
   return {
@@ -81,259 +78,6 @@ describe("ProjectCard — rendering", () => {
     });
 
     expect(link).toHaveAttribute("href", `/projects/${project.id}`);
-  });
-});
-
-describe("ProjectCard — disclosure interactions", () => {
-  it("starts in the collapsed state", () => {
-    renderProjectCard();
-
-    const button = screen.getByRole("button", { name: "View Details" });
-
-    expect(button).toHaveAttribute("aria-expanded", "false");
-
-    expect(
-      screen.queryByRole("heading", {
-        name: "Key Contributions",
-      }),
-    ).not.toBeInTheDocument();
-  });
-
-  it("expands the contributions section", async () => {
-    const { user } = renderProjectCard();
-
-    await user.click(
-      screen.getByRole("button", {
-        name: "View Details",
-      }),
-    );
-
-    expect(
-      screen.getByRole("heading", {
-        name: "Key Contributions",
-      }),
-    ).toBeVisible();
-
-    expect(
-      screen.getByRole("button", {
-        name: "Hide Details",
-      }),
-    ).toHaveAttribute("aria-expanded", "true");
-  });
-
-  it("renders all contribution items", async () => {
-    const { user, project } = renderProjectCard();
-
-    await user.click(
-      screen.getByRole("button", {
-        name: "View Details",
-      }),
-    );
-
-    const list = screen.getByRole("list", { name: "Key Contributions" });
-
-    expect(within(list).getAllByRole("listitem")).toHaveLength(
-      project.highlights.length,
-    );
-
-    for (const highlight of project.highlights) {
-      expect(within(list).getByText(highlight)).toBeVisible();
-    }
-  });
-
-  it("collapses the expanded section", async () => {
-    const { user } = renderProjectCard();
-
-    await user.click(
-      screen.getByRole("button", {
-        name: "View Details",
-      }),
-    );
-
-    await user.click(
-      screen.getByRole("button", {
-        name: "Hide Details",
-      }),
-    );
-
-    expect(
-      screen.queryByRole("heading", {
-        name: "Key Contributions",
-      }),
-    ).not.toBeInTheDocument();
-
-    expect(
-      screen.getByRole("button", {
-        name: "View Details",
-      }),
-    ).toHaveAttribute("aria-expanded", "false");
-  });
-
-  it("supports repeated expansion and collapse", async () => {
-    const { user } = renderProjectCard();
-
-    for (let index = 0; index < 3; index++) {
-      await user.click(
-        screen.getByRole("button", {
-          name: "View Details",
-        }),
-      );
-
-      expect(
-        screen.getByRole("button", {
-          name: "Hide Details",
-        }),
-      ).toHaveAttribute("aria-expanded", "true");
-
-      await user.click(
-        screen.getByRole("button", {
-          name: "Hide Details",
-        }),
-      );
-
-      expect(
-        screen.getByRole("button", {
-          name: "View Details",
-        }),
-      ).toHaveAttribute("aria-expanded", "false");
-    }
-  });
-});
-
-describe("ProjectCard — accessibility", () => {
-  it("connects the button to its controlled content", () => {
-    renderProjectCard();
-
-    const button = screen.getByRole("button", { name: "View Details" });
-
-    const detailsId = button.getAttribute("aria-controls");
-
-    expect(detailsId).toBeTruthy();
-
-    const details = document.getElementById(detailsId!);
-
-    expect(details).toBeInTheDocument();
-
-    expect(details).not.toBeVisible();
-  });
-
-  it("reveals the controlled content when expanded", async () => {
-    const { user } = renderProjectCard();
-
-    const button = screen.getByRole("button", { name: "View Details" });
-
-    const detailsId = button.getAttribute("aria-controls");
-
-    const details = document.getElementById(detailsId!);
-
-    await user.click(button);
-
-    expect(details).toBeVisible();
-  });
-
-  it("supports Enter keyboard activation", async () => {
-    const { user } = renderProjectCard();
-
-    await user.tab();
-
-    const button = screen.getByRole("button", { name: "View Details" });
-
-    expect(button).toHaveFocus();
-
-    await user.keyboard("{Enter}");
-
-    expect(button).toHaveAttribute("aria-expanded", "true");
-
-    expect(button).toHaveFocus();
-  });
-
-  it("supports Space keyboard activation", async () => {
-    const { user } = renderProjectCard();
-
-    await user.tab();
-
-    await user.keyboard(" ");
-
-    expect(
-      screen.getByRole("button", {
-        name: "Hide Details",
-      }),
-    ).toHaveAttribute("aria-expanded", "true");
-  });
-
-  it("provides a logical keyboard tab order", async () => {
-    const { user, project } = renderProjectCard();
-
-    await user.tab();
-
-    expect(
-      screen.getByRole("button", {
-        name: "View Details",
-      }),
-    ).toHaveFocus();
-
-    await user.tab();
-
-    expect(
-      screen.getByRole("link", {
-        name: `Open Project: ${project.title}`,
-      }),
-    ).toHaveFocus();
-  });
-});
-
-describe("ProjectCard — independent state", () => {
-  it("expands only the selected card", async () => {
-    const angularProject = createAngularProject();
-
-    const reactProject = createReactProject();
-
-    const { user } = renderWithProviders(
-      <>
-        <ProjectCard project={angularProject} />
-
-        <ProjectCard project={reactProject} />
-      </>,
-    );
-
-    const [angularCard, reactCard] = screen.getAllByRole("article");
-
-    await user.click(
-      within(angularCard).getByRole("button", { name: "View Details" }),
-    );
-
-    expect(
-      within(angularCard).getByRole("button", { name: "Hide Details" }),
-    ).toHaveAttribute("aria-expanded", "true");
-
-    expect(
-      within(reactCard).getByRole("button", { name: "View Details" }),
-    ).toHaveAttribute("aria-expanded", "false");
-  });
-
-  it("generates unique controlled content IDs", () => {
-    const project = createReactProject();
-
-    renderWithProviders(
-      <>
-        <ProjectCard project={project} />
-        <ProjectCard project={project} />
-      </>,
-    );
-
-    const [first, second] = screen.getAllByRole("button", {
-      name: "View Details",
-    });
-
-    const firstId = first.getAttribute("aria-controls");
-
-    const secondId = second.getAttribute("aria-controls");
-
-    expect(firstId).toBeTruthy();
-
-    expect(secondId).toBeTruthy();
-
-    expect(firstId).not.toBe(secondId);
   });
 });
 
@@ -434,32 +178,6 @@ describe("ProjectCard — edge cases", () => {
     ).toBeVisible();
   });
 
-  it("supports an empty contributions collection", async () => {
-    const project = createReactProject({
-      highlights: [],
-    });
-
-    const { user } = renderProjectCard(project);
-
-    await user.click(
-      screen.getByRole("button", {
-        name: "View Details",
-      }),
-    );
-
-    expect(
-      screen.getByRole("heading", {
-        name: "Key Contributions",
-      }),
-    ).toBeVisible();
-
-    expect(
-      within(
-        screen.getByRole("list", { name: "Key Contributions" }),
-      ).queryAllByRole("listitem"),
-    ).toHaveLength(0);
-  });
-
   it("renders updated project information", () => {
     const project = createReactProject();
 
@@ -527,5 +245,19 @@ describe("ProjectCard — results and links", () => {
     expect(
       screen.queryByRole("link", { name: /source code/i }),
     ).not.toBeInTheDocument();
+  });
+});
+
+describe("ProjectCard — single action", () => {
+  it("has no details toggle and links straight to the project page", async () => {
+    const { user, project } = renderProjectCard();
+
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+
+    await user.tab();
+
+    expect(
+      screen.getByRole("link", { name: `Open Project: ${project.title}` }),
+    ).toHaveFocus();
   });
 });

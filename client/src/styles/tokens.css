@@ -140,7 +140,7 @@
   /* Responsive grid */
   --grid-gap: var(--space-6);
   --project-card-min-width: 420px;
-  --skill-card-min-width: 240px;
+  --skill-card-min-width: 400px;
 
   /* Fluid typography */
   --font-size-hero: clamp(2rem, 5vw, 3.5rem);

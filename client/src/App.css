@@ -1,7 +1,14 @@
 .app {
   min-height: 100vh;
-  padding: var(--section-padding) var(--page-gutter);
+  padding: 0 var(--page-gutter);
   background: var(--color-surface-subtle);
+}
+
+/* Header and footer span the full width, outside the page gutters */
+.app > .site-header,
+.app > .site-footer {
+  width: auto;
+  margin: 0 calc(-1 * var(--page-gutter));
 }
 
 /* =========================
@@ -10,6 +17,11 @@
 
 @media (max-width: 600px) {
   .app {
-    padding: var(--section-padding-mobile) var(--page-gutter-mobile);
+    padding: 0 var(--page-gutter-mobile);
+  }
+
+  .app > .site-header,
+  .app > .site-footer {
+    margin: 0 calc(-1 * var(--page-gutter-mobile));
   }
 }

@@ -24,8 +24,8 @@ function SkillsComponent({ groups }: SkillsProps) {
       <h2 id="skills-heading">Skills & Technologies</h2>
 
       <p className="skills-description">
-        Technologies and engineering practices I've used across professional
-        work and personal projects.
+        Technologies, engineering practices and ways of working from
+        professional work and personal projects.
       </p>
 
       <div className="skills-grid">

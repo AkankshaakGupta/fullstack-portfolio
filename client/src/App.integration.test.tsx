@@ -66,9 +66,10 @@ describe("Application — homepage", () => {
     expect(
       document.head.querySelector('meta[name="twitter:card"]'),
     ).toHaveAttribute("content", "summary_large_image");
-    expect(
-      document.head.querySelector('meta[name="robots"]'),
-    ).toHaveAttribute("content", "index, follow");
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "index, follow",
+    );
     expect(
       document.head.querySelector('link[rel="canonical"]'),
     ).toHaveAttribute("href", `${window.location.origin}/`);
@@ -140,7 +141,9 @@ describe("Application — homepage", () => {
       await screen.findByText("No matching projects found."),
     ).toBeInTheDocument();
 
-    expect(screen.getByText("Showing 0 of 0 matching projects")).toBeInTheDocument();
+    expect(
+      screen.getByText("Showing 0 of 0 matching projects"),
+    ).toBeInTheDocument();
   });
 
   it("allows recovery after a project loading failure", async () => {
@@ -332,9 +335,10 @@ describe("Application — project detail failures", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Unable to load project. Please try again later.",
     );
-    expect(
-      document.head.querySelector('meta[name="robots"]'),
-    ).toHaveAttribute("content", "noindex, nofollow");
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex, nofollow",
+    );
 
     await user.click(
       screen.getByRole("button", {
@@ -349,9 +353,10 @@ describe("Application — project detail failures", () => {
       }),
     ).toBeInTheDocument();
 
-    expect(
-      document.head.querySelector('meta[name="robots"]'),
-    ).toHaveAttribute("content", "index, follow");
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "index, follow",
+    );
     expect(fetchMock).toHaveBeenCalledTimes(2);
 
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
@@ -415,10 +420,7 @@ describe("Application — navigation workflow", () => {
     const backLink = screen.getByRole("link", {
       name: /back to portfolio/i,
     });
-    expect(backLink).toHaveAttribute(
-      "href",
-      "/?pageSize=1&page=2",
-    );
+    expect(backLink).toHaveAttribute("href", "/?pageSize=1&page=2");
 
     await user.click(backLink);
 
@@ -431,78 +433,27 @@ describe("Application — navigation workflow", () => {
     expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
-  it("submits a contact enquiry from the portfolio and announces success", async () => {
+  it("offers direct email and LinkedIn contact instead of a form", async () => {
     const projects = createProjectFixtures();
-    const success = {
-      success: true,
-      message: "Your enquiry has been received.",
-      submissionId: "app-integration-001",
-    };
 
-    fetchMock.mockImplementation(async (input, init) => {
-      const url = new URL(String(input), "http://localhost");
+    fetchMock.mockImplementation(async (input) =>
+      respondWithProjectPage(input, projects),
+    );
 
-      if (url.pathname === "/api/projects/page") {
-        return respondWithProjectPage(input, projects);
-      }
+    renderApplication();
 
-      if (url.pathname === "/api/contact" && init?.method === "POST") {
-        return jsonResponse(success, 201);
-      }
-
-      throw new Error(`Unexpected API request: ${url.pathname}`);
+    const contact = await screen.findByRole("region", {
+      name: "Hiring a frontend engineer?",
     });
-
-    const { user } = renderApplication();
-
-    await screen.findByText("Showing 2 of 2 matching projects");
-
-    await user.click(
-      within(
-        screen.getByRole("navigation", {
-          name: "Main navigation",
-        }),
-      ).getByRole("link", {
-        name: "Contact",
-      }),
-    );
-
-    await user.type(
-      screen.getByRole("textbox", { name: "Full name" }),
-      "Alex Example",
-    );
-    await user.type(
-      screen.getByRole("textbox", { name: "Email address" }),
-      "alex@example.com",
-    );
-    await user.type(
-      screen.getByRole("textbox", { name: "Message" }),
-      "This is a sample enquiry.",
-    );
-
-    await user.click(
-      screen.getByRole("button", {
-        name: "Send Message",
-      }),
-    );
 
     expect(
-      await screen.findByText(success.message),
-    ).toBeInTheDocument();
-    expect(document.getElementById("contact-success")).toHaveFocus();
-
-    const contactRequest = fetchMock.mock.calls.find(
-      ([input]) =>
-        new URL(String(input), "http://localhost").pathname ===
-        "/api/contact",
-    );
-
-    expect(contactRequest?.[1]?.method).toBe("POST");
-    expect(JSON.parse(String(contactRequest?.[1]?.body))).toEqual({
-      name: "Alex Example",
-      email: "alex@example.com",
-      message: "This is a sample enquiry.",
-    });
+      within(contact).getByRole("link", { name: "Email me" }),
+    ).toHaveAttribute("href", "mailto:akankshaak.gupta@gmail.com");
+    expect(
+      within(contact).getByRole("link", { name: /Connect on LinkedIn/ }),
+    ).toHaveAttribute("href", expect.stringContaining("linkedin.com/in/"));
+    expect(within(contact).queryByRole("form")).not.toBeInTheDocument();
+    expect(within(contact).queryByRole("textbox")).not.toBeInTheDocument();
   });
 
   it("preserves portfolio filters after visiting project details", async () => {
@@ -567,9 +518,10 @@ describe("Application — navigation workflow", () => {
     expect(
       document.head.querySelector('link[rel="canonical"]'),
     ).toHaveAttribute("href", `${window.location.origin}/`);
-    expect(
-      document.head.querySelector('meta[name="robots"]'),
-    ).toHaveAttribute("content", "index, follow");
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "index, follow",
+    );
 
     expect(
       screen.getByRole("button", {
@@ -589,7 +541,9 @@ describe("Application — navigation workflow", () => {
       }),
     ).not.toBeInTheDocument();
 
-    expect(screen.getByText("Showing 1 of 1 matching projects")).toBeInTheDocument();
+    expect(
+      screen.getByText("Showing 1 of 1 matching projects"),
+    ).toBeInTheDocument();
 
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
@@ -618,9 +572,10 @@ describe("Application — unknown routes", () => {
       expect(document.title).toBe("Page Not Found | Akanksha Gupta");
     });
 
-    expect(
-      document.head.querySelector('meta[name="robots"]'),
-    ).toHaveAttribute("content", "noindex, nofollow");
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex, nofollow",
+    );
 
     expect(fetchMock).not.toHaveBeenCalled();
 

@@ -125,6 +125,23 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
             </p>
           )}
 
+          {(state.project.problem || state.project.role) && (
+            <div className="project-page-story">
+              {state.project.problem && (
+                <section className="project-page-section">
+                  <h2>Problem</h2>
+                  <p>{state.project.problem}</p>
+                </section>
+              )}
+              {state.project.role && (
+                <section className="project-page-section">
+                  <h2>My role</h2>
+                  <p>{state.project.role}</p>
+                </section>
+              )}
+            </div>
+          )}
+
           <section className="project-page-section">
             <h2>Technologies</h2>
 

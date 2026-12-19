@@ -80,6 +80,24 @@
   outline-offset: var(--focus-offset);
 }
 
+.contact-email {
+  margin: var(--space-6) 0 0;
+  color: var(--color-nav-text);
+  font-size: var(--font-size-sm);
+}
+
+.contact-email a {
+  color: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.contact-email a:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
 
 @media (max-width: 600px) {
   .contact-section {

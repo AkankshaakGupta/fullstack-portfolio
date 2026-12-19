@@ -1,9 +1,9 @@
 import "./Contact.css";
-import { ContactForm } from "./ContactForm";
 
 type ContactProps = {
   heading: string;
   description: string;
+  email: string;
   linkedinUrl: string;
   githubUrl: string;
   resumeUrl?: string;
@@ -12,6 +12,7 @@ type ContactProps = {
 export function Contact({
   heading,
   description,
+  email,
   linkedinUrl,
   githubUrl,
   resumeUrl,
@@ -31,11 +32,15 @@ export function Contact({
         <p className="contact-description">{description}</p>
 
         <div className="contact-links">
+          <a href={`mailto:${email}`} className="contact-button">
+            Email me
+          </a>
+
           <a
             href={linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="contact-button"
+            className="contact-button contact-button-secondary"
           >
             Connect on LinkedIn
             <span aria-hidden="true"> ↗</span>
@@ -62,8 +67,11 @@ export function Contact({
             </a>
           )}
         </div>
+
+        <p className="contact-email">
+          Or write to <a href={`mailto:${email}`}>{email}</a>
+        </p>
       </div>
-      <ContactForm />
     </section>
   );
 }

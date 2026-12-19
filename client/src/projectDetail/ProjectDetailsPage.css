@@ -89,3 +89,15 @@
       var(--page-gutter-mobile);
   }
 }
+
+.project-page-story {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0 var(--space-8);
+}
+
+.project-page-story p {
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.7;
+}

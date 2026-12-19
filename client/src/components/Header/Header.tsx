@@ -49,36 +49,27 @@ export function Header() {
       }}
     >
       <nav className="site-nav" aria-label="Main navigation">
-        <a
-          href="#home"
-          className="site-brand"
-          onClick={() => navigateToSection("#home")}
-          aria-label="AG. — Portfolio home"
-        >
-          AG.
-        </a>
+        <span className="site-brand">Akanksha Gupta</span>
+
         <div className="header-controls">
-          <label className="theme-control">
-            <span className="theme-label">Theme</span>
+          <select
+            aria-label="Theme"
+            className="theme-select"
+            value={preference}
+            onChange={(event) => {
+              const value = event.currentTarget.value;
 
-            <select
-              className="theme-select"
-              value={preference}
-              onChange={(event) => {
-                const value = event.currentTarget.value;
+              if (isThemePreference(value)) {
+                setPreference(value);
+              }
+            }}
+          >
+            <option value="light">☀ Light</option>
 
-                if (isThemePreference(value)) {
-                  setPreference(value);
-                }
-              }}
-            >
-              <option value="light">Light</option>
+            <option value="dark">☾ Dark</option>
 
-              <option value="dark">Dark</option>
-
-              <option value="system">System</option>
-            </select>
-          </label>
+            <option value="system">◐ System</option>
+          </select>
 
           <button
             ref={menuButtonRef}
