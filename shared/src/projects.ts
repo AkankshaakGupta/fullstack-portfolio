@@ -91,10 +91,33 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       status: "Staged, not yet released",
     },
     description:
-      "Extended an internal React tool to publish environment-specific configuration to AWS S3, and built runtime config loading for the Angular payment app (staged for release).",
+      "Extended an internal React-based Configuration Manager and integrated it with the Angular merchant payments portal, giving it centralized, environment-aware runtime configuration through Node.js, Express and AWS S3, so configuration-only changes depend less on rebuilds.",
     problem:
-      "Each environment needed its own configuration, and every config change meant a rebuild.",
-    role: "Extended the React config tool, wrote its Node.js/Express endpoints and built S3 config loading for the Angular app, staged but not yet released.",
+      "The Angular portal took its environment configuration from TypeScript files compiled in at build time, so even a configuration-only change, such as an API endpoint, feature flag or authentication setting, could mean rebuilding and redeploying. With 16 documented environment configurations across development, testing, staging and regional production, that added operational overhead and made configuration harder to maintain. The goal was to separate configuration from application code, manage it in one place and let supported settings change independently of releases, while staying compatible with existing environments and modules.",
+    role: "Extended the existing React-based Configuration Manager, built Node.js and Express endpoints that publish environment-specific JSON configuration to AWS S3, and integrated remote configuration loading into the Angular payments portal. Implemented environment detection, retry and fallback, centralized configuration access and runtime authentication settings, while keeping the existing build-time configuration working.",
+    metrics: [
+      {
+        value: "16",
+        label: "documented environment configurations",
+      },
+      {
+        value: "3",
+        label: "remote load attempts before fallback",
+      },
+      {
+        value: "2",
+        label: "configuration layers: runtime and bundled",
+      },
+      {
+        value: "4",
+        label: "integrated parts: React, Express, AWS S3, Angular",
+      },
+    ],
+    diagram: {
+      src: "/images/runtime-config-flow.svg",
+      alt: "Runtime configuration flow. Publish: the React tool and Express API save JSON configuration to AWS S3. Detect: the Angular app picks its environment from the hostname. Load: it fetches the remote configuration, with up to 3 attempts. Ready: ConfigService and OAuth2 settings are set. If every attempt fails, the app falls back to its bundled configuration and still reaches Ready.",
+      caption: "Simplified flow. Select the diagram to open it full size.",
+    },
     technologies: [
       "React",
       "Node.js",
@@ -104,17 +127,39 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "AWS S3",
       "SCSS Modules",
     ],
-    decisions: [
-      "Detected the environment from the hostname, so one build can serve every environment.",
-      "Retried failed config loads and fell back to the bundled config, so the app still starts if S3 is unreachable.",
-      "Resolved OAuth2 sign-in settings from the same per-environment config.",
-    ],
-    nextSteps: ["Release the staged runtime loader to production."],
     highlights: [
-      "Extended the internal Configuration Manager (React, TypeScript, SCSS Modules).",
-      "Wrote its Node.js/Express endpoints to publish environment-specific JSON configuration to AWS S3.",
-      "Built runtime S3 config loading for the Angular portal, with hostname-based environment detection, retries and fallback to bundled config (staged for release).",
-      "Wired the portal's ConfigService into AuthenticationService so OAuth2 sign-in settings resolve per environment.",
+      "Extended the internal Configuration Manager with React, TypeScript and SCSS Modules to manage environment-specific configuration.",
+      "Built Node.js and Express REST endpoints that publish JSON configuration to AWS S3.",
+      "Integrated an environment-aware runtime configuration loader into the Angular payments portal.",
+      "Detected the environment from the hostname to resolve the right remote configuration.",
+      "Made loading resilient, with bounded retry attempts and a fallback to bundled configuration.",
+      "Centralized configuration access through Angular's ConfigService.",
+      "Connected runtime OAuth2 settings to AuthenticationService for environment-specific sign-in.",
+      "Kept the existing TypeScript environment files and application modules working.",
+      "Separated supported configuration-only changes from the application build.",
+    ],
+    impact: [
+      "Designed so supported configuration values can change without rebuilding the application.",
+      "Centralizes environment-specific API endpoints, feature flags and authentication settings in one place.",
+      "Improves consistency through a single configuration access point.",
+      "Stays compatible with the existing environment configuration system.",
+      "Retry and fallback make application startup more resilient.",
+      "Lays the groundwork for faster configuration-only changes across QA, staging and production.",
+    ],
+    decisions: [
+      "Runtime over build-time configuration, so supported settings change without a rebuild. Trade-off: the app now depends on loading configuration at runtime.",
+      "Hostname-based environment detection, so builds don't need configuration chosen by hand. Trade-off: environment mappings must be accurate and controlled.",
+      "AWS S3 for JSON configuration, to store every environment's configuration centrally. Trade-off: needs access, freshness and availability controls.",
+      "Bounded retries, to ride out transient load failures. Trade-off: can lengthen startup.",
+      "Bundled fallback, to keep the app running when remote configuration is unavailable. Trade-off: bundled values can go stale.",
+      "A central ConfigService, to cut direct configuration dependencies across components. Trade-off: every module has to adopt it.",
+      "Runtime authentication configuration, to support per-environment OAuth2 settings. Trade-off: authentication values need strict validation.",
+      "Incremental integration, to stay compatible with the existing app. Trade-off: both legacy and remote configuration paths must be maintained.",
+    ],
+    nextSteps: [
+      "Release the staged integration through a controlled production rollout, validating environment isolation, startup behavior and fallback reliability.",
+      "Add schema-based configuration validation, version history and rollback to strengthen configuration integrity and recovery.",
+      "Balance configuration freshness and startup performance with controlled cache revalidation and production monitoring.",
     ],
   },
   {

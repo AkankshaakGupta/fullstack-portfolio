@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 534" width="1600" height="534" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Runtime Configuration Manager: how configuration loads</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#4a7590" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#b8642a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="534" fill="#f7f6f2"/>
+  <text x="800" y="72" font-size="52" font-weight="700" fill="#1f2933" text-anchor="middle">Runtime Configuration Manager</text>
+
+  <g stroke-width="4" fill="#ffffff">
+    <rect x="30" y="118" width="340" height="226" rx="22" stroke="#4a7590"/>
+    <rect x="430" y="118" width="340" height="226" rx="22" stroke="#4a7590"/>
+    <rect x="830" y="118" width="340" height="226" rx="22" stroke="#4a7590"/>
+    <rect x="1230" y="118" width="340" height="226" rx="22" stroke="#3aa845"/>
+    <rect x="830" y="404" width="340" height="110" rx="22" stroke="#b8642a" stroke-dasharray="14 9"/>
+  </g>
+
+  <g fill="#1f2933" text-anchor="middle">
+    <text x="200" y="186" font-size="40" font-weight="700">Publish</text>
+    <text x="200" y="250" font-size="29">React tool + Express</text>
+    <text x="200" y="292" font-size="29">save JSON to AWS S3</text>
+
+    <text x="600" y="186" font-size="40" font-weight="700">Detect</text>
+    <text x="600" y="250" font-size="29">Angular app picks</text>
+    <text x="600" y="292" font-size="29">environment by host</text>
+
+    <text x="1000" y="186" font-size="40" font-weight="700">Load</text>
+    <text x="1000" y="250" font-size="29">Fetch remote config,</text>
+    <text x="1000" y="292" font-size="29">up to 3 attempts</text>
+
+    <text x="1400" y="186" font-size="40" font-weight="700">Ready</text>
+    <text x="1400" y="250" font-size="29">ConfigService and</text>
+    <text x="1400" y="292" font-size="29">OAuth2 settings set</text>
+
+    <text x="1000" y="452" font-size="32" font-weight="700" fill="#8a4518">Fallback</text>
+    <text x="1000" y="492" font-size="27">Bundled config if all fail</text>
+  </g>
+
+  <g stroke="#4a7590" stroke-width="6" stroke-linecap="round" fill="none" marker-end="url(#a)">
+    <line x1="378" y1="231" x2="420" y2="231"/>
+    <line x1="778" y1="231" x2="820" y2="231"/>
+    <line x1="1178" y1="231" x2="1220" y2="231"/>
+  </g>
+  <g stroke="#b8642a" stroke-width="5" stroke-linecap="round" fill="none" marker-end="url(#o)">
+    <line x1="1000" y1="350" x2="1000" y2="394"/>
+    <path d="M1178 459 H1400 V354"/>
+  </g>
+</svg>
