@@ -215,7 +215,6 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     ],
     nextSteps: [
       "Make the 10,000-entity threshold configurable rather than fixed, so it can be tuned per environment.",
-      "Remember each user's last child entity selection to speed up repeat searches.",
       "Track how often larger accounts see the message, to check the threshold against real usage.",
     ],
   },
