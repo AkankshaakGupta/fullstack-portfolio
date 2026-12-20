@@ -165,19 +165,53 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       status: "In production",
     },
     description:
-      "Improved transaction browsing through search, date-based filtering, and pagination.",
-    problem: "Large transaction lists were hard to search and browse.",
-    role: "Added search, date filters, pagination and clear loading, empty and error states.",
-    technologies: ["Angular", "TypeScript", "REST APIs"],
-    decisions: [
-      "Paginated large transaction lists instead of loading everything at once.",
-      "Gave loading, empty and error their own states, so users always know what is happening.",
+      "Optimized enterprise transaction browsing with hierarchy-aware retrieval, conditional filtering, entity-based search and server-side pagination, so large merchant structures load efficiently without unnecessarily broad transaction requests.",
+    problem:
+      "Verifone's enterprise payment portal supports hierarchical business structures, where one main entity can contain thousands of child entities. Loading transactions across a large hierarchy by default could mean expensive API requests, heavier database processing, larger responses and a slower experience. But making filters mandatory for every merchant would add needless friction for smaller businesses. The challenge was an adaptive workflow that balanced usability and performance based on the size of the selected hierarchy.",
+    role: "Implemented the hierarchy-aware transaction retrieval in the Angular portal, including conditional filter requirements, guidance messages, entity-based search, server-side pagination and distinct informational, loading, empty and error states.",
+    metrics: [
+      {
+        value: "10,000",
+        label: "child-entity threshold for direct loading",
+      },
+      {
+        value: "2",
+        label: "required filters for larger hierarchies: child entity and date",
+      },
+      {
+        value: "4",
+        label: "distinct states: informational, loading, empty, error",
+      },
     ],
+    diagram: {
+      src: "/images/transaction-list-flow.svg",
+      alt: "Transaction list flow. After a main entity is selected, a hierarchy of up to 10,000 child entities shows the transaction list directly, with server-side pagination. A hierarchy of more than 10,000 shows a message and waits until both a child entity and a date are selected, then shows the filtered, paginated list.",
+      caption: "Simplified flow. Select the diagram to open it full size.",
+    },
+    technologies: ["Angular", "TypeScript", "REST APIs"],
     highlights: [
-      "Added search and date-based filtering to the transaction list.",
-      "Added pagination for large transaction datasets.",
-      "Designed clear loading, empty and error states.",
+      "Implemented hierarchy-aware transaction retrieval using a threshold of 10,000 child entities.",
+      "Enabled direct, paginated transaction browsing for smaller business hierarchies.",
+      "Withheld broad retrieval for larger hierarchies until users selected both a specific child entity and a date.",
+      "Made filter requirements conditional on the selected main entity.",
+      "Added contextual informational messages that guide users towards valid search criteria.",
+      "Integrated entity-type and entity-name search, selected-entity grouping and server-side pagination.",
+      "Kept informational, loading, empty-result and error states distinct.",
       "Became the team's go-to engineer for the Transactions module.",
+    ],
+    impact: [
+      "Prevented unnecessarily broad transaction retrieval across hierarchies of more than 10,000 child entities.",
+      "Kept browsing frictionless for smaller merchant hierarchies.",
+      "Guided users towards more targeted, meaningful transaction searches.",
+      "Balanced enterprise scale with everyday usability.",
+      "Reduced exposure to expensive transaction queries through controlled retrieval.",
+    ],
+    decisions: [
+      "Loaded transactions conditionally rather than always, to avoid broad requests across large hierarchies.",
+      "Used a hierarchy-size threshold instead of mandatory filters for everyone, so smaller merchants keep direct access while expensive cases stay controlled.",
+      "Required both a child entity and a date for large hierarchies, narrowing each request's scope.",
+      "Showed an informational message instead of an empty table, so users don't mistake withheld results for no transactions.",
+      "Paginated on the server rather than the client, limiting data transfer and browser rendering work.",
     ],
   },
   {
