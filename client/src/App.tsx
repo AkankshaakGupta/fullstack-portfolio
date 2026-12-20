@@ -189,7 +189,7 @@ const strengths: Strength[] = [
   {
     id: "enterprise-ui",
     title: "Enterprise UI",
-    description: "Reusable components and complex transaction workflows.",
+    description: "Shared UI components and complex transaction workflows.",
   },
   {
     id: "performance",
@@ -240,7 +240,7 @@ function App() {
             name="Akanksha Gupta"
             role="Frontend Engineer"
             headline="I ship reliable fintech UIs in React, Angular and TypeScript."
-            summary="3.5+ years building payment workflows, transaction management and reusable UI, with tests, accessibility and performance built in."
+            summary="3.5+ years building payment workflows, transaction management and shared UI components, with tests, accessibility and performance built in."
             lookingFor="Frontend engineering roles · Gurugram, Delhi NCR or remote · open to relocation · available immediately"
             photoUrl="/images/headshot.webp"
             resumeUrl={RESUME_URL}

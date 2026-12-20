@@ -17,7 +17,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     description:
       "Payment feature at Verifone that lets merchants capture one card authorization in 2–99 sequential steps. Started as one customer’s request and shipped as a platform feature merchants can switch on or off.",
     problem:
-      "The payment workflow allowed only one full capture per authorization, which didn’t fit merchants who fulfil orders in stages. One customer needed to capture payments progressively, so we built it as a platform feature rather than a one-off. The frontend had to handle sequential captures, remaining-balance checks, duplicate submissions and transaction-state sync without breaking the existing full-capture flow.",
+      "The payment workflow allowed only one full capture per authorization, which didn’t fit merchants who fulfil orders in stages. One customer needed to capture payments progressively, so we built it as a platform feature rather than a one-off. The frontend had to handle sequential captures, remaining-balance checks, duplicate submissions and transaction-state sync without breaking the full-capture flow.",
     role: "Owned the frontend end to end, from requirement analysis and technical discussions through development, testing and production release, working with Product Management, UX, Backend and Architecture.",
     metrics: [
       { value: "2–99", label: "captures per authorization" },
@@ -49,7 +49,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Integrated capture, void, refund and reversal REST APIs, agreeing request and response contracts, transaction states and error handling with backend engineers.",
       "Shared transaction state across components through RxJS services, kept in sync with backend transaction event logs.",
       "Made the feature switchable per merchant through environment-based feature flags, and gated payment actions with role-based permission checks and route guards.",
-      "Kept the existing full-capture workflow working alongside the new one.",
+      "Kept the full-capture workflow working alongside the new one.",
       "Reached 90%+ unit test coverage for the module.",
     ],
     impact: [
@@ -75,7 +75,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Transaction states: capture, void, refund and reversal.",
       "Access control: role-based restrictions on payment actions.",
       "Feature flags: behaviour with the feature on and off.",
-      "Regression: the existing full-capture workflow.",
+      "Regression: the full-capture workflow.",
     ],
     nextSteps: [
       "Use merchant feedback and production insights to optimize the user experience, particularly for transactions involving a large number of sequential captures.",
@@ -93,8 +93,8 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     description:
       "Extended an internal React-based Configuration Manager and integrated it with the Angular merchant payments portal, giving it centralized, environment-aware runtime configuration through Node.js, Express and AWS S3, so configuration-only changes depend less on rebuilds.",
     problem:
-      "The Angular portal took its environment configuration from TypeScript files compiled in at build time, so even a configuration-only change, such as an API endpoint, feature flag or authentication setting, could mean rebuilding and redeploying. Across development, testing, staging and regional production environments, that added operational overhead and made configuration harder to maintain. The goal was to separate configuration from application code, manage it in one place and let supported settings change independently of releases, while staying compatible with existing environments and modules.",
-    role: "Extended the existing React-based Configuration Manager, built Node.js and Express endpoints that publish environment-specific JSON configuration to AWS S3, and integrated remote configuration loading into the Angular payments portal. Implemented environment detection, retry and fallback, centralized configuration access and runtime authentication settings, while keeping the existing build-time configuration working.",
+      "The Angular portal took its environment configuration from TypeScript files compiled in at build time, so even a configuration-only change, such as an API endpoint, feature flag or authentication setting, could mean rebuilding and redeploying. Across development, testing, staging and regional production environments, that added operational overhead and made configuration harder to maintain. The goal was to separate configuration from application code, manage it in one place and let supported settings change independently of releases, while staying compatible with the portal's environments and modules.",
+    role: "Extended the internal React-based Configuration Manager, built Node.js and Express endpoints that publish environment-specific JSON configuration to AWS S3, and integrated remote configuration loading into the Angular payments portal. Implemented environment detection, retry and fallback, centralized configuration access and runtime authentication settings, while keeping build-time configuration working.",
     metrics: [
       {
         value: "3",
@@ -131,14 +131,14 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Made loading resilient, with bounded retry attempts and a fallback to bundled configuration.",
       "Centralized configuration access through Angular's ConfigService.",
       "Connected runtime OAuth2 settings to AuthenticationService for environment-specific sign-in.",
-      "Kept the existing TypeScript environment files and application modules working.",
+      "Kept the TypeScript environment files and application modules working.",
       "Separated supported configuration-only changes from the application build.",
     ],
     impact: [
       "Designed so supported configuration values can change without rebuilding the application.",
       "Centralizes environment-specific API endpoints, feature flags and authentication settings in one place.",
       "Improves consistency through a single configuration access point.",
-      "Stays compatible with the existing environment configuration system.",
+      "Stays compatible with the build-time environment configuration.",
       "Retry and fallback make application startup more resilient.",
       "Lays the groundwork for faster configuration-only changes across QA, staging and production.",
     ],
@@ -147,7 +147,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Detected the environment from the hostname instead of choosing configuration by hand at build time; this relies on accurate, controlled environment mappings.",
       "Paired bounded retries with a bundled fallback, so a transient S3 failure doesn't stop startup. The catch: retries can slow startup and fallback values can go stale.",
       "Routed all configuration, including OAuth2 settings, through one ConfigService to cut scattered dependencies, with authentication values still needing strict validation.",
-      "Integrated incrementally alongside the existing TypeScript environment files to stay compatible, accepting two configuration paths to maintain for now.",
+      "Integrated incrementally alongside the TypeScript environment files to stay compatible, accepting two configuration paths to maintain for now.",
     ],
     nextSteps: [
       "Release the staged integration through a controlled production rollout, validating environment isolation, startup behavior and fallback reliability.",
@@ -165,7 +165,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       status: "In production",
     },
     description:
-      "Optimized enterprise transaction browsing with user-level, hierarchy-aware retrieval and entity-based search on top of the existing paginated transaction list, so users with very large merchant structures aren't served unnecessarily broad transaction requests.",
+      "Optimized enterprise transaction browsing with user-level, hierarchy-aware retrieval and entity-based search for the paginated transaction list, so users with very large merchant structures aren't served unnecessarily broad transaction requests.",
     problem:
       "Verifone's enterprise payment portal supports hierarchical business structures, and a single user can have access to thousands of entities. Loading every transaction for such a user by default could mean expensive API requests, heavier database processing, larger responses and a slower experience. But making filters mandatory for everyone would add needless friction for users with smaller structures. The challenge was an adaptive workflow that balanced usability and performance based on how many entities the logged-in user has.",
     role: "Owned the frontend implementation of the conditional, hierarchy-aware transaction retrieval flow in the Angular portal.",
@@ -192,11 +192,11 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     technologies: ["Angular", "TypeScript", "REST APIs"],
     highlights: [
       "Implemented user-level transaction retrieval with a threshold of 10,000 entities.",
-      "Loaded the transaction list directly, using the existing pagination, for users with 10,000 entities or fewer.",
+      "Loaded the paginated transaction list directly for users with 10,000 entities or fewer.",
       "For users with more, withheld the list until they selected a specific child entity, with the date defaulting to today.",
       "Made the filter requirement conditional on the logged-in user's entity count.",
       "Added an informational message that guides users towards selecting a child entity.",
-      "Integrated entity-type and entity-name search and selected-entity grouping with the existing paginated list.",
+      "Integrated entity-type and entity-name search and selected-entity grouping with the paginated list.",
       "Kept informational, loading, empty-result and error states distinct.",
     ],
     impact: [
@@ -211,7 +211,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Used an entity-count threshold instead of mandatory filters for everyone, so smaller accounts keep direct access while expensive cases stay controlled.",
       "Required a specific child entity for larger accounts and defaulted the date to today, narrowing each request with only one extra step for the user.",
       "Showed an informational message instead of an empty table, so users don't mistake withheld results for no transactions.",
-      "Reused the existing backend pagination for both paths, so the new flow never pulled full result sets into the browser.",
+      "Kept both paths on backend pagination, so the new flow never pulled full result sets into the browser.",
     ],
     nextSteps: [
       "Make the 10,000-entity threshold configurable rather than fixed, so it can be tuned per environment.",
@@ -296,7 +296,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     description:
       "Raised one portal module's UI automation coverage from 0% to ~90% with Java Selenium tests, and wrote Jest and Spectator unit tests to the team's ~85% coverage target.",
     problem: "One portal module had no automated UI tests.",
-    role: "Wrote Java Selenium UI tests in the existing Maven framework for the QA automation team, plus Jest and Spectator unit tests for the Angular features I built.",
+    role: "Wrote Java Selenium UI tests in the QA automation team's Maven framework, plus Jest and Spectator unit tests for the Angular features I built.",
     metrics: [
       { value: "0% → ~90%", label: "UI automation coverage for one module" },
       { value: "~85%", label: "unit test coverage target worked to" },
@@ -310,10 +310,10 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Angular",
     ],
     decisions: [
-      "Wrote the Selenium tests inside the QA team's existing Maven framework rather than starting a separate one.",
+      "Wrote the Selenium tests inside the QA team's Maven framework rather than starting a separate one.",
     ],
     highlights: [
-      "Wrote Selenium UI tests within the existing Maven framework for the QA automation team.",
+      "Wrote Selenium UI tests within the QA automation team's Maven framework.",
       "Raised one module's automation coverage from 0% to ~90%.",
       "Unit-tested form validation, API success and failure paths and conditional UI states.",
       "Verified features end to end before handing them to QA.",
