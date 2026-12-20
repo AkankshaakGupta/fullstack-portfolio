@@ -262,8 +262,8 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     description:
       "Delivered the US English version of Verifone Central, the Angular merchant and payments portal, added a new language to its i18n setup, and fixed theming across its white-labeled customer brands.",
     problem:
-      "One portal had to work in several languages and look right for every white-labeled customer brand.",
-    role: "Set up the US English version and a new language through Angular i18n configuration and Crowdin translation files, and fixed Safari, mobile and white-label theming defects.",
+      "One Angular codebase serves merchants in several languages and under several white-labeled customer brands. The portal needed a US English version to act as the default for most customers. Translated strings often run longer than English and broke fixed-width layouts, screens that worked on desktop broke on mobile, and brand styling did not always apply correctly.",
+    role: "Owned the US English version, a new language and the white-label theming fixes in the Angular portal.",
     metrics: [
       { value: "2", label: "locales delivered: US English and a new language" },
       { value: "3–4", label: "white-labeled customer brands themed" },
@@ -281,6 +281,20 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Added a new language through app configuration, Crowdin translation files and UI testing.",
       "Fixed Safari, mobile and white-label theming defects across 3–4 customer brands.",
       "Built responsive Angular Material and SCSS screens from Figma handoffs, with OnPush change detection.",
+    ],
+    decisions: [
+      "Fixed brand defects through the theme's CSS variables instead of per-brand style overrides, so one stylesheet serves every brand.",
+      "Let layouts flex and wrap for longer translations instead of shortening the translated text.",
+      "Checked each screen in every locale and brand before release.",
+    ],
+    impact: [
+      "The US English version serves all of the portal's users and is the default for most customers.",
+      "Merchants who use the new language can work in the portal in their own language.",
+      "Each white-labeled customer sees its own brand styling consistently.",
+    ],
+    nextSteps: [
+      "Add automated visual regression checks across white-labeled brands and locales to catch layout defects before release.",
+      "Run automated WCAG contrast and accessibility audits per brand theme so custom color overrides always stay readable.",
     ],
   },
   {
