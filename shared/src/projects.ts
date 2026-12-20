@@ -165,10 +165,10 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       status: "In production",
     },
     description:
-      "Optimized enterprise transaction browsing with user-level, hierarchy-aware retrieval, entity-based search and server-side pagination, so users with very large merchant structures aren't served unnecessarily broad transaction requests.",
+      "Optimized enterprise transaction browsing with user-level, hierarchy-aware retrieval and entity-based search on top of the existing paginated transaction list, so users with very large merchant structures aren't served unnecessarily broad transaction requests.",
     problem:
       "Verifone's enterprise payment portal supports hierarchical business structures, and a single user can have access to thousands of entities. Loading every transaction for such a user by default could mean expensive API requests, heavier database processing, larger responses and a slower experience. But making filters mandatory for everyone would add needless friction for users with smaller structures. The challenge was an adaptive workflow that balanced usability and performance based on how many entities the logged-in user has.",
-    role: "Implemented the user-level, hierarchy-aware transaction retrieval in the Angular portal, including the conditional child-entity requirement, a default date, guidance messages, entity-based search, server-side pagination and distinct informational, loading, empty and error states.",
+    role: "Owned the frontend implementation of the conditional, hierarchy-aware transaction retrieval flow in the Angular portal.",
     metrics: [
       {
         value: "10,000",
@@ -186,19 +186,18 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     ],
     diagram: {
       src: "/images/transaction-list-flow.svg",
-      alt: "Transaction list flow. When a user opens the transaction list, a user with up to 10,000 entities gets the list loaded directly, with server-side pagination. A user with more than 10,000 entities sees a message asking them to select a child entity, with the date set to today; once a child entity is selected, the filtered, paginated list is shown.",
+      alt: "Transaction list flow. When a user opens the transaction list, a user with up to 10,000 entities gets the paginated list loaded directly. A user with more than 10,000 entities sees a message asking them to select a child entity, with the date set to today; once a child entity is selected, the filtered, paginated list is shown.",
       caption: "Simplified flow. Select the diagram to open it full size.",
     },
     technologies: ["Angular", "TypeScript", "REST APIs"],
     highlights: [
       "Implemented user-level transaction retrieval with a threshold of 10,000 entities.",
-      "Loaded the transaction list directly from the backend, with pagination, for users with 10,000 entities or fewer.",
+      "Loaded the transaction list directly, using the existing pagination, for users with 10,000 entities or fewer.",
       "For users with more, withheld the list until they selected a specific child entity, with the date defaulting to today.",
       "Made the filter requirement conditional on the logged-in user's entity count.",
       "Added an informational message that guides users towards selecting a child entity.",
-      "Integrated entity-type and entity-name search, selected-entity grouping and server-side pagination.",
+      "Integrated entity-type and entity-name search and selected-entity grouping with the existing paginated list.",
       "Kept informational, loading, empty-result and error states distinct.",
-      "Became the team's go-to engineer for the Transactions module.",
     ],
     impact: [
       "Prevented unnecessarily broad transaction retrieval for users with more than 10,000 entities.",
@@ -212,7 +211,12 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Used an entity-count threshold instead of mandatory filters for everyone, so smaller accounts keep direct access while expensive cases stay controlled.",
       "Required a specific child entity for larger accounts and defaulted the date to today, narrowing each request with only one extra step for the user.",
       "Showed an informational message instead of an empty table, so users don't mistake withheld results for no transactions.",
-      "Paginated on the server rather than the client, limiting data transfer and browser rendering work.",
+      "Reused the existing backend pagination for both paths, so the new flow never pulled full result sets into the browser.",
+    ],
+    nextSteps: [
+      "Make the 10,000-entity threshold configurable rather than fixed, so it can be tuned per environment.",
+      "Remember each user's last child entity selection to speed up repeat searches.",
+      "Track how often larger accounts see the message, to check the threshold against real usage.",
     ],
   },
   {
