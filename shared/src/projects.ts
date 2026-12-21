@@ -228,23 +228,57 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       status: "Live",
     },
     description:
-      "Designed, built and deployed this portfolio: a React and Express application with MongoDB persistence, shared TypeScript contracts and automated quality gates.",
-    technologies: ["React", "TypeScript", "Express", "MongoDB"],
-    decisions: [
-      "Bundled project data into the client, so pages render instantly while the free-tier API cold-starts.",
-      "Shared TypeScript contracts between client and server, so API changes fail at compile time.",
-      "Enforced a 100 KiB gzip JavaScript budget in CI and lazy-loaded the project pages.",
+      "Designed, developed and deployed a full-stack portfolio to demonstrate frontend architecture, API development, database persistence, automated testing and reliable software delivery.",
+    problem:
+      "Traditional portfolio websites showcase professional experience but rarely demonstrate the engineering practices behind building and maintaining an application. I wanted a publicly accessible project that demonstrated my transition from enterprise Angular development to React and full-stack engineering, while addressing application reliability, performance and free-tier hosting constraints.",
+    role: "Sole developer responsible for requirements, architecture, frontend and backend development, database design, testing, CI configuration, deployment and documentation.",
+    metrics: [
+      { value: "691", label: "frontend and backend tests passed in latest CI" },
+      { value: "33", label: "recorded manual deployment checks" },
+      { value: "100 KiB", label: "initial JS gzip budget enforced in CI" },
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Vite",
+      "React Router",
+      "Vitest",
+      "React Testing Library",
+      "Supertest",
+      "GitHub Actions",
+      "Render",
     ],
     highlights: [
-      "Shared TypeScript API contracts between the React client and Express server.",
-      "Searchable, paginated project API with ETag caching and request cancellation.",
-      "Bundled project data renders instantly while the free-tier API cold-starts.",
-      "CI runs lint, type checks, tests and performance budgets on every push.",
+      "Built a modular React application with shared components, custom hooks, routing and accessible UI states.",
+      "Implemented server-side pagination, URL-based state, search and filtering, with request cancellation and stale-response protection.",
+      "Developed layered Express REST APIs with validation, controllers, services and repositories.",
+      "Implemented MongoDB persistence, schema validation, unique indexes and idempotent contact API requests.",
+      "Added security middleware, HTTP caching, error recovery and health endpoints.",
+      "Established automated testing, performance budgets and GitHub Actions quality checks.",
     ],
-    metrics: [
-      { value: "760+", label: "automated tests" },
-      { value: "33", label: "production checks passed" },
-      { value: "100 KiB", label: "gzip JavaScript budget, enforced in CI" },
+    impact: [
+      "Delivered a publicly accessible application demonstrating frontend and backend engineering capabilities beyond Angular.",
+      "Enabled project content to render from bundled data without waiting for the free-tier backend to start.",
+      "Established repeatable quality verification through automated testing, CI checks and recorded deployment verification.",
+    ],
+    decisions: [
+      "Used shared TypeScript contracts alongside runtime validation to maintain API consistency across application boundaries.",
+      "Chose feature-specific React state, hooks and context instead of introducing an unnecessary global state library.",
+      "Bundled project data into the frontend to mitigate cold starts, with API-driven updates when the backend becomes available.",
+      "Separated backend business logic from persistence through repository interfaces to improve testability.",
+    ],
+    testing: [
+      "React component, custom hook, accessibility and navigation integration tests.",
+      "Express API tests covering validation, pagination, caching, security and failure scenarios.",
+      "Dedicated MongoDB integration tests for persistence, data integrity and concurrent idempotent requests.",
+      "Automated build-size enforcement and manual deployment verification.",
+    ],
+    nextSteps: [
+      "Introduce automated real-browser end-to-end testing with Playwright.",
+      "Add production error monitoring, real-user performance metrics and alerting.",
     ],
     repositoryUrl:
       "https://github.com/AkankshaakGupta/akanksha-gupta-portfolio",
@@ -351,21 +385,20 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     context: "Verifone · Team effort",
     facts: {
       company: "Verifone",
-      role: "Developer on the team",
+      role: "Frontend engineer",
       status: "Completed",
     },
     description:
       "Helped my team cut the open bug count from about 500 to 10, deploying twice a day while holding to code-quality and testing standards.",
     problem:
       "The enterprise portal had accumulated about 500 open defects, creating a substantial triage and regression-testing burden. Clearing the backlog required balancing rapid defect resolution with application stability, code quality and QA verification.",
-    role: "Contributed as a frontend developer responsible for defect resolution, multi-environment verification and cross-team collaboration.",
+    role: "Contributed as a frontend engineer responsible for defect resolution and cross-team collaboration.",
     metrics: [{ value: "~500 → 10", label: "open bugs, as a team" }],
     technologies: ["Angular", "TypeScript"],
     highlights: [
       "Investigated and resolved Angular and TypeScript defects.",
       "Verified fixes locally and across development and QA environments.",
       "Participated in twice-daily deployments to accelerate QA feedback.",
-      "Maintained the team's coding and testing standards throughout the sprint.",
       "Collaborated with other teams and helped teammates resolve technical blockers.",
     ],
     impact: [
@@ -374,9 +407,9 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Supported release confidence through frequent QA verification and consistent quality practices.",
     ],
     decisions: [
-      "Favoured frequent, smaller deployments over large bundled releases to make regressions easier to isolate.",
-      "Protected code quality instead of prioritising defect closure counts at the expense of maintainability.",
-      "Validated fixes across multiple environments rather than relying solely on local behaviour.",
+      "Chose twice-daily small deployments over bundled releases, trading extra release overhead for regressions that were easier to isolate.",
+      "Put maintainability ahead of closure counts, even where a quicker patch would have closed a defect sooner.",
+      "Spent extra time on dev and QA checks instead of closing fixes on local behaviour alone, to avoid reopened defects.",
     ],
     nextSteps: [
       "Introduce structured defect categorisation and root-cause analysis to identify recurring failure patterns.",
