@@ -22,8 +22,7 @@ import { CONTACT_EMAIL, RESUME_URL } from "./data/contact";
 
 const GITHUB_URL = "https://github.com/AkankshaakGupta";
 const LINKEDIN_URL = "https://www.linkedin.com/in/akanksha-gupta-659998244/";
-const REPOSITORY_URL =
-  "https://github.com/AkankshaakGupta/akanksha-gupta-portfolio";
+const REPOSITORY_URL = "https://github.com/AkankshaakGupta/fullstack-portfolio";
 
 const jobs: Job[] = [
   {

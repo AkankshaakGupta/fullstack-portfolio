@@ -267,8 +267,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Introduce automated real-browser end-to-end testing with Playwright.",
       "Add production error monitoring, real-user performance metrics and alerting.",
     ],
-    repositoryUrl:
-      "https://github.com/AkankshaakGupta/akanksha-gupta-portfolio",
+    repositoryUrl: "https://github.com/AkankshaakGupta/fullstack-portfolio",
     liveUrl: "https://akanksha-gupta-portfolio-1.onrender.com/",
   },
   {
