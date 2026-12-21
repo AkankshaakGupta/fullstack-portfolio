@@ -78,7 +78,7 @@ describe("Application — homepage", () => {
     ).toHaveAttribute("href", `${window.location.origin}/`);
   });
 
-  it("lists evidence-backed soft skills", () => {
+  it("lists case-study tools and links experience to case studies", () => {
     fetchMock.mockResolvedValueOnce(
       jsonResponse(createProjectPage([], { pageSize: HOME_PAGE_SIZE })),
     );
@@ -86,7 +86,7 @@ describe("Application — homepage", () => {
     renderApplication();
 
     const group = screen
-      .getByRole("heading", { level: 3, name: "Soft skills" })
+      .getByRole("heading", { level: 3, name: "Testing & quality" })
       .closest("article") as HTMLElement;
 
     expect(
@@ -95,12 +95,29 @@ describe("Application — homepage", () => {
         .map((item) => item.textContent),
     ).toEqual(
       expect.arrayContaining([
-        "Ownership & Accountability",
-        "Quality Orientation",
-        "User-Centric Thinking",
-        "Cross-Functional Collaboration",
+        "Spectator",
+        "React Testing Library",
+        "Supertest",
+        "Maven",
       ]),
     );
+    expect(
+      screen.queryByRole("heading", { level: 3, name: "Soft skills" }),
+    ).not.toBeInTheDocument();
+
+    const experience = screen.getByRole("region", { name: "Experience" });
+
+    expect(
+      within(experience).getByRole("heading", {
+        level: 3,
+        name: "Career break · Gurugram, India",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(experience)
+        .getAllByRole("link", { name: /^Case study/ })
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(expect.arrayContaining(["/projects/1", "/projects/2"]));
   });
 
   it("leads At a glance with the rating and on-time delivery figures", () => {
@@ -178,7 +195,7 @@ describe("Application — homepage", () => {
     expect(screen.queryByText("Loading projects...")).not.toBeInTheDocument();
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "/api/projects/page?page=1&pageSize=2&search=&technology=All",
+      "/api/projects/page?page=1&pageSize=4&search=&technology=All",
       expect.objectContaining({
         signal: expect.any(AbortSignal),
       }),

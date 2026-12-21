@@ -100,7 +100,7 @@ it("provides reload and navigation recovery for a rejected lazy import", async (
   expect(fetchMock).toHaveBeenCalledTimes(1);
 
   expect(fetchMock).toHaveBeenCalledWith(
-    "/api/projects/page?page=1&pageSize=2&search=&technology=All",
+    "/api/projects/page?page=1&pageSize=4&search=&technology=All",
     expect.objectContaining({
       signal: expect.any(AbortSignal),
     }),

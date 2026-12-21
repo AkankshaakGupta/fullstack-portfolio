@@ -80,6 +80,64 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
   },
   {
     id: 2,
+    title: "Transaction List Optimization",
+    context: "Verifone · Product feature",
+    facts: {
+      company: "Verifone",
+      role: "Frontend engineer",
+      status: "In production",
+    },
+    description:
+      "Optimized enterprise transaction browsing with user-level, hierarchy-aware retrieval and entity-based search for the paginated transaction list, so users with very large merchant structures aren't served unnecessarily broad transaction requests.",
+    problem:
+      "Verifone's enterprise payment portal supports hierarchical business structures, and a single user can have access to thousands of entities. Loading every transaction for such a user by default could mean expensive API requests, heavier database processing, larger responses and a slower experience. But making filters mandatory for everyone would add needless friction for users with smaller structures. The challenge was an adaptive workflow that balanced usability and performance based on how many entities the logged-in user has.",
+    role: "Owned the frontend implementation of the conditional, hierarchy-aware transaction retrieval flow in the Angular portal.",
+    metrics: [
+      {
+        value: "10,000",
+        label: "entities per user before the list needs narrowing",
+      },
+      {
+        value: "1",
+        label: "required selection for larger accounts: a child entity",
+      },
+      {
+        value: "4",
+        label: "distinct states: informational, loading, empty, error",
+      },
+    ],
+    diagram: {
+      src: "/images/transaction-list-flow.svg",
+      alt: "Transaction list flow. When a user opens the transaction list, a user with up to 10,000 entities gets the paginated list loaded directly. A user with more than 10,000 entities sees a message asking them to select a child entity, with the date set to today; once a child entity is selected, the filtered, paginated list is shown.",
+      caption: "Simplified flow. Select the diagram to open it full size.",
+    },
+    technologies: ["Angular", "TypeScript", "REST APIs"],
+    highlights: [
+      "Implemented user-level transaction retrieval that loads the paginated list directly for users with 10,000 entities or fewer.",
+      "For users with more, withheld the list until they selected a specific child entity, with the date defaulting to today.",
+      "Added an informational message that guides users toward selecting a child entity.",
+      "Integrated entity-type and entity-name search and selected-entity grouping with the paginated list.",
+      "Kept informational, loading, empty-result and error states distinct.",
+    ],
+    impact: [
+      "Prevented broad, expensive transaction retrieval for users with more than 10,000 entities.",
+      "Kept browsing direct for smaller hierarchies, so one workflow serves both large and small accounts.",
+      "Guided larger accounts toward more targeted, meaningful transaction searches.",
+    ],
+    decisions: [
+      "Loaded transactions conditionally per user rather than always, to avoid broad requests for users with very large hierarchies.",
+      "Used an entity-count threshold instead of mandatory filters for everyone, so smaller accounts keep direct access while expensive cases stay controlled.",
+      "Required a specific child entity for larger accounts and defaulted the date to today, narrowing each request with only one extra step for the user.",
+      "Showed an informational message instead of an empty table, so users don't mistake withheld results for no transactions.",
+      "Kept both paths on backend pagination, so the new flow never pulled full result sets into the browser.",
+    ],
+    nextSteps: [
+      "Make the 10,000-entity threshold configurable rather than fixed, so it can be tuned per environment.",
+      "Track how often larger accounts see the message, to check the threshold against real usage.",
+    ],
+  },
+  {
+    id: 3,
     title: "Runtime Configuration Manager",
     context: "Verifone · Internal tooling",
     facts: {
@@ -146,64 +204,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Add schema-based configuration validation, version history and rollback to strengthen configuration integrity and recovery.",
     ],
   },
-  {
-    id: 3,
-    title: "Transaction List Optimization",
-    context: "Verifone · Product feature",
-    facts: {
-      company: "Verifone",
-      role: "Frontend engineer",
-      status: "In production",
-    },
-    description:
-      "Optimized enterprise transaction browsing with user-level, hierarchy-aware retrieval and entity-based search for the paginated transaction list, so users with very large merchant structures aren't served unnecessarily broad transaction requests.",
-    problem:
-      "Verifone's enterprise payment portal supports hierarchical business structures, and a single user can have access to thousands of entities. Loading every transaction for such a user by default could mean expensive API requests, heavier database processing, larger responses and a slower experience. But making filters mandatory for everyone would add needless friction for users with smaller structures. The challenge was an adaptive workflow that balanced usability and performance based on how many entities the logged-in user has.",
-    role: "Owned the frontend implementation of the conditional, hierarchy-aware transaction retrieval flow in the Angular portal.",
-    metrics: [
-      {
-        value: "10,000",
-        label: "entities per user before the list needs narrowing",
-      },
-      {
-        value: "1",
-        label: "required selection for larger accounts: a child entity",
-      },
-      {
-        value: "4",
-        label: "distinct states: informational, loading, empty, error",
-      },
-    ],
-    diagram: {
-      src: "/images/transaction-list-flow.svg",
-      alt: "Transaction list flow. When a user opens the transaction list, a user with up to 10,000 entities gets the paginated list loaded directly. A user with more than 10,000 entities sees a message asking them to select a child entity, with the date set to today; once a child entity is selected, the filtered, paginated list is shown.",
-      caption: "Simplified flow. Select the diagram to open it full size.",
-    },
-    technologies: ["Angular", "TypeScript", "REST APIs"],
-    highlights: [
-      "Implemented user-level transaction retrieval that loads the paginated list directly for users with 10,000 entities or fewer.",
-      "For users with more, withheld the list until they selected a specific child entity, with the date defaulting to today.",
-      "Added an informational message that guides users toward selecting a child entity.",
-      "Integrated entity-type and entity-name search and selected-entity grouping with the paginated list.",
-      "Kept informational, loading, empty-result and error states distinct.",
-    ],
-    impact: [
-      "Prevented broad, expensive transaction retrieval for users with more than 10,000 entities.",
-      "Kept browsing direct for smaller hierarchies, so one workflow serves both large and small accounts.",
-      "Guided larger accounts toward more targeted, meaningful transaction searches.",
-    ],
-    decisions: [
-      "Loaded transactions conditionally per user rather than always, to avoid broad requests for users with very large hierarchies.",
-      "Used an entity-count threshold instead of mandatory filters for everyone, so smaller accounts keep direct access while expensive cases stay controlled.",
-      "Required a specific child entity for larger accounts and defaulted the date to today, narrowing each request with only one extra step for the user.",
-      "Showed an informational message instead of an empty table, so users don't mistake withheld results for no transactions.",
-      "Kept both paths on backend pagination, so the new flow never pulled full result sets into the browser.",
-    ],
-    nextSteps: [
-      "Make the 10,000-entity threshold configurable rather than fixed, so it can be tuned per environment.",
-      "Track how often larger accounts see the message, to check the threshold against real usage.",
-    ],
-  },
+
   {
     id: 4,
     title: "Full-Stack Developer Portfolio",

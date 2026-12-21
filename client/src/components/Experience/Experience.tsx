@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import "./Experience.css";
 
 export type Job = {
@@ -6,7 +7,13 @@ export type Job = {
   role: string;
   company: string;
   impact: string;
+  highlights?: readonly JobHighlight[];
   stack?: string;
+};
+
+export type JobHighlight = {
+  text: string;
+  projectId?: number;
 };
 
 export type Strength = {
@@ -17,13 +24,13 @@ export type Strength = {
 
 type ExperienceProps = {
   jobs: readonly Job[];
-  strengths: readonly Strength[];
+  strengths?: readonly Strength[];
   recognition?: readonly string[];
 };
 
 export function Experience({
   jobs,
-  strengths,
+  strengths = [],
   recognition = [],
 }: ExperienceProps) {
   if (jobs.length === 0 && strengths.length === 0) {
@@ -52,6 +59,26 @@ export function Experience({
                     {job.role} · {job.company}
                   </h3>
                   <p>{job.impact}</p>
+                  {job.highlights && job.highlights.length > 0 && (
+                    <ul className="experience-highlights">
+                      {job.highlights.map((highlight) => (
+                        <li key={highlight.text}>
+                          {highlight.text}
+                          {highlight.projectId !== undefined && (
+                            <>
+                              {" "}
+                              <Link to={`/projects/${highlight.projectId}`}>
+                                Case study
+                                <span className="visually-hidden">
+                                  : {highlight.text}
+                                </span>
+                              </Link>
+                            </>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {job.stack && <p className="experience-stack">{job.stack}</p>}
                 </li>
               ))}

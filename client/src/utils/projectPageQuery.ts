@@ -4,8 +4,8 @@ import {
   type ProjectTechnologyFilter,
 } from "@portfolio/contracts";
 
-// The homepage shows two cards per page; the API keeps its own default.
-export const HOME_PAGE_SIZE = 2;
+// The homepage shows four cards per page; the API keeps its own default.
+export const HOME_PAGE_SIZE = 4;
 
 function parsePositiveInteger(
   value: string | null,

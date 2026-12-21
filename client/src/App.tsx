@@ -1,11 +1,7 @@
 import { Header } from "./components/Header/Header";
 import { Hero } from "./components/Hero/Hero";
 import { AtAGlance } from "./components/AtAGlance/AtAGlance";
-import {
-  Experience,
-  type Job,
-  type Strength,
-} from "./components/Experience/Experience";
+import { Experience, type Job } from "./components/Experience/Experience";
 import { BuildProof } from "./components/BuildProof/BuildProof";
 import { Footer } from "./components/Footer/Footer";
 import { FeaturedWork } from "./components/FeaturedWork/FeaturedWork";
@@ -33,12 +29,56 @@ const RESUME_URL = "/Akanksha_Gupta_Resume.pdf";
 
 const jobs: Job[] = [
   {
+    id: "career-break",
+    dates: "Mar 2026 – Present",
+    role: "Career break",
+    company: "Gurugram, India",
+    impact:
+      "Deepening React and Node.js skills, building and deploying this full-stack portfolio (React, Express, MongoDB) in Dec 2026, and contributing to open-source projects.",
+    highlights: [
+      {
+        text: "Built and deployed this portfolio with 691 tests in CI.",
+        projectId: 4,
+      },
+    ],
+    stack: "React · Node.js · Express · MongoDB · Vitest · GitHub Actions",
+  },
+  {
     id: "verifone",
     dates: "Jun 2022 – Feb 2026",
     role: "Software Development Engineer I → II",
     company: "Verifone",
     impact:
-      "Owned frontend delivery of Multiple Partial Capture for merchant-facing, white-label payment apps, and fixed theming across 3–4 customer brands. Raised one module's UI automation coverage from 0% to about 90%. Coordinated sprint planning and code reviews during the technical lead's extended leave as the team grew from 5 to 10–12 engineers, and shipped Angular i18n and Jenkins releases.",
+      "Frontend engineer on Verifone Central, the Angular merchant and payments portal.",
+    highlights: [
+      {
+        text: "Owned frontend delivery of Multiple Partial Capture, letting merchants capture one authorization in 2–99 sequential steps.",
+        projectId: 1,
+      },
+      {
+        text: "Built user-level transaction retrieval that avoids broad requests for accounts with more than 10,000 entities.",
+        projectId: 2,
+      },
+      {
+        text: "Extended the internal Configuration Manager and built runtime S3 configuration loading for the portal (staged for release).",
+        projectId: 3,
+      },
+      {
+        text: "Delivered the US English version, a new language and theming fixes across 3–4 white-labeled brands.",
+        projectId: 5,
+      },
+      {
+        text: "Raised one module's UI automation coverage from 0% to ~90%.",
+        projectId: 6,
+      },
+      {
+        text: "Helped cut the portal's open bug count from about 500 to 10 in a team hackathon.",
+        projectId: 7,
+      },
+      {
+        text: "Coordinated sprint planning and code reviews during the technical lead's extended leave as the team grew from 5 to 10–12 engineers, and shipped Angular i18n and Jenkins releases.",
+      },
+    ],
     stack:
       "Angular · TypeScript · RxJS · Jest · Selenium · Node.js · AWS S3 · Jenkins",
   },
@@ -126,12 +166,28 @@ const skillGroups: SkillGroup[] = [
   {
     id: "core-frontend",
     title: "Core frontend",
-    skills: ["Angular", "TypeScript", "JavaScript", "RxJS", "HTML5", "CSS3"],
+    skills: [
+      "Angular",
+      "TypeScript",
+      "JavaScript",
+      "RxJS",
+      "Angular Material",
+      "HTML5",
+      "CSS3",
+      "SCSS",
+    ],
   },
   {
     id: "react-ui",
     title: "React & UI development",
-    skills: ["React", "Component Design", "Responsive Design", "CSS Modules"],
+    skills: [
+      "React",
+      "React Router",
+      "Vite",
+      "Component Design",
+      "Responsive Design",
+      "SCSS Modules",
+    ],
   },
   {
     id: "backend-cloud",
@@ -143,6 +199,7 @@ const skillGroups: SkillGroup[] = [
       "REST APIs",
       "AWS S3",
       "Jenkins CI/CD",
+      "GitHub Actions",
     ],
   },
   {
@@ -150,8 +207,12 @@ const skillGroups: SkillGroup[] = [
     title: "Testing & quality",
     skills: [
       "Jest",
+      "Spectator",
       "Vitest",
+      "React Testing Library",
+      "Supertest",
       "Selenium (Java)",
+      "Maven",
       "Postman",
       "Accessibility (ARIA)",
     ],
@@ -159,47 +220,14 @@ const skillGroups: SkillGroup[] = [
   {
     id: "engineering",
     title: "Engineering practices",
-    skills: ["Git", "Feature Flags", "RBAC", "Angular i18n", "Code Reviews"],
-  },
-  {
-    id: "soft-skills",
-    title: "Soft skills",
     skills: [
-      "Ownership & Accountability",
-      "Problem-Solving",
-      "Quality Orientation",
-      "Attention to Detail",
-      "User-Centric Thinking",
-      "Cross-Functional Collaboration",
-      "Technical Communication",
-      "Team Leadership",
-      "Sprint Planning",
-      "Adaptability",
-      "Continuous Learning",
+      "Git",
+      "Feature Flags",
+      "RBAC",
+      "Angular i18n",
+      "Crowdin",
+      "Code Reviews",
     ],
-  },
-];
-
-const strengths: Strength[] = [
-  {
-    id: "ownership",
-    title: "Feature ownership",
-    description: "Frontend development from requirements through testing.",
-  },
-  {
-    id: "enterprise-ui",
-    title: "Enterprise UI",
-    description: "Shared UI components and complex transaction workflows.",
-  },
-  {
-    id: "performance",
-    title: "Performance",
-    description: "Transaction search, filtering, and pagination improvements.",
-  },
-  {
-    id: "collaboration",
-    title: "Collaboration",
-    description: "Backend coordination, code reviews, and sprint delivery.",
   },
 ];
 
@@ -258,11 +286,7 @@ function App() {
             repositoryUrl={REPOSITORY_URL}
           />
 
-          <Experience
-            jobs={jobs}
-            strengths={strengths}
-            recognition={recognition}
-          />
+          <Experience jobs={jobs} recognition={recognition} />
 
           <OpenSource contributions={contributions} />
 

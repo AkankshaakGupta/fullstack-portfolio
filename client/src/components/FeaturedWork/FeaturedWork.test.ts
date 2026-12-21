@@ -315,14 +315,14 @@ describe("FeaturedWork — pagination", () => {
       screen.getByRole("combobox", {
         name: "Projects per page",
       }),
-      "4",
+      "6",
     );
 
     expect(await screen.findByText("Page 1 of 1")).toBeInTheDocument();
 
     expect(getSearchParams().has("page")).toBe(false);
 
-    expect(getSearchParams().get("pageSize")).toBe("4");
+    expect(getSearchParams().get("pageSize")).toBe("6");
   });
 
   it("supports recovery from an out-of-range page", async () => {

@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { Experience } from "./Experience";
 
 const strengths = [{ id: "a", title: "Ownership", description: "End to end." }];
@@ -24,7 +25,21 @@ describe("Experience", () => {
   });
 
   it("shows the job timeline once jobs are added", () => {
-    render(<Experience jobs={jobs} strengths={strengths} />);
+    render(
+      <MemoryRouter>
+        <Experience
+          jobs={[
+            {
+              ...jobs[0],
+              highlights: [
+                { text: "Shipped a feature.", projectId: 4 },
+                { text: "Led reviews." },
+              ],
+            },
+          ]}
+        />
+      </MemoryRouter>,
+    );
 
     expect(
       screen.getByRole("heading", { level: 2, name: "Experience" }),
@@ -35,6 +50,11 @@ describe("Experience", () => {
         name: "Frontend Engineer · Example Co",
       }),
     ).toBeInTheDocument();
+    expect(screen.getByText("Led reviews.")).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Case study: Shipped a feature." }),
+    ).toHaveAttribute("href", "/projects/4");
+    expect(screen.queryByRole("list", { name: "Strengths" })).toBeNull();
   });
 
   it("lists recognition under the job timeline when provided", () => {
