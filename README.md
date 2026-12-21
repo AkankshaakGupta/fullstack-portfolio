@@ -14,12 +14,11 @@ A full-stack developer portfolio built with React, TypeScript, Express and Mongo
 
 ## Features
 
-- Searchable, filterable and paginated project collection with URL-based filter state.
-- Project detail pages with results and source links.
-- Contact form with client and server validation, persisted to MongoDB.
+- Paginated case studies with URL-based page state, backed by a project API that also supports search and technology filtering.
+- Case study pages with problem, role, decisions, impact and source links, plus previous/next navigation.
 - Light, dark and system themes.
 - Request cancellation, retry handling and route-level error recovery.
-- Accessible navigation and form feedback.
+- Accessible navigation: keyboard support, route focus management, contrast and reduced motion.
 
 ## Architecture
 
