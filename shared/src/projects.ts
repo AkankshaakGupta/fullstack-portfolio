@@ -8,17 +8,17 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
   {
     id: 1,
     title: "Multiple Partial Capture",
-    context: "Verifone · Production",
+    context: "Verifone · Product feature",
     facts: {
       company: "Verifone",
       role: "Frontend engineer",
       status: "In production",
     },
     description:
-      "Payment feature at Verifone that lets merchants capture one card authorization in 2–99 sequential steps. Started as one customer’s request and shipped as a platform feature merchants can switch on or off.",
+      "Built the frontend for a Verifone payment feature that lets merchants capture one card authorization in 2–99 sequential steps. It started as one customer’s request and shipped as a platform feature merchants can switch on or off.",
     problem:
-      "The payment workflow allowed only one full capture per authorization, which didn’t fit merchants who fulfil orders in stages. One customer needed to capture payments progressively, so we built it as a platform feature rather than a one-off. The frontend had to handle sequential captures, remaining-balance checks, duplicate submissions and transaction-state sync without breaking the full-capture flow.",
-    role: "Owned the frontend end to end, from requirement analysis and technical discussions through development, testing and production release, working with Product Management, UX, Backend and Architecture.",
+      "The payment workflow allowed only one full capture per authorization, which didn’t fit merchants who fulfill orders in stages. One customer needed to capture payments progressively, so we built it as a platform feature rather than a one-off. The frontend had to handle sequential captures, remaining-balance checks, duplicate submissions and transaction-state sync without breaking the full-capture flow.",
+    role: "Owned the frontend end to end, from requirement analysis to production release, working with Product Management, UX, Backend and Architecture.",
     metrics: [
       { value: "2–99", label: "captures per authorization" },
       { value: "4", label: "payment actions: capture, void, refund, reversal" },
@@ -50,18 +50,18 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Made the feature switchable per merchant through environment-based feature flags, and gated payment actions with role-based permission checks and route guards.",
     ],
     impact: [
-      "Delivered the capability the customer asked for.",
+      "Let the originating customer capture payments progressively in production.",
       "Released it as a platform feature any merchant can switch on, instead of a customer-specific build.",
       "Gave merchants a way to collect payment in stages as orders are fulfilled.",
       "Added the new workflow without breaking full capture.",
     ],
     decisions: [
-      "Built capture rows with a dynamic FormArray, so the number of captures isn’t hard-coded.",
-      "Unlocked capture rows one at a time, so captures always run in sequence.",
-      "Guarded each capture while its request was in flight, so it couldn’t be sent twice.",
-      "Rebuilt transaction state from backend event logs rather than trusting local UI state.",
-      "Shipped one platform feature with per-merchant feature flags instead of a customer-specific build.",
-      "Kept the full-capture workflow intact alongside the new one to limit regression risk.",
+      "Built capture rows with a dynamic FormArray so the number of captures isn’t hard-coded, at the cost of more complex form state to validate and keep in sync.",
+      "Unlocked capture rows one at a time, trading parallel entry for captures that always run in sequence.",
+      "Guarded each capture while its request was in flight so it couldn’t be sent twice, accepting a brief wait before the next action.",
+      "Rebuilt transaction state from backend event logs rather than trusting local UI state, accepting extra requests to keep the backend as the source of truth.",
+      "Shipped one platform feature with per-merchant feature flags instead of a customer-specific build, taking on flag handling and testing with the feature both on and off.",
+      "Kept the full-capture workflow intact alongside the new one to limit regression risk, accepting two workflows to maintain.",
     ],
     testing: [
       "Form validation: zero, negative and excess capture amounts.",
@@ -82,7 +82,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
   {
     id: 2,
     title: "Runtime Configuration Manager",
-    context: "Verifone · Staged",
+    context: "Verifone · Internal tooling",
     facts: {
       company: "Verifone",
       role: "Full-stack engineer",
@@ -150,13 +150,12 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     nextSteps: [
       "Release the staged integration through a controlled production rollout, validating environment isolation, startup behavior and fallback reliability.",
       "Add schema-based configuration validation, version history and rollback to strengthen configuration integrity and recovery.",
-      "Balance configuration freshness and startup performance with controlled cache revalidation and production monitoring.",
     ],
   },
   {
     id: 3,
     title: "Transaction List Optimization",
-    context: "Verifone · Production",
+    context: "Verifone · Product feature",
     facts: {
       company: "Verifone",
       role: "Frontend engineer",
@@ -174,8 +173,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       },
       {
         value: "1",
-        label:
-          "required selection for larger accounts: a child entity, with the date defaulting to today",
+        label: "required selection for larger accounts: a child entity",
       },
       {
         value: "4",
@@ -201,7 +199,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Prevented unnecessarily broad transaction retrieval for users with more than 10,000 entities.",
       "Kept browsing frictionless for users with smaller hierarchies.",
       "Guided users toward more targeted, meaningful transaction searches.",
-      "Balanced enterprise scale with everyday usability.",
+      "Let one workflow serve both very large and small merchant hierarchies.",
       "Reduced exposure to expensive transaction queries through controlled retrieval.",
     ],
     decisions: [
@@ -219,7 +217,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
   {
     id: 4,
     title: "Full-Stack Developer Portfolio",
-    context: "Personal project · Live",
+    context: "Personal project · Full-stack app",
     facts: {
       company: "Personal project",
       role: "Full-stack engineer",
@@ -258,9 +256,9 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Established automated testing, performance budgets and GitHub Actions quality checks.",
     ],
     impact: [
-      "Delivered a publicly accessible application demonstrating frontend and backend engineering capabilities beyond Angular.",
+      "Gave reviewers a live app and public source code showing React, Express and MongoDB work beyond Angular.",
       "Enabled project content to render from bundled data without waiting for the free-tier backend to start.",
-      "Established repeatable quality verification through automated testing, CI checks and recorded deployment verification.",
+      "Every push runs 691 tests and the 100 KiB JavaScript budget check in CI, flagging regressions on the commit that caused them.",
     ],
     decisions: [
       "Shared TypeScript contracts between client and server, backed by runtime validation, accepting a shared package in every build so contract mismatches fail at compile time.",
@@ -285,7 +283,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
   {
     id: 5,
     title: "Multi-language, Multi-brand Portal",
-    context: "Verifone · Production",
+    context: "Verifone · Localization and theming",
     facts: {
       company: "Verifone",
       role: "Frontend engineer",
@@ -315,8 +313,8 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Built responsive Angular Material and SCSS screens from Figma handoffs, with OnPush change detection.",
     ],
     decisions: [
-      "Fixed brand defects through the theme's CSS variables instead of per-brand style overrides, so one stylesheet serves every brand.",
-      "Let layouts flex and wrap for longer translations instead of shortening the translated text.",
+      "Fixed brand defects through the theme's CSS variables instead of per-brand style overrides, so one stylesheet serves every brand, though brand-specific edge cases must fit the shared variables.",
+      "Let layouts flex and wrap for longer translations instead of shortening the translated text, giving up pixel-exact alignment across languages.",
       "Checked each screen in every locale and brand before release, spending more testing time per change instead of relying on spot checks.",
     ],
     impact: [
@@ -332,7 +330,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
   {
     id: 6,
     title: "UI Test Automation",
-    context: "Verifone · QA automation",
+    context: "Verifone · Test automation",
     facts: {
       company: "Verifone",
       role: "Frontend engineer",
@@ -342,7 +340,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Raised one portal module's UI automation coverage from 0% to ~90% with Java Selenium tests, and wrote Jest and Spectator unit tests to the team's ~85% coverage target.",
     problem:
       "One enterprise portal module had no automated UI tests, leaving regression verification dependent on manual testing. This limited repeatable feedback during development and increased the risk of UI regressions going undetected before release.",
-    role: "Expanded automated regression coverage in collaboration with the QA automation team while taking responsibility for unit testing and end-to-end verification of the Angular feature.",
+    role: "Wrote the module's Selenium regression tests with the QA automation team, plus unit tests and end-to-end checks for my Angular features.",
     metrics: [
       { value: "0% → ~90%", label: "UI automation coverage for one module" },
       { value: "~85%", label: "unit test coverage target worked to" },
@@ -365,11 +363,11 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     impact: [
       "Increased UI automation coverage from 0% to ~90% for one portal module.",
       "Established repeatable regression checks, reducing dependence on manual verification for covered scenarios.",
-      "Provided an additional layer of automated validation to support QA handoffs and release confidence.",
+      "Gave the QA team automated checks for the module's covered flows instead of a fully manual pass.",
     ],
     decisions: [
-      "Extended the QA automation team's Maven framework instead of introducing a separate testing framework, supporting maintainability and shared ownership.",
-      "Used browser-level automation for end-to-end behavior and unit tests for more granular validation, API response handling and conditional UI logic.",
+      "Extended the QA automation team's Maven framework instead of introducing a separate one, accepting its conventions in exchange for maintainability and shared ownership.",
+      "Kept slower browser-level tests for end-to-end behavior and used faster unit tests for granular validation, API response handling and conditional UI logic.",
       "Verified each feature end to end before QA handoff, spending developer time up front instead of relying only on downstream testing.",
     ],
     nextSteps: [
@@ -380,14 +378,14 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
   {
     id: 7,
     title: "Bug-Reduction Hackathon",
-    context: "Verifone · Team effort",
+    context: "Verifone · Team hackathon",
     facts: {
       company: "Verifone",
       role: "Frontend engineer",
       status: "Completed",
     },
     description:
-      "Helped my team cut the open bug count from about 500 to 10, deploying twice a day while holding to code-quality and testing standards.",
+      "Helped cut the team's open bug count from about 500 to 10, deploying twice a day while holding to code-quality and testing standards.",
     problem:
       "The enterprise portal had accumulated about 500 open defects, creating a substantial triage and regression-testing burden. Clearing the backlog required balancing rapid defect resolution with application stability, code quality and QA verification.",
     role: "Contributed as a frontend engineer responsible for defect resolution and cross-team collaboration.",
@@ -411,7 +409,6 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     nextSteps: [
       "Introduce structured defect categorization and root-cause analysis to identify recurring failure patterns.",
       "Convert recurring defects into automated regression tests integrated into CI quality gates.",
-      "Track defect arrival rates, severity, reopening rates and backlog thresholds to identify emerging quality risks earlier.",
     ],
   },
 ];
