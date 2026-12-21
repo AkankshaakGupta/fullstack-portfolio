@@ -5,6 +5,7 @@ import { ProjectMetrics } from "../components/ProjectCard/ProjectMetrics";
 import { StatusMessage } from "../components/ui/StatusMessage/StatusMessage";
 import { RouteMetadata } from "../components/RouteMetadata/RouteMetadata";
 import { bundledProjects } from "../data/bundledProjects";
+import { CONTACT_EMAIL, RESUME_URL } from "../data/contact";
 
 type ProjectDetailsProps = {
   id: string;
@@ -96,6 +97,33 @@ function ProjectPager({ projectId, returnSearch }: ProjectPagerProps) {
         </Link>
       )}
     </nav>
+  );
+}
+
+// Gives a reader who finished the case study a direct way to get in touch.
+function ProjectContactStrip() {
+  return (
+    <aside
+      className="project-contact"
+      aria-labelledby="project-contact-heading"
+    >
+      <h2 id="project-contact-heading">Hiring a frontend engineer?</h2>
+      <p>I'm available immediately, in Gurugram, Delhi NCR or remote.</p>
+      <div className="project-contact-actions">
+        <a href={`mailto:${CONTACT_EMAIL}`} className="project-contact-primary">
+          Email me
+        </a>
+        <a
+          href={RESUME_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="work-external-link"
+        >
+          Download résumé (PDF){" "}
+          <span className="visually-hidden">(opens in a new tab)</span>
+        </a>
+      </div>
+    </aside>
   );
 }
 
@@ -300,6 +328,8 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
             title="What I'd do next"
             items={state.project.nextSteps}
           />
+
+          <ProjectContactStrip />
 
           <ProjectPager
             projectId={state.project.id}

@@ -61,7 +61,8 @@ export function Hero({
             />
           )}
           <p className={styles.greeting}>
-            {name} · {role}
+            <span className={styles.greetingName}>{name} · </span>
+            {role}
           </p>
         </div>
 

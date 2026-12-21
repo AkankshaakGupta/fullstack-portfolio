@@ -151,6 +151,11 @@
 }
 
 @media (max-width: 600px) {
+  /* The header already shows the name on small screens. */
+  .greetingName {
+    display: none;
+  }
+
   .photo {
     width: 64px;
     height: 64px;

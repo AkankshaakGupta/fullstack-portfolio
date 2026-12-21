@@ -18,14 +18,12 @@ import { Contact } from "./components/Contact/Contact";
 import { RouteMetadata } from "./components/RouteMetadata/RouteMetadata";
 import "./App.css";
 
+import { CONTACT_EMAIL, RESUME_URL } from "./data/contact";
+
 const GITHUB_URL = "https://github.com/AkankshaakGupta";
-const CONTACT_EMAIL = "akankshaak.gupta@gmail.com";
 const LINKEDIN_URL = "https://www.linkedin.com/in/akanksha-gupta-659998244/";
 const REPOSITORY_URL =
   "https://github.com/AkankshaakGupta/akanksha-gupta-portfolio";
-
-// Public résumé: trimmed copy, no phone number.
-const RESUME_URL = "/Akanksha_Gupta_Resume.pdf";
 
 const jobs: Job[] = [
   {

@@ -156,7 +156,7 @@ describe("ProjectDetailsContent — case study", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("links to the previous and next projects in card order", () => {
+  it("ends with a contact strip and links to the previous and next projects", () => {
     const ordered = [...bundledProjects].sort((a, b) => a.id - b.id);
     const [first, second, third] = ordered;
 
@@ -172,6 +172,17 @@ describe("ProjectDetailsContent — case study", () => {
     expect(
       within(pager).getByRole("link", { name: `Next project: ${third.title}` }),
     ).toHaveAttribute("href", `/projects/${third.id}`);
+
+    const contact = screen.getByRole("complementary", {
+      name: "Hiring a frontend engineer?",
+    });
+
+    expect(
+      within(contact).getByRole("link", { name: "Email me" }),
+    ).toHaveAttribute("href", "mailto:akankshaak.gupta@gmail.com");
+    expect(
+      within(contact).getByRole("link", { name: /Download résumé/ }),
+    ).toHaveAttribute("href", "/Akanksha_Gupta_Resume.pdf");
   });
 
   it("has no previous link on the first project", () => {
