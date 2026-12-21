@@ -492,4 +492,4 @@ page-load results and remaining performance issues.
 
 ### Final Status
 
-Production performance measurements are not recorded in the table above. The recorded manual production verification is documented in [deployment.md](deployment.md) and [project-summary.md](project-summary.md). Current desktop/mobile Lighthouse measurements should be captured separately before making numerical performance claims.
+Production performance measurements are not recorded in the table above. The recorded manual production verification is documented in [deployment.md](deployment.md). Current desktop/mobile Lighthouse measurements should be captured separately before making numerical performance claims.

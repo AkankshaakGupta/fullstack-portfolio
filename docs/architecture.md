@@ -8,7 +8,6 @@ This document describes the inspected implementation rather than a proposed rede
 - [Live portfolio](https://akanksha-gupta-portfolio-1.onrender.com/)
 - [Deployment documentation](deployment.md)
 - [Performance documentation](performance.md)
-- [Project summary](project-summary.md)
 
 ## 1. Architecture overview
 

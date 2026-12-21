@@ -3,7 +3,7 @@
 A full-stack developer portfolio built with React, TypeScript, Express and MongoDB.
 
 - **Live site:** [akanksha-gupta-portfolio-1.onrender.com](https://akanksha-gupta-portfolio-1.onrender.com/)
-- **Docs:** [Architecture](docs/architecture.md) · [Project API](docs/project-api.md) · [Deployment](docs/deployment.md) · [Performance](docs/performance.md) · [Security](docs/security.md) · [Handover](docs/final-handover.md)
+- **Docs:** [Architecture](docs/architecture.md) · [Project API](docs/project-api.md) · [Deployment](docs/deployment.md) · [Performance](docs/performance.md) · [Security](docs/security.md)
 
 ## Highlights
 

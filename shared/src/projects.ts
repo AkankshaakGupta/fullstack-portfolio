@@ -342,7 +342,6 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     ],
     nextSteps: [
       "Run critical UI regression tests automatically on pull requests and broader regression suites on scheduled nightly builds.",
-      "Track flaky tests and improve selector stability, synchronization and test-data isolation.",
       "Introduce targeted visual regression checks and API-mocked smoke tests for critical UI workflows.",
     ],
   },
@@ -358,19 +357,31 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     description:
       "Helped my team cut the open bug count from about 500 to 10, deploying twice a day while holding to code-quality and testing standards.",
     problem:
-      "The portal had a backlog of about 500 open bugs that the team needed to clear.",
-    role: "One of the developers on the team: fixed bugs, tested each fix locally and in the dev and QA environments, and worked with other teams to unblock fixes.",
+      "The enterprise portal had accumulated about 500 open defects, creating a substantial triage and regression-testing burden. Clearing the backlog required balancing rapid defect resolution with application stability, code quality and QA verification.",
+    role: "Contributed as a frontend developer responsible for defect resolution, multi-environment verification and cross-team collaboration.",
     metrics: [{ value: "~500 → 10", label: "open bugs, as a team" }],
     technologies: ["Angular", "TypeScript"],
-    decisions: [
-      "Kept code-quality and coding standards on every fix instead of trading them for speed.",
-      "Deployed twice a day so fixes reached QA quickly and could be checked in short cycles.",
-    ],
     highlights: [
-      "Fixed bugs and tested each fix locally, then in the dev and QA environments.",
-      "Deployed twice a day to fix, test and verify in short cycles.",
-      "Held every fix to the team's code-quality and coding standards.",
-      "Worked across teams and helped teammates to unblock fixes.",
+      "Investigated and resolved Angular and TypeScript defects.",
+      "Verified fixes locally and across development and QA environments.",
+      "Participated in twice-daily deployments to accelerate QA feedback.",
+      "Maintained the team's coding and testing standards throughout the sprint.",
+      "Collaborated with other teams and helped teammates resolve technical blockers.",
+    ],
+    impact: [
+      "Contributed to a team-wide reduction of about 98% in the open defect backlog.",
+      "Significantly narrowed the remaining defect triage and resolution scope.",
+      "Supported release confidence through frequent QA verification and consistent quality practices.",
+    ],
+    decisions: [
+      "Favoured frequent, smaller deployments over large bundled releases to make regressions easier to isolate.",
+      "Protected code quality instead of prioritising defect closure counts at the expense of maintainability.",
+      "Validated fixes across multiple environments rather than relying solely on local behaviour.",
+    ],
+    nextSteps: [
+      "Introduce structured defect categorisation and root-cause analysis to identify recurring failure patterns.",
+      "Convert recurring defects into automated regression tests integrated into CI quality gates.",
+      "Track defect arrival rates, severity, reopening rates and backlog thresholds to identify emerging quality risks earlier.",
     ],
   },
 ];
