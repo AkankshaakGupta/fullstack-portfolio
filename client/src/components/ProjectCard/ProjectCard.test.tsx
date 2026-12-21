@@ -229,7 +229,14 @@ describe("ProjectCard — results and links", () => {
       ...createReactProject(),
       metrics: [{ value: "40%", label: "faster page loads" }],
       repositoryUrl: "https://github.com/example/repo",
+      technologies: ["A", "B", "C", "D", "E", "F", "G", "H"],
     });
+
+    expect(
+      within(screen.getByRole("list", { name: "Project technologies" }))
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual(["A", "B", "C", "D", "E", "F", "+2 more"]);
 
     expect(screen.queryByText("40%")).not.toBeInTheDocument();
     expect(screen.queryByText("faster page loads")).not.toBeInTheDocument();

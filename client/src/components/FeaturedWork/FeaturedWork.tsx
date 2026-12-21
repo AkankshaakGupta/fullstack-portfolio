@@ -145,10 +145,10 @@ export function FeaturedWork({
     >
       <p className="work-eyebrow">Case studies</p>
 
-      <h2 id="work-heading">Problems solved, with results</h2>
+      <h2 id="work-heading">Problems solved, and what changed</h2>
 
       <p className="work-intro">
-        What was broken, what I built and what changed.
+        What was broken and what I built to fix it.
       </p>
 
       {/* Technology filters */}

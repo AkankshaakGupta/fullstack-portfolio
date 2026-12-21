@@ -2,6 +2,9 @@ import type { Project } from "@portfolio/contracts";
 import { memo, useId } from "react";
 import { Link, useLocation } from "react-router";
 
+// Cards show the first few technologies; the project page lists them all.
+const CARD_TECHNOLOGY_LIMIT = 6;
+
 type ProjectCardProps = {
   project: Project;
 };
@@ -10,6 +13,15 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
   const titleId = useId();
 
   const location = useLocation();
+
+  // A "+1 more" chip takes the same room as the chip it hides.
+  const shownTechnologies =
+    project.technologies.length > CARD_TECHNOLOGY_LIMIT + 1
+      ? project.technologies.slice(0, CARD_TECHNOLOGY_LIMIT)
+      : project.technologies;
+
+  const hiddenTechnologyCount =
+    project.technologies.length - shownTechnologies.length;
 
   return (
     <article className="work-card" aria-labelledby={titleId}>
@@ -20,9 +32,14 @@ function ProjectCardComponent({ project }: ProjectCardProps) {
       <p>{project.description}</p>
 
       <ul className="work-technologies" aria-label="Project technologies">
-        {project.technologies.map((technology) => (
+        {shownTechnologies.map((technology) => (
           <li key={technology}>{technology}</li>
         ))}
+        {hiddenTechnologyCount > 0 && (
+          <li className="work-technologies-more">
+            +{hiddenTechnologyCount} more
+          </li>
+        )}
       </ul>
 
       <div className="work-card-actions">

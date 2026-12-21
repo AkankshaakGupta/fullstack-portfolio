@@ -34,10 +34,10 @@ const jobs: Job[] = [
     role: "Career break",
     company: "Gurugram, India",
     impact:
-      "Deepening React and Node.js skills, building and deploying this full-stack portfolio (React, Express, MongoDB) in Dec 2026, and contributing to open-source projects.",
+      "Deepening React and Node.js skills and contributing to open-source projects.",
     highlights: [
       {
-        text: "Built and deployed this portfolio with 691 tests in CI.",
+        text: "Built and deployed this full-stack portfolio (React, Express, MongoDB) with 691 tests in CI.",
         projectId: 4,
       },
     ],
@@ -76,7 +76,7 @@ const jobs: Job[] = [
         projectId: 7,
       },
       {
-        text: "Coordinated sprint planning and code reviews during the technical lead's extended leave as the team grew from 5 to 10–12 engineers, and shipped Angular i18n and Jenkins releases.",
+        text: "Coordinated sprint planning and code reviews during the technical lead's extended leave as the team grew from 5 to 10–12 engineers.",
       },
     ],
     stack:
@@ -85,7 +85,7 @@ const jobs: Job[] = [
 ];
 
 const recognition = [
-  "Rated Outstanding Contributor (5/5) for FY2024 and Highly Effective Contributor (4/5) for FY2023 at Verifone.",
+  "Rated Highly Effective Contributor (4/5) for FY2023 at Verifone.",
   "Leadership kudos (Aug 2025) for keeping critical projects on schedule during the technical lead's absence.",
 ];
 
@@ -251,7 +251,7 @@ function App() {
     <>
       <RouteMetadata
         title="Akanksha Gupta | Frontend Engineer"
-        description="Akanksha Gupta is a frontend engineer with 3.5+ years of fintech experience, building scalable web applications with React, Angular, and TypeScript."
+        description="Akanksha Gupta is a frontend engineer who ships reliable fintech UIs in React, Angular and TypeScript, with 3.5+ years of payment workflows, tests and accessibility."
       />
       <div className="app">
         <a

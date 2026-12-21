@@ -61,7 +61,7 @@ describe("Application — homepage", () => {
       document.head.querySelector('meta[name="description"]'),
     ).toHaveAttribute(
       "content",
-      "Akanksha Gupta is a frontend engineer with 3.5+ years of fintech experience, building scalable web applications with React, Angular, and TypeScript.",
+      "Akanksha Gupta is a frontend engineer who ships reliable fintech UIs in React, Angular and TypeScript, with 3.5+ years of payment workflows, tests and accessibility.",
     );
     expect(
       document.head.querySelector('meta[property="og:title"]'),
