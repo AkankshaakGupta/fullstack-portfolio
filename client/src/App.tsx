@@ -186,6 +186,7 @@ const skillGroups: SkillGroup[] = [
       "Vite",
       "Component Design",
       "Responsive Design",
+      "CSS Modules",
       "SCSS Modules",
     ],
   },
