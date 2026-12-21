@@ -214,7 +214,7 @@ const glanceMetrics = [
   { value: "3.5+", label: "years in fintech frontend" },
   { value: "5/5", label: "Outstanding Contributor rating, FY2024" },
   { value: ">95%", label: "on-time delivery goal met, FY2023" },
-  { value: "760+", label: "automated tests in this portfolio" },
+  { value: "691", label: "automated tests in this portfolio" },
 ];
 
 function App() {

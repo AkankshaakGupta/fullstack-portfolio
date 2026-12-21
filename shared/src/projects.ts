@@ -11,7 +11,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     context: "Verifone · Production",
     facts: {
       company: "Verifone",
-      role: "Frontend owner",
+      role: "Frontend engineer",
       status: "In production",
     },
     description:
@@ -42,15 +42,12 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
         "Illustrative example with fictional amounts. Select the diagram to open it full size.",
     },
     highlights: [
-      "Owned frontend delivery from requirement analysis through production release.",
       "Built the capture workflow with Angular Reactive Forms (FormArray), supporting 2–99 sequential captures per authorization.",
       "Validated every amount against the remaining authorized balance, blocking zero, negative and excess captures, and handled the final capture.",
       "Prevented duplicate submissions by guarding in-flight requests and disabling completed capture rows.",
       "Integrated capture, void, refund and reversal REST APIs, agreeing request and response contracts, transaction states and error handling with backend engineers.",
       "Shared transaction state across components through RxJS services, kept in sync with backend transaction event logs.",
       "Made the feature switchable per merchant through environment-based feature flags, and gated payment actions with role-based permission checks and route guards.",
-      "Kept the full-capture workflow working alongside the new one.",
-      "Reached 90%+ unit test coverage for the module.",
     ],
     impact: [
       "Delivered the capability the customer asked for.",
@@ -74,11 +71,12 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Final capture: completing the capture sequence.",
       "Transaction states: capture, void, refund and reversal.",
       "Access control: role-based restrictions on payment actions.",
-      "Feature flags: behaviour with the feature on and off.",
+      "Feature flags: behavior with the feature on and off.",
       "Regression: the full-capture workflow.",
     ],
     nextSteps: [
       "Use merchant feedback and production insights to optimize the user experience, particularly for transactions involving a large number of sequential captures.",
+      "Add end-to-end tests for long capture sequences, including a failure partway through.",
     ],
   },
   {
@@ -94,7 +92,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Extended an internal React-based Configuration Manager and integrated it with the Angular merchant payments portal, giving it centralized, environment-aware runtime configuration through Node.js, Express and AWS S3, so configuration-only changes depend less on rebuilds.",
     problem:
       "The Angular portal took its environment configuration from TypeScript files compiled in at build time, so even a configuration-only change, such as an API endpoint, feature flag or authentication setting, could mean rebuilding and redeploying. Across development, testing, staging and regional production environments, that added operational overhead and made configuration harder to maintain. The goal was to separate configuration from application code, manage it in one place and let supported settings change independently of releases, while staying compatible with the portal's environments and modules.",
-    role: "Extended the internal React-based Configuration Manager, built Node.js and Express endpoints that publish environment-specific JSON configuration to AWS S3, and integrated remote configuration loading into the Angular payments portal. Implemented environment detection, retry and fallback, centralized configuration access and runtime authentication settings, while keeping build-time configuration working.",
+    role: "Owned the Configuration Manager extension, the S3 publishing endpoints and runtime configuration loading in the Angular portal.",
     metrics: [
       {
         value: "3",
@@ -195,14 +193,14 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Loaded the paginated transaction list directly for users with 10,000 entities or fewer.",
       "For users with more, withheld the list until they selected a specific child entity, with the date defaulting to today.",
       "Made the filter requirement conditional on the logged-in user's entity count.",
-      "Added an informational message that guides users towards selecting a child entity.",
+      "Added an informational message that guides users toward selecting a child entity.",
       "Integrated entity-type and entity-name search and selected-entity grouping with the paginated list.",
       "Kept informational, loading, empty-result and error states distinct.",
     ],
     impact: [
       "Prevented unnecessarily broad transaction retrieval for users with more than 10,000 entities.",
       "Kept browsing frictionless for users with smaller hierarchies.",
-      "Guided users towards more targeted, meaningful transaction searches.",
+      "Guided users toward more targeted, meaningful transaction searches.",
       "Balanced enterprise scale with everyday usability.",
       "Reduced exposure to expensive transaction queries through controlled retrieval.",
     ],
@@ -224,8 +222,8 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     context: "Personal project · Live",
     facts: {
       company: "Personal project",
-      role: "Sole developer",
-      status: "Live",
+      role: "Full-stack engineer",
+      status: "In production",
     },
     description:
       "Designed, developed and deployed a full-stack portfolio to demonstrate frontend architecture, API development, database persistence, automated testing and reliable software delivery.",
@@ -265,10 +263,10 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Established repeatable quality verification through automated testing, CI checks and recorded deployment verification.",
     ],
     decisions: [
-      "Used shared TypeScript contracts alongside runtime validation to maintain API consistency across application boundaries.",
-      "Chose feature-specific React state, hooks and context instead of introducing an unnecessary global state library.",
-      "Bundled project data into the frontend to mitigate cold starts, with API-driven updates when the backend becomes available.",
-      "Separated backend business logic from persistence through repository interfaces to improve testability.",
+      "Shared TypeScript contracts between client and server, backed by runtime validation, accepting a shared package in every build so contract mismatches fail at compile time.",
+      "Kept state in feature-level hooks and context instead of a global state library, giving up a single central store for fewer dependencies and simpler data flow.",
+      "Bundled project data into the frontend so pages render during free-tier cold starts, accepting that the bundled copy can lag the API until it responds.",
+      "Put persistence behind repository interfaces, adding a layer of indirection so services can be tested without a live database.",
     ],
     testing: [
       "React component, custom hook, accessibility and navigation integration tests.",
@@ -319,7 +317,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     decisions: [
       "Fixed brand defects through the theme's CSS variables instead of per-brand style overrides, so one stylesheet serves every brand.",
       "Let layouts flex and wrap for longer translations instead of shortening the translated text.",
-      "Checked each screen in every locale and brand before release.",
+      "Checked each screen in every locale and brand before release, spending more testing time per change instead of relying on spot checks.",
     ],
     impact: [
       "The US English version serves all of the portal's users and is the default for most customers.",
@@ -337,8 +335,8 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     context: "Verifone · QA automation",
     facts: {
       company: "Verifone",
-      role: "Developer, with the QA automation team",
-      status: "Delivered",
+      role: "Frontend engineer",
+      status: "Completed",
     },
     description:
       "Raised one portal module's UI automation coverage from 0% to ~90% with Java Selenium tests, and wrote Jest and Spectator unit tests to the team's ~85% coverage target.",
@@ -360,7 +358,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     highlights: [
       "Developed browser-based regression tests using Java and Selenium WebDriver within the QA automation team's Maven framework.",
       "Expanded automated UI coverage for a previously unautomated portal module.",
-      "Wrote Angular unit tests using Jest and Spectator, working towards the team's ~85% coverage target.",
+      "Wrote Angular unit tests using Jest and Spectator, working toward the team's ~85% coverage target.",
       "Tested form validation, API success and failure scenarios, and conditional UI states.",
       "Performed end-to-end feature verification before QA handoff.",
     ],
@@ -371,8 +369,8 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     ],
     decisions: [
       "Extended the QA automation team's Maven framework instead of introducing a separate testing framework, supporting maintainability and shared ownership.",
-      "Used browser-level automation for end-to-end behaviour and unit tests for more granular validation, API response handling and conditional UI logic.",
-      "Verified functionality before QA handoff rather than relying only on downstream testing.",
+      "Used browser-level automation for end-to-end behavior and unit tests for more granular validation, API response handling and conditional UI logic.",
+      "Verified each feature end to end before QA handoff, spending developer time up front instead of relying only on downstream testing.",
     ],
     nextSteps: [
       "Run critical UI regression tests automatically on pull requests and broader regression suites on scheduled nightly builds.",
@@ -381,7 +379,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
   },
   {
     id: 7,
-    title: "Bug-Reduction Sprint",
+    title: "Bug-Reduction Hackathon",
     context: "Verifone · Team effort",
     facts: {
       company: "Verifone",
@@ -403,16 +401,15 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     ],
     impact: [
       "Contributed to a team-wide reduction of about 98% in the open defect backlog.",
-      "Significantly narrowed the remaining defect triage and resolution scope.",
       "Supported release confidence through frequent QA verification and consistent quality practices.",
     ],
     decisions: [
       "Chose twice-daily small deployments over bundled releases, trading extra release overhead for regressions that were easier to isolate.",
       "Put maintainability ahead of closure counts, even where a quicker patch would have closed a defect sooner.",
-      "Spent extra time on dev and QA checks instead of closing fixes on local behaviour alone, to avoid reopened defects.",
+      "Spent extra time on dev and QA checks instead of closing fixes on local behavior alone, to avoid reopened defects.",
     ],
     nextSteps: [
-      "Introduce structured defect categorisation and root-cause analysis to identify recurring failure patterns.",
+      "Introduce structured defect categorization and root-cause analysis to identify recurring failure patterns.",
       "Convert recurring defects into automated regression tests integrated into CI quality gates.",
       "Track defect arrival rates, severity, reopening rates and backlog thresholds to identify emerging quality risks earlier.",
     ],

@@ -8,7 +8,7 @@ describe("AtAGlance", () => {
       <AtAGlance
         metrics={[
           { value: "3.5+", label: "years" },
-          { value: "760+", label: "tests" },
+          { value: "691", label: "tests" },
         ]}
       />,
     );
@@ -21,7 +21,7 @@ describe("AtAGlance", () => {
       .getAllByRole("definition")
       .map((value) => value.textContent);
     expect(terms).toEqual(["years", "tests"]);
-    expect(values).toEqual(["3.5+", "760+"]);
+    expect(values).toEqual(["3.5+", "691"]);
   });
 
   it("renders nothing without metrics", () => {
