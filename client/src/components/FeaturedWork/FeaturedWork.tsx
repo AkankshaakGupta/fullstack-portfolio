@@ -147,9 +147,7 @@ export function FeaturedWork({
 
       <h2 id="work-heading">Problems solved, and what changed</h2>
 
-      <p className="work-intro">
-        What was broken and what I built to fix it.
-      </p>
+      <p className="work-intro">What was broken and what I built to fix it.</p>
 
       {/* Technology filters */}
 
