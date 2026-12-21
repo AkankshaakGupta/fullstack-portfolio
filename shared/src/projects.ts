@@ -308,8 +308,9 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     },
     description:
       "Raised one portal module's UI automation coverage from 0% to ~90% with Java Selenium tests, and wrote Jest and Spectator unit tests to the team's ~85% coverage target.",
-    problem: "One portal module had no automated UI tests.",
-    role: "Wrote Java Selenium UI tests in the QA automation team's Maven framework, plus Jest and Spectator unit tests for the Angular features I built.",
+    problem:
+      "One enterprise portal module had no automated UI tests, leaving regression verification dependent on manual testing. This limited repeatable feedback during development and increased the risk of UI regressions going undetected before release.",
+    role: "Expanded automated regression coverage in collaboration with the QA automation team while taking responsibility for unit testing and end-to-end verification of the Angular feature.",
     metrics: [
       { value: "0% → ~90%", label: "UI automation coverage for one module" },
       { value: "~85%", label: "unit test coverage target worked to" },
@@ -322,14 +323,27 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Spectator",
       "Angular",
     ],
-    decisions: [
-      "Wrote the Selenium tests inside the QA team's Maven framework rather than starting a separate one.",
-    ],
     highlights: [
-      "Wrote Selenium UI tests within the QA automation team's Maven framework.",
-      "Raised one module's automation coverage from 0% to ~90%.",
-      "Unit-tested form validation, API success and failure paths and conditional UI states.",
-      "Verified features end to end before handing them to QA.",
+      "Developed browser-based regression tests using Java and Selenium WebDriver within the QA automation team's Maven framework.",
+      "Expanded automated UI coverage for a previously unautomated portal module.",
+      "Wrote Angular unit tests using Jest and Spectator, working towards the team's ~85% coverage target.",
+      "Tested form validation, API success and failure scenarios, and conditional UI states.",
+      "Performed end-to-end feature verification before QA handoff.",
+    ],
+    impact: [
+      "Increased UI automation coverage from 0% to ~90% for one portal module.",
+      "Established repeatable regression checks, reducing dependence on manual verification for covered scenarios.",
+      "Provided an additional layer of automated validation to support QA handoffs and release confidence.",
+    ],
+    decisions: [
+      "Extended the QA automation team's Maven framework instead of introducing a separate testing framework, supporting maintainability and shared ownership.",
+      "Used browser-level automation for end-to-end behaviour and unit tests for more granular validation, API response handling and conditional UI logic.",
+      "Verified functionality before QA handoff rather than relying only on downstream testing.",
+    ],
+    nextSteps: [
+      "Run critical UI regression tests automatically on pull requests and broader regression suites on scheduled nightly builds.",
+      "Track flaky tests and improve selector stability, synchronization and test-data isolation.",
+      "Introduce targeted visual regression checks and API-mocked smoke tests for critical UI workflows.",
     ],
   },
   {
