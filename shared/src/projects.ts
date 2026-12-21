@@ -17,7 +17,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     description:
       "Built the frontend for a Verifone payment feature that lets merchants capture one card authorization in 2–99 sequential steps. It started as one customer’s request and shipped as a platform feature merchants can switch on or off.",
     problem:
-      "The payment workflow allowed only one full capture per authorization, which didn’t fit merchants who fulfill orders in stages. One customer needed to capture payments progressively, so we built it as a platform feature rather than a one-off. The frontend had to handle sequential captures, remaining-balance checks, duplicate submissions and transaction-state sync without breaking the full-capture flow.",
+      "The payment workflow allowed only one full capture per authorization, which didn’t fit merchants who fulfill orders in stages. One customer needed to capture payments progressively, so it was built as a platform feature rather than a one-off. The frontend had to handle sequential captures, remaining-balance checks, duplicate submissions and transaction-state sync without breaking the full-capture flow.",
     role: "Owned the frontend end to end, from requirement analysis to production release, working with Product Management, UX, Backend and Architecture.",
     metrics: [
       { value: "2–99", label: "captures per authorization" },
@@ -51,7 +51,6 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     ],
     impact: [
       "Let the originating customer capture payments progressively in production.",
-      "Released it as a platform feature any merchant can switch on, instead of a customer-specific build.",
       "Gave merchants a way to collect payment in stages as orders are fulfilled.",
       "Added the new workflow without breaking full capture.",
     ],
@@ -129,16 +128,12 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Made loading resilient, with bounded retry attempts and a fallback to bundled configuration.",
       "Centralized configuration access through Angular's ConfigService.",
       "Connected runtime OAuth2 settings to AuthenticationService for environment-specific sign-in.",
-      "Kept the TypeScript environment files and application modules working.",
-      "Separated supported configuration-only changes from the application build.",
     ],
     impact: [
-      "Designed so supported configuration values can change without rebuilding the application.",
-      "Centralizes environment-specific API endpoints, feature flags and authentication settings in one place.",
-      "Improves consistency through a single configuration access point.",
-      "Stays compatible with the build-time environment configuration.",
-      "Retry and fallback make application startup more resilient.",
-      "Lays the groundwork for faster configuration-only changes across QA, staging and production.",
+      "Centralized environment-specific API endpoints, feature flags and authentication settings behind one access point.",
+      "Made application startup more resilient through bounded retry and bundled fallback.",
+      "Kept the portal compatible with its build-time environment configuration during the transition.",
+      "Laid the groundwork for configuration-only changes without a rebuild across QA, staging and production.",
     ],
     decisions: [
       "Moved configuration from build time to runtime, so supported settings change without a rebuild, at the cost of a new startup dependency.",
@@ -196,11 +191,9 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Kept informational, loading, empty-result and error states distinct.",
     ],
     impact: [
-      "Prevented unnecessarily broad transaction retrieval for users with more than 10,000 entities.",
-      "Kept browsing frictionless for users with smaller hierarchies.",
-      "Guided users toward more targeted, meaningful transaction searches.",
-      "Let one workflow serve both very large and small merchant hierarchies.",
-      "Reduced exposure to expensive transaction queries through controlled retrieval.",
+      "Prevented broad, expensive transaction retrieval for users with more than 10,000 entities.",
+      "Kept browsing direct for smaller hierarchies, so one workflow serves both large and small accounts.",
+      "Guided larger accounts toward more targeted, meaningful transaction searches.",
     ],
     decisions: [
       "Loaded transactions conditionally per user rather than always, to avoid broad requests for users with very large hierarchies.",
@@ -224,9 +217,9 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       status: "In production",
     },
     description:
-      "Designed, developed and deployed a full-stack portfolio to demonstrate frontend architecture, API development, database persistence, automated testing and reliable software delivery.",
+      "Designed, built and deployed a React, Express and MongoDB portfolio with shared TypeScript contracts, server-side pagination and search, and CI that runs 691 tests and a 100 KiB JavaScript budget.",
     problem:
-      "Traditional portfolio websites showcase professional experience but rarely demonstrate the engineering practices behind building and maintaining an application. I wanted a publicly accessible project that demonstrated my transition from enterprise Angular development to React and full-stack engineering, while addressing application reliability, performance and free-tier hosting constraints.",
+      "Traditional portfolio websites showcase professional experience but rarely demonstrate the engineering practices behind building and maintaining an application. The goal was a publicly accessible project showing a move from enterprise Angular development to React and full-stack engineering, while addressing application reliability, performance and free-tier hosting constraints.",
     role: "Sole developer responsible for requirements, architecture, frontend and backend development, database design, testing, CI configuration, deployment and documentation.",
     metrics: [
       { value: "691", label: "frontend and backend tests passed in latest CI" },
@@ -307,7 +300,6 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Crowdin",
     ],
     highlights: [
-      "Implemented the portal's US English version.",
       "Added a new language through app configuration, Crowdin translation files and UI testing.",
       "Fixed Safari, mobile and white-label theming defects across 3–4 customer brands.",
       "Built responsive Angular Material and SCSS screens from Figma handoffs, with OnPush change detection.",
@@ -361,8 +353,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Performed end-to-end feature verification before QA handoff.",
     ],
     impact: [
-      "Increased UI automation coverage from 0% to ~90% for one portal module.",
-      "Established repeatable regression checks, reducing dependence on manual verification for covered scenarios.",
+      "Gave developers repeatable regression feedback during development instead of waiting on manual verification.",
       "Gave the QA team automated checks for the module's covered flows instead of a fully manual pass.",
     ],
     decisions: [
@@ -398,7 +389,6 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Collaborated with other teams and helped teammates resolve technical blockers.",
     ],
     impact: [
-      "Contributed to a team-wide reduction of about 98% in the open defect backlog.",
       "Supported release confidence through frequent QA verification and consistent quality practices.",
     ],
     decisions: [
