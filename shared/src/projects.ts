@@ -131,7 +131,6 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     ],
     impact: [
       "Centralized environment-specific API endpoints, feature flags and authentication settings behind one access point.",
-      "Made application startup more resilient through bounded retry and bundled fallback.",
       "Kept the portal compatible with its build-time environment configuration during the transition.",
       "Laid the groundwork for configuration-only changes without a rebuild across QA, staging and production.",
     ],
@@ -182,10 +181,8 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     },
     technologies: ["Angular", "TypeScript", "REST APIs"],
     highlights: [
-      "Implemented user-level transaction retrieval with a threshold of 10,000 entities.",
-      "Loaded the paginated transaction list directly for users with 10,000 entities or fewer.",
+      "Implemented user-level transaction retrieval that loads the paginated list directly for users with 10,000 entities or fewer.",
       "For users with more, withheld the list until they selected a specific child entity, with the date defaulting to today.",
-      "Made the filter requirement conditional on the logged-in user's entity count.",
       "Added an informational message that guides users toward selecting a child entity.",
       "Integrated entity-type and entity-name search and selected-entity grouping with the paginated list.",
       "Kept informational, loading, empty-result and error states distinct.",
@@ -310,7 +307,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Checked each screen in every locale and brand before release, spending more testing time per change instead of relying on spot checks.",
     ],
     impact: [
-      "The US English version serves all of the portal's users and is the default for most customers.",
+      "The US English version serves the portal's users and is the default for most customers.",
       "Merchants who use the new language can work in the portal in their own language.",
       "Each white-labeled customer sees its own brand styling consistently.",
     ],
@@ -347,7 +344,6 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     ],
     highlights: [
       "Developed browser-based regression tests using Java and Selenium WebDriver within the QA automation team's Maven framework.",
-      "Expanded automated UI coverage for a previously unautomated portal module.",
       "Wrote Angular unit tests using Jest and Spectator, working toward the team's ~85% coverage target.",
       "Tested form validation, API success and failure scenarios, and conditional UI states.",
       "Performed end-to-end feature verification before QA handoff.",
