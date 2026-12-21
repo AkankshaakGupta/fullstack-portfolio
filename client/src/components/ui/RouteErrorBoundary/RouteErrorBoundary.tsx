@@ -8,6 +8,7 @@ import { LazyModuleLoadError } from "../../../utils/LazyModuleLoadError";
 
 import { Button } from "../Button/Button";
 import { RouteMetadata } from "../../RouteMetadata/RouteMetadata";
+import { SITE_NAME } from "../../../data/site";
 
 type BoundaryState = {
   hasError: boolean;
@@ -29,7 +30,7 @@ function RouteErrorFallback({ onRetry, isModuleLoadError }: FallbackProps) {
   return (
     <>
       <RouteMetadata
-        title="Page error | Akanksha Gupta"
+        title={`Page error | ${SITE_NAME}`}
         description="This page could not be displayed."
         robots="noindex, nofollow"
       />

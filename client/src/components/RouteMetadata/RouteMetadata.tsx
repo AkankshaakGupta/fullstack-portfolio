@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router";
 
+import { SITE_NAME } from "../../data/site";
+
 type RouteMetadataProps = {
   title: string;
   description: string;
@@ -51,7 +53,7 @@ export function RouteMetadata({
     setMetaContent(
       "property",
       "og:image:alt",
-      "Akanksha Gupta, Frontend Engineer",
+      `${SITE_NAME}, Frontend Engineer`,
     );
     setMetaContent("property", "og:image:type", "image/png");
     setMetaContent("property", "og:image:width", "1200");
@@ -67,7 +69,7 @@ export function RouteMetadata({
     setMetaContent(
       "name",
       "twitter:image:alt",
-      "Akanksha Gupta, Frontend Engineer",
+      `${SITE_NAME}, Frontend Engineer`,
     );
 
     let canonical = document.head.querySelector<HTMLLinkElement>(

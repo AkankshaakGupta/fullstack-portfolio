@@ -44,6 +44,8 @@
   --color-error: #a33b32;
   --color-warning: #8a4b1c;
   --color-focus: #8fb3cf;
+  /* Translucent focus blue for hover states on the navy panels. */
+  --color-focus-tint: rgb(143 179 207 / 15%);
 
   /* =========================
      Typography

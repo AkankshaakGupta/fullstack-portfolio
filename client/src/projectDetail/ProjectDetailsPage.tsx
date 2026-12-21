@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 
 import { StatusMessage } from "../components/ui/StatusMessage/StatusMessage";
 import { RouteMetadata } from "../components/RouteMetadata/RouteMetadata";
+import { SITE_NAME } from "../data/site";
 
 import { LazyModuleLoadError } from "../utils/LazyModuleLoadError";
 
@@ -21,8 +22,8 @@ export function ProjectDetailsPage() {
   return (
     <>
       <RouteMetadata
-        title="Project details | Akanksha Gupta"
-        description="Explore featured frontend engineering projects by Akanksha Gupta."
+        title={`Project details | ${SITE_NAME}`}
+        description={`Explore featured frontend engineering projects by ${SITE_NAME}.`}
       />
       <main id="main-content" tabIndex={-1} className="project-details-page">
         <Suspense

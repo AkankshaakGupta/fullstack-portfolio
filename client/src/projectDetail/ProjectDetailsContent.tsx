@@ -5,7 +5,7 @@ import { ProjectMetrics } from "../components/ProjectCard/ProjectMetrics";
 import { StatusMessage } from "../components/ui/StatusMessage/StatusMessage";
 import { RouteMetadata } from "../components/RouteMetadata/RouteMetadata";
 import { bundledProjects } from "../data/bundledProjects";
-import { CONTACT_EMAIL, RESUME_URL } from "../data/contact";
+import { CONTACT_EMAIL, RESUME_URL, SITE_NAME } from "../data/site";
 
 type ProjectDetailsProps = {
   id: string;
@@ -132,7 +132,7 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
   const metadata =
     state.status === "success"
       ? {
-          title: `${state.project.title} | Akanksha Gupta`,
+          title: `${state.project.title} | ${SITE_NAME}`,
           description: state.project.description,
           type: "article" as const,
         }
@@ -140,17 +140,16 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
         ? {
             title:
               state.statusCode === 404
-                ? "Project not found | Akanksha Gupta"
+                ? `Project not found | ${SITE_NAME}`
                 : state.statusCode === 400
-                  ? "Invalid project ID | Akanksha Gupta"
-                  : "Unable to load project | Akanksha Gupta",
+                  ? `Invalid project ID | ${SITE_NAME}`
+                  : `Unable to load project | ${SITE_NAME}`,
             description: state.message,
             robots: "noindex, nofollow",
           }
         : {
-            title: "Project details | Akanksha Gupta",
-            description:
-              "Explore featured frontend engineering projects by Akanksha Gupta.",
+            title: `Project details | ${SITE_NAME}`,
+            description: `Explore featured frontend engineering projects by ${SITE_NAME}.`,
           };
 
   return (
@@ -352,7 +351,7 @@ export function ProjectDetailsContent() {
     return (
       <>
         <RouteMetadata
-          title="Invalid project | Akanksha Gupta"
+          title={`Invalid project | ${SITE_NAME}`}
           description="The requested project ID is invalid."
           robots="noindex, nofollow"
         />

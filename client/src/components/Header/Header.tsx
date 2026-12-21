@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useTheme, isThemePreference } from "../context/themeContext";
 
+import { SITE_NAME } from "../../data/site";
 import "./Header.css";
 
 const navigationLinks = [
@@ -50,7 +51,7 @@ export function Header() {
       }}
     >
       <nav className="site-nav" aria-label="Main navigation">
-        <span className="site-brand">Akanksha Gupta</span>
+        <span className="site-brand">{SITE_NAME}</span>
 
         <div className="header-controls">
           <select

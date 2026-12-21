@@ -18,7 +18,7 @@ import { Contact } from "./components/Contact/Contact";
 import { RouteMetadata } from "./components/RouteMetadata/RouteMetadata";
 import "./App.css";
 
-import { CONTACT_EMAIL, RESUME_URL } from "./data/contact";
+import { CONTACT_EMAIL, RESUME_URL, SITE_NAME } from "./data/site";
 
 const GITHUB_URL = "https://github.com/AkankshaakGupta";
 const LINKEDIN_URL =
@@ -248,8 +248,8 @@ function App() {
   return (
     <>
       <RouteMetadata
-        title="Akanksha Gupta | Frontend Engineer"
-        description="Akanksha Gupta is a frontend engineer who ships reliable fintech UIs in React, Angular and TypeScript, with 3.5+ years of payment workflows, tests and accessibility."
+        title={`${SITE_NAME} | Frontend Engineer`}
+        description={`${SITE_NAME} is a frontend engineer who ships reliable fintech UIs in React, Angular and TypeScript, with 3.5+ years of payment workflows, tests and accessibility.`}
       />
       <div className="app">
         <a
@@ -264,7 +264,7 @@ function App() {
 
         <main id="main-content" tabIndex={-1}>
           <Hero
-            name="Akanksha Gupta"
+            name={SITE_NAME}
             role="Frontend Engineer"
             headline="I ship reliable fintech UIs in React, Angular and TypeScript."
             summary="3.5+ years building payment workflows, transaction management and shared UI components, with tests, accessibility and performance built in."
@@ -303,7 +303,7 @@ function App() {
         </main>
 
         <Footer
-          name="Akanksha Gupta"
+          name={SITE_NAME}
           role="Frontend Engineer · Angular, React, TypeScript"
         />
       </div>

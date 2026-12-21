@@ -70,7 +70,7 @@
 
 /* The panel is navy in both themes, so use light-on-navy colours. */
 .contact-button-secondary:hover {
-  background-color: rgb(143 179 207 / 15%);
+  background-color: var(--color-focus-tint);
 }
 
 .contact-button:focus-visible {

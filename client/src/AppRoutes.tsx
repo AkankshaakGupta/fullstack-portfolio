@@ -8,6 +8,7 @@ import { RouteFocus } from "./components/RouteFocus/RouteFocus";
 
 import { RouteErrorBoundary } from "./components/ui/RouteErrorBoundary/RouteErrorBoundary";
 import { RouteMetadata } from "./components/RouteMetadata/RouteMetadata";
+import { SITE_NAME } from "./data/site";
 
 export function AppRoutes() {
   return (
@@ -24,7 +25,7 @@ export function AppRoutes() {
             element={
               <>
                 <RouteMetadata
-                  title="Page not found | Akanksha Gupta"
+                  title={`Page not found | ${SITE_NAME}`}
                   description="The requested page does not exist."
                   robots="noindex, nofollow"
                 />
