@@ -58,6 +58,7 @@ export function isProject(value: unknown): value is Project {
     (value.context === undefined || typeof value.context === "string") &&
     (value.problem === undefined || typeof value.problem === "string") &&
     (value.role === undefined || typeof value.role === "string") &&
+    (value.aiUsage === undefined || typeof value.aiUsage === "string") &&
     (value.metrics === undefined ||
       (Array.isArray(value.metrics) &&
         value.metrics.every(

@@ -59,6 +59,7 @@ export async function seedProjects(
       ...(project.context && { context: project.context }),
       ...(project.problem && { problem: project.problem }),
       ...(project.role && { role: project.role }),
+      ...(project.aiUsage && { aiUsage: project.aiUsage }),
       ...(project.metrics && {
         metrics: project.metrics.map((metric) => ({ ...metric })),
       }),

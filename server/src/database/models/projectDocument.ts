@@ -10,6 +10,7 @@ export type ProjectDocument = Pick<
   | "context"
   | "problem"
   | "role"
+  | "aiUsage"
   | "metrics"
   | "decisions"
   | "nextSteps"

@@ -96,6 +96,10 @@ export const projectValidator: Document = {
         bsonType: "string",
       },
 
+      aiUsage: {
+        bsonType: "string",
+      },
+
       metrics: {
         bsonType: "array",
         items: {

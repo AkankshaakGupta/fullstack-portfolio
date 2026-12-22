@@ -48,16 +48,21 @@ describe("ProjectDetailsContent — case study", () => {
     expect(screen.getByText("Built search and filters.")).toBeVisible();
   });
 
-  it("shows the context, key decisions and next steps when provided", () => {
+  it("shows the context, AI usage, key decisions and next steps when provided", () => {
     renderProjectPage(
       createReactProject({
         context: "Verifone · Production",
+        aiUsage: "Reviewed every AI-written change.",
         decisions: ["Paginated large lists."],
         nextSteps: ["Enforce ordering on the server."],
       }),
     );
 
     expect(screen.getByText("Verifone · Production")).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "How I used AI" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Reviewed every AI-written change.")).toBeVisible();
     expect(
       screen.getByRole("heading", { level: 2, name: "Key decisions" }),
     ).toBeInTheDocument();

@@ -235,6 +235,7 @@ const engineeringPractices = [
   "Lint, type checks and tests on every push",
   "Performance budgets enforced in CI",
   "Accessible: keyboard, contrast, reduced motion",
+  "AI-assisted: I review and understand every change",
 ];
 
 const glanceMetrics = [

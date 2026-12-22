@@ -219,6 +219,8 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     problem:
       "Traditional portfolio websites showcase professional experience but rarely demonstrate the engineering practices behind building and maintaining an application. The goal was a publicly accessible project showing a move from enterprise Angular development to React and full-stack engineering, while addressing application reliability, performance and free-tier hosting constraints.",
     role: "Sole developer responsible for requirements, architecture, frontend and backend development, database design, testing, CI configuration, deployment and documentation.",
+    aiUsage:
+      "I set the requirements, chose the architecture and stack, wrote code alongside AI tools, and handled testing and deployment. Claude and ChatGPT helped me draft code and tests, debug, learn new concepts and edit copy. I read and understood every AI-written change before it shipped.",
     metrics: [
       { value: "691", label: "frontend and backend tests passed in latest CI" },
       { value: "33", label: "recorded manual deployment checks" },

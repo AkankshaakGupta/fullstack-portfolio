@@ -45,6 +45,10 @@ The client and server both consume `@portfolio/contracts` and still validate at 
 
 Project content lives in `shared/src/projects.ts`. The client renders it immediately and replaces it with the API response, and `npm run db:seed` writes the same data to MongoDB. Edit that file and reseed rather than editing projects in the database directly.
 
+## AI assistance
+
+Built with help from Claude and ChatGPT for code, tests, debugging, learning and copy. I chose the requirements, architecture and stack, and reviewed every AI-written change.
+
 ## Local development
 
 Requires Node.js 26 and npm 11. The local MongoDB scripts are Windows-only and expect MongoDB Community Server under `tools/mongodb/` and mongosh under `tools/mongosh/`. Data is stored in `.local/mongodb/data/` and the server listens on `127.0.0.1:27018`.

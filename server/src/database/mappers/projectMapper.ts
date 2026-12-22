@@ -12,6 +12,7 @@ export function toProject(document: ProjectDocument): Project {
     ...(document.context && { context: document.context }),
     ...(document.problem && { problem: document.problem }),
     ...(document.role && { role: document.role }),
+    ...(document.aiUsage && { aiUsage: document.aiUsage }),
     ...(document.metrics && {
       metrics: document.metrics.map((metric) => ({ ...metric })),
     }),

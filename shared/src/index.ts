@@ -31,6 +31,8 @@ export type Project = {
   context?: string;
   problem?: string;
   role?: string;
+  // How AI tools were used, and what was done without them.
+  aiUsage?: string;
   metrics?: ProjectMetric[];
   decisions?: string[];
   nextSteps?: string[];

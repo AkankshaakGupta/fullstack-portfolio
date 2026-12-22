@@ -271,6 +271,13 @@ function ProjectDetails({ id, returnSearch }: ProjectDetailsProps) {
             </div>
           )}
 
+          {state.project.aiUsage && (
+            <section className="project-page-section">
+              <h2>How I used AI</h2>
+              <p>{state.project.aiUsage}</p>
+            </section>
+          )}
+
           {state.project.diagram && (
             <section className="project-page-section">
               <h2>How it works</h2>
