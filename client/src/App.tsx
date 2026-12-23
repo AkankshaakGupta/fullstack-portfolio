@@ -29,7 +29,7 @@ const jobs: Job[] = [
   {
     id: "verifone",
     dates: "Jun 2022 – Feb 2026",
-    role: "Software Development Engineer I → II",
+    role: "Software Engineer → Developer, Cloud Engineering",
     company: "Verifone",
     impact:
       "Frontend engineer on Verifone Central, the Angular merchant and payments portal.",
