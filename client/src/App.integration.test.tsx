@@ -108,12 +108,6 @@ describe("Application — homepage", () => {
     const experience = screen.getByRole("region", { name: "Experience" });
 
     expect(
-      within(experience).getByRole("heading", {
-        level: 3,
-        name: "Career break · Gurugram, India",
-      }),
-    ).toBeInTheDocument();
-    expect(
       within(experience)
         .getAllByRole("link", { name: /^Case study/ })
         .map((link) => link.getAttribute("href")),

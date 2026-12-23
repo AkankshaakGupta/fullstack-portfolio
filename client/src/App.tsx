@@ -27,21 +27,6 @@ const REPOSITORY_URL = "https://github.com/AkankshaakGupta/fullstack-portfolio";
 
 const jobs: Job[] = [
   {
-    id: "career-break",
-    dates: "Mar 2026 – Present",
-    role: "Career break",
-    company: "Gurugram, India",
-    impact:
-      "Deepening React and Node.js skills and contributing to open-source projects.",
-    highlights: [
-      {
-        text: "Built and deployed this full-stack portfolio (React, Express, MongoDB) with 691 tests in CI.",
-        projectId: 4,
-      },
-    ],
-    stack: "React · Node.js · Express · MongoDB · Vitest · GitHub Actions",
-  },
-  {
     id: "verifone",
     dates: "Jun 2022 – Feb 2026",
     role: "Software Development Engineer I → II",
