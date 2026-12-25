@@ -60,16 +60,16 @@ seeds the projects. It refuses to run unless production mode, an explicit confir
 
 ### Automated checks
 
-| Check                     | Result     | Date        | Where                                                                                     |
-| ------------------------- | ---------- | ----------- | ----------------------------------------------------------------------------------------- |
-| Frontend tests            | 323 passed | 23 Dec 2026 | [CI run](https://github.com/AkankshaakGupta/fullstack-portfolio/actions/runs/51288933424) |
-| Backend tests             | 368 passed | 23 Dec 2026 | Same CI run                                                                               |
-| Formatting, lint, builds  | Passed     | 23 Dec 2026 | Same CI run                                                                               |
-| Bundle budgets            | Passed     | 23 Dec 2026 | Same CI run; sizes in [performance.md](performance.md)                                    |
-| Security regression tests | 111 passed | 25 Dec 2026 | Local, `npm run test:security`; part of the 368 backend tests                             |
-| Real MongoDB tests        | 39 passed  | 25 Dec 2026 | Local, `npm run test:mongo`; not run in CI and not part of the 691 total                  |
+| Check                     | Result     | Date        | Where                                                                                            |
+| ------------------------- | ---------- | ----------- | ------------------------------------------------------------------------------------------------ |
+| Frontend tests            | 286 passed | 25 Dec 2026 | Local, `npm test` in `client`; unused code and its 37 tests were removed after the 23 Dec CI run |
+| Backend tests             | 368 passed | 23 Dec 2026 | [CI run](https://github.com/AkankshaakGupta/fullstack-portfolio/actions/runs/51288933424)        |
+| Formatting, lint, builds  | Passed     | 23 Dec 2026 | Same CI run                                                                                      |
+| Bundle budgets            | Passed     | 23 Dec 2026 | Same CI run; sizes in [performance.md](performance.md)                                           |
+| Security regression tests | 111 passed | 25 Dec 2026 | Local, `npm run test:security`; part of the 368 backend tests                                    |
+| Real MongoDB tests        | 39 passed  | 25 Dec 2026 | Local, `npm run test:mongo`; not run in CI and not part of the 654 total                         |
 
-The 691 tests quoted in the README are the 323 frontend and 368 backend tests.
+The 654 tests quoted in the README are the 286 frontend and 368 backend tests.
 
 ### Manual production checks: 33 of 33 passed
 

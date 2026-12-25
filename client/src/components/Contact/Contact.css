@@ -85,6 +85,8 @@
 }
 
 .contact-email a {
+  display: inline-block;
+  padding-block: var(--link-target-padding);
   color: var(--color-white);
   font-weight: var(--font-weight-semibold);
   text-decoration: underline;

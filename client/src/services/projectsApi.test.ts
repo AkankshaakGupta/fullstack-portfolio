@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 
-import { getProjects, getProjectById } from "./projectsApi";
+import { getProjectById } from "./projectsApi";
 
 import {
   sampleProject,
@@ -22,25 +22,6 @@ import { createProjectFixtures } from "../test/fixtures/projects";
 const fetchMock = setupFetchMock();
 
 describe("Projects API", () => {
-  it("retrieves a valid project list", async () => {
-    const controller = new AbortController();
-
-    fetchMock.mockResolvedValueOnce(jsonResponse([sampleProject]));
-
-    const result = await getProjects(controller.signal);
-
-    expect(result).toEqual([sampleProject]);
-
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-
-    expect(fetchMock).toHaveBeenCalledWith(
-      "/api/projects",
-      expect.objectContaining({
-        signal: controller.signal,
-      }),
-    );
-  });
-
   it("retrieves an individual project", async () => {
     const controller = new AbortController();
 
@@ -56,28 +37,6 @@ describe("Projects API", () => {
         signal: controller.signal,
       }),
     );
-  });
-
-  it.each([
-    {
-      label: "non-array response",
-      body: {
-        projects: [],
-      },
-    },
-    {
-      label: "invalid project entry",
-      body: [
-        {
-          id: "invalid-id",
-          title: "Invalid project",
-        },
-      ],
-    },
-  ])("rejects a project list containing $label", async ({ body }) => {
-    fetchMock.mockResolvedValueOnce(jsonResponse(body));
-
-    await expect(getProjects()).rejects.toThrow();
   });
 
   it("rejects invalid project details", async () => {

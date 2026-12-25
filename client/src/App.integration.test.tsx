@@ -126,7 +126,7 @@ describe("Application — homepage", () => {
       .getAllByRole("definition")
       .map((item) => item.textContent);
 
-    expect(values).toEqual(["3.5+", "5/5", ">95%", "691"]);
+    expect(values).toEqual(["3.5+", "5/5", ">95%", "654"]);
     expect(
       within(glance).getByText("Outstanding Contributor rating, FY2024"),
     ).toBeInTheDocument();

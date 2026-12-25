@@ -41,6 +41,8 @@
 }
 
 .experience-highlights a {
+  display: inline-block;
+  padding-block: var(--link-target-padding);
   font-weight: 600;
   white-space: nowrap;
 }

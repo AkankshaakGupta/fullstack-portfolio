@@ -259,7 +259,9 @@ describe("FeaturedWork — navigation history", () => {
 
     expect(getSearchInput()).toHaveValue("");
 
-    expect(screen.getByText("Showing 2 of 2 projects")).toBeInTheDocument();
+    expect(
+      await screen.findByText("Showing 2 of 2 projects"),
+    ).toBeInTheDocument();
   });
 });
 

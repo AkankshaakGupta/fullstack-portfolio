@@ -4,29 +4,7 @@ import type {
   ProjectPageResponse,
 } from "@portfolio/contracts";
 
-import {
-  isProject,
-  isProjectList,
-  isProjectPageResponse,
-} from "../utils/apiGuards";
-
-export async function getProjects(signal?: AbortSignal): Promise<Project[]> {
-  const response = await fetch("/api/projects", {
-    signal,
-  });
-
-  if (!response.ok) {
-    throw new Error(`Failed to fetch projects: ${response.status}`);
-  }
-
-  const data: unknown = await response.json();
-
-  if (!isProjectList(data)) {
-    throw new Error("Invalid projects response");
-  }
-
-  return data;
-}
+import { isProject, isProjectPageResponse } from "../utils/apiGuards";
 
 export class ProjectApiError extends Error {
   readonly status: number;

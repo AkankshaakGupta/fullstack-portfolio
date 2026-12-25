@@ -1,12 +1,27 @@
 import type { Project } from "@portfolio/contracts";
 
-import { filterProjects } from "../../utils/projectFilters";
-
 import { readProjectPageQuery } from "../../utils/projectPageQuery";
 
 import { createProjectPage } from "../fixtures/projectPage";
 
 import { jsonResponse } from "./fetchMock";
+
+// Mirrors the server's search and technology filtering.
+function filterProjects(
+  projects: readonly Project[],
+  searchQuery: string,
+  activeFilter: string,
+): Project[] {
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  return projects.filter(
+    ({ title, description, technologies }) =>
+      (activeFilter === "All" || technologies.includes(activeFilter)) &&
+      [title, description, ...technologies].some((text) =>
+        text.toLowerCase().includes(normalizedQuery),
+      ),
+  );
+}
 
 export function respondWithProjectPage(
   input: RequestInfo | URL,

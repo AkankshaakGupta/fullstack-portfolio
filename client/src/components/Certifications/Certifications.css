@@ -51,6 +51,8 @@
 }
 
 .certification-link {
+  display: inline-block;
+  padding-block: var(--link-target-padding);
   margin-top: auto;
   align-self: flex-start;
   color: var(--color-primary);

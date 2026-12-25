@@ -63,6 +63,8 @@
 }
 
 .open-source-links a {
+  display: inline-block;
+  padding-block: var(--link-target-padding);
   color: var(--color-primary);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);

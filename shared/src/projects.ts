@@ -15,7 +15,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       status: "In production",
     },
     description:
-      "Built the frontend for a Verifone payment feature that lets merchants capture one card authorization in 2–99 sequential steps. It started as one customer’s request and shipped as a platform feature merchants can switch on or off.",
+      "Built the frontend for a Verifone payment feature that lets merchants capture one card authorization in 2–99 sequential steps. It started as one customer’s request and shipped as a platform feature controlled by feature flags.",
     problem:
       "The payment workflow allowed only one full capture per authorization, which didn’t fit merchants who fulfill orders in stages. One customer needed to capture payments progressively, so it was built as a platform feature rather than a one-off. The frontend had to handle sequential captures, remaining-balance checks, duplicate submissions and transaction-state sync without breaking the full-capture flow.",
     role: "Owned the frontend end to end, from requirement analysis to production release, working with Product Management, UX, Backend and Architecture.",
@@ -47,7 +47,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Prevented duplicate submissions by guarding in-flight requests and disabling completed capture rows.",
       "Integrated capture, void, refund and reversal REST APIs, agreeing request and response contracts, transaction states and error handling with backend engineers.",
       "Shared transaction state across components through RxJS services, kept in sync with backend transaction event logs.",
-      "Made the feature switchable per merchant through environment-based feature flags, and gated payment actions with role-based permission checks and route guards.",
+      "Put the feature behind feature flags, and gated payment actions with role-based permission checks and route guards.",
     ],
     impact: [
       "Let the originating customer capture payments progressively in production.",
@@ -59,7 +59,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       "Unlocked capture rows one at a time, trading parallel entry for captures that always run in sequence.",
       "Guarded each capture while its request was in flight so it couldn’t be sent twice, accepting a brief wait before the next action.",
       "Rebuilt transaction state from backend event logs rather than trusting local UI state, accepting extra requests to keep the backend as the source of truth.",
-      "Shipped one platform feature with per-merchant feature flags instead of a customer-specific build, taking on flag handling and testing with the feature both on and off.",
+      "Shipped one platform feature with feature flags instead of a customer-specific build, taking on flag handling and testing with the feature both on and off.",
       "Kept the full-capture workflow intact alongside the new one to limit regression risk, accepting two workflows to maintain.",
     ],
     testing: [
@@ -215,14 +215,14 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
       status: "In production",
     },
     description:
-      "Designed, built and deployed a React, Express and MongoDB portfolio with shared TypeScript contracts, server-side pagination and search, and CI that runs 691 tests and a 100 KiB JavaScript budget.",
+      "Designed, built and deployed a React, Express and MongoDB portfolio with shared TypeScript contracts, server-side pagination and search, and CI that runs 654 tests and a 100 KiB JavaScript budget.",
     problem:
       "Traditional portfolio websites showcase professional experience but rarely demonstrate the engineering practices behind building and maintaining an application. The goal was a publicly accessible project showing a move from enterprise Angular development to React and full-stack engineering, while addressing application reliability, performance and free-tier hosting constraints.",
     role: "Sole developer responsible for requirements, architecture, frontend and backend development, database design, testing, CI configuration, deployment and documentation.",
     aiUsage:
       "I set the requirements, chose the architecture and stack, wrote code alongside AI tools, and handled testing and deployment. Claude and ChatGPT helped me draft code and tests, debug, learn new concepts and edit copy. I read and understood every AI-written change before it shipped.",
     metrics: [
-      { value: "691", label: "frontend and backend tests passed in latest CI" },
+      { value: "654", label: "frontend and backend tests passed in latest CI" },
       { value: "33", label: "recorded manual deployment checks" },
       { value: "100 KiB", label: "initial JS gzip budget enforced in CI" },
     ],
@@ -251,7 +251,7 @@ export const PORTFOLIO_PROJECTS: readonly Project[] = [
     impact: [
       "Gave reviewers a live app and public source code showing React, Express and MongoDB work beyond Angular.",
       "Enabled project content to render from bundled data without waiting for the free-tier backend to start.",
-      "Every push runs 691 tests and the 100 KiB JavaScript budget check in CI, flagging regressions on the commit that caused them.",
+      "Every push runs 654 tests and the 100 KiB JavaScript budget check in CI, flagging regressions on the commit that caused them.",
     ],
     decisions: [
       "Shared TypeScript contracts between client and server, backed by runtime validation, accepting a shared package in every build so contract mismatches fail at compile time.",

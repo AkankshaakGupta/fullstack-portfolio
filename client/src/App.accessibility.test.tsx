@@ -66,7 +66,12 @@ describe("Application — automated accessibility checks", () => {
     const [project] = createProjectFixtures();
     const { container } = renderApplication(`/projects/${project.id}`);
 
-    await screen.findByRole("heading", { level: 1, name: project.title });
+    // The details page is a lazy chunk, so allow time for its first import.
+    await screen.findByRole(
+      "heading",
+      { level: 1, name: project.title },
+      { timeout: 10_000 },
+    );
 
     expect(await findAxeViolations(container)).toEqual([]);
   });

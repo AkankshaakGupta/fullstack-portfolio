@@ -104,6 +104,7 @@
 
   --focus-width: 3px;
   --focus-offset: 4px;
+  --link-target-padding: 2px;
 
   /* Font family */
   --font-family-base:
