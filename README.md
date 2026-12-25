@@ -7,8 +7,8 @@ A full-stack developer portfolio built with React, TypeScript, Express and Mongo
 
 ## Highlights
 
-- 691 automated frontend and backend tests, run in GitHub Actions on every push.
-- 33 manual production verification checks passed after deployment.
+- 691 automated frontend and backend tests, run in GitHub Actions on every push to `master`.
+- 33 manual production checks passed after the first deployment: 9 API, 12 security and SEO, and 12 end-to-end ([results](docs/deployment.md#manual-production-checks-33-of-33-passed)).
 - Initial JavaScript held under a 100 KiB gzip budget, enforced in CI.
 - Project data ships with the client, so projects render instantly while the free-tier API cold-starts.
 

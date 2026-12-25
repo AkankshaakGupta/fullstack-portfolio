@@ -41,7 +41,7 @@ export function createApp(options: CreateAppOptions = {}): Express {
   const isShuttingDown = options.isShuttingDown ?? (() => false);
   const app = express();
 
-  // 1. Create application instance
+  // Configure the application
   const config = options.config ?? loadAppConfig({});
   app.set(
     "trust proxy",
@@ -95,13 +95,13 @@ export function createApp(options: CreateAppOptions = {}): Express {
     }),
   );
 
-  // 3. Initialize repository
+  // Initialize repository
 
   const contactRepository =
     options.contactRepository ??
     createFileContactRepository(config.contactStorageDir);
 
-  // 4. Initialize service
+  // Initialize service
 
   const contactService = createContactService({
     validate: validateContactSubmission,
@@ -113,7 +113,7 @@ export function createApp(options: CreateAppOptions = {}): Express {
 
   const projectService = createProjectService(projectRepository);
 
-  // 5. Initialize controller
+  // Initialize controller
 
   const handleContact = createContactController(contactService);
 
@@ -137,7 +137,7 @@ export function createApp(options: CreateAppOptions = {}): Express {
     });
   });
 
-  // 6. Register routers
+  // Register routers
 
   app.use("/api/health", healthRoutes);
 
@@ -145,11 +145,11 @@ export function createApp(options: CreateAppOptions = {}): Express {
 
   app.use("/api/contact", createContactRouter(handleContact));
 
-  // 7. Register error middleware
+  // Register error middleware
 
   app.use(errorHandler);
 
-  // 8. Return configured application
+  // Return configured application
 
   return app;
 }

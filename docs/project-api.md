@@ -43,7 +43,7 @@ Empty and out-of-range collection queries return HTTP 200.
 
 ## Error Handling
 
-- 400: Invalid query parameters.
+- 400: Invalid query parameters or project ID.
 - 404: Individual project not found.
 - 429: Project request rate limit exceeded.
 - 500: Unexpected server or repository failure.
@@ -65,9 +65,9 @@ Failure responses use `Cache-Control: no-store`.
 
 Request → Router → Controller → Query Validator → Service → Repository → MongoDB
 
-The repository handles filtering, sorting, pagination and counting. The service calculates pagination metadata. Shared TypeScript contracts are reused by the frontend and backend.
+The repository handles filtering, sorting, pagination and counting. The service calculates pagination metadata. The frontend and backend share the same TypeScript contracts.
 
-The React frontend uses URL-based query state, debounced search, request cancellation and runtime response validation.
+The React frontend keeps the page in the URL, cancels outdated requests and validates responses at runtime. Its search and technology controls are currently hidden, so the site requests pages without filters.
 
 ## Testing
 
@@ -79,4 +79,4 @@ The pagination feature includes validator tests, repository tests, service tests
 - Case-insensitive substring searches may require collection scanning.
 - Separate counting and retrieval operations can observe different data during concurrent writes.
 - Browser HTTP caching does not guarantee application-level request deduplication.
-- The original unpaginated endpoint is retained for backward compatibility.
+- The unpaginated `/api/projects` endpoint is still available, but the site does not call it.
